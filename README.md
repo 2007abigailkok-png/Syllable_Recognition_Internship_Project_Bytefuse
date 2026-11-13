@@ -46,7 +46,7 @@ uv run python -m src.transcribe data/samples/banana.wav   # first run downloads 
 | `src/nchlt.py` | Adds a fixed random sample (20 speakers × 10 single words) of the NCHLT SA English corpus to the labels as `source=nchlt` (all correct speech → measures false alarms). Corpus zip lives in `data/raw/nchlt/` |
 | `src/analyse.py` | Breaks down a results file: scores by word length, most common false alarms |
 | `src/checker.py` | Compares heard vs correct sounds: clean → line up → name error types (`uv run python -m src.checker` shows the rules) |
-| `src/evaluate.py` | Scores a model against the labels: `uv run python -m src.evaluate --source tts` (`--oracle`, `--strict` options) |
+| `src/evaluate.py` | Scores a model against the labels: `uv run python -m src.evaluate --model vitouphy --source tts` (`--model all`, `--oracle`, `--strict` options) |
 | `src/listening_check.py` | Spot-check synthetic clips by ear |
 | `src/recorder/app.py` | Browser recorder: `uv run python -m src.recorder.app`, then open http://127.0.0.1:7860 |
 | `notebooks/` | Exploration and charts |
@@ -56,10 +56,14 @@ uv run python -m src.transcribe data/samples/banana.wav   # first run downloads 
 
 ## Models under evaluation
 
-- [x] `facebook/wav2vec2-lv-60-espeak-cv-ft` (wav2vec2, IPA phoneme output)
-- [ ] `facebook/wav2vec2-xlsr-53-espeak-cv-ft`
-- [ ] Allosaurus
-- [ ] Whisper (baseline: expected to "auto-correct" mispronunciations)
+Short names are used with `--model` in `src.evaluate` / `src.transcribe` (registry: `src/models/__init__.py`).
+
+- [x] `lv60` – `facebook/wav2vec2-lv-60-espeak-cv-ft` (wav2vec2, espeak IPA phonemes)
+- [x] `xlsr53` – `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (multilingual wav2vec2, espeak IPA phonemes)
+- [x] `vitouphy` – `vitouphy/wav2vec2-xls-r-300m-timit-phoneme` (XLS-R fine-tuned on TIMIT, IPA tokens)
+- [x] `mrrubino` – `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme` (XLSR-53 on L2-ARCTIC non-native speech, IPA characters)
+- [x] `allosaurus` – Allosaurus universal phone recogniser, English inventory
+- [x] `whisper` – Whisper `base` + CMUdict (baseline: expected to "auto-correct" mispronunciations)
 - [ ] GOP scoring via forced alignment
 =======
 # Syllable-Recognition-Internship-Project---Bytefuse

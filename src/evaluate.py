@@ -1,7 +1,9 @@
 """Score a model: run it on the labelled recordings, check each result,
 and compare the checker's verdicts with the true labels.
 
-    uv run python -m src.evaluate                      # wav2vec2 on all recordings
+    uv run python -m src.evaluate                      # wav2vec2 (lv60) on all recordings
+    uv run python -m src.evaluate --model vitouphy     # another model (see src/models/__init__.py)
+    uv run python -m src.evaluate --model all          # every model, one after another
     uv run python -m src.evaluate --source tts         # synthetic recordings only
     uv run python -m src.evaluate --strict             # strict vowel matching
     uv run python -m src.evaluate --oracle             # no model: test the checker itself
@@ -22,6 +24,7 @@ from pathlib import Path
 from src.checker import check
 from src.error_types import ERROR_TYPES_BY_ID
 from src.labels import read_labels
+from src.models import MODELS, load_model
 from src.phonemes import word_syllables
 
 RESULTS_DIR = Path("results")
@@ -30,13 +33,12 @@ CACHE_DIR = RESULTS_DIR / "transcriptions"
 
 # ---------- running the model (with a cache) ----------
 
-def get_transcriptions(rows: list[dict], checkpoint: str, refresh: bool) -> dict[str, str]:
+def get_transcriptions(rows: list[dict], model_key: str, refresh: bool) -> dict[str, str]:
     """file path -> heard sounds (space-separated). Only runs the model on new files."""
     from src.audio import load_audio
-    from src.models.wav2vec2_lv_60_phoneme import Wav2Vec2Phoneme
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cache_path = CACHE_DIR / f"{checkpoint.split('/')[-1]}.csv"
+    cache_path = CACHE_DIR / f"{MODELS[model_key][0]}.csv"
     cache = {}
     if cache_path.exists() and not refresh:
         cache = {r["file"]: r["heard"] for r in csv.DictReader(cache_path.open(encoding="utf-8"))}
@@ -44,7 +46,7 @@ def get_transcriptions(rows: list[dict], checkpoint: str, refresh: bool) -> dict
     todo = [r["file"] for r in rows if r["file"] not in cache]
     if todo:
         print(f"Running model on {len(todo)} new recordings (cached: {len(cache)})...")
-        model = Wav2Vec2Phoneme(checkpoint)
+        model = load_model(model_key)
         for k, path in enumerate(todo, start=1):
             cache[path] = " ".join(model.transcribe(load_audio(path)))
             if k % 50 == 0:
@@ -125,7 +127,8 @@ def report(results: list[dict], title: str) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", choices=["tts", "human", "nchlt", "all"], default="all")
-    parser.add_argument("--checkpoint", default="facebook/wav2vec2-lv-60-espeak-cv-ft")
+    parser.add_argument("--model", choices=[*MODELS, "all"], default="lv60",
+                        help="which model to score (default: lv60)")
     parser.add_argument("--strict", action="store_true", help="strict vowel matching")
     parser.add_argument("--oracle", action="store_true", help="use the planned sounds instead of a model")
     parser.add_argument("--refresh", action="store_true", help="re-run the model, ignoring the cache")
@@ -138,11 +141,15 @@ def main() -> None:
 
     if args.oracle:
         heard_for = {r["file"]: r["said_ipa"].replace("|", " ") for r in rows}
-        name = "oracle"
-    else:
-        heard_for = get_transcriptions(rows, args.checkpoint, args.refresh)
-        name = args.checkpoint.split("/")[-1]
+        evaluate_one(rows, heard_for, "oracle", args)
+        return
+    for key in (MODELS if args.model == "all" else [args.model]):
+        heard_for = get_transcriptions(rows, key, args.refresh)
+        evaluate_one(rows, heard_for, MODELS[key][0], args)
 
+
+def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args) -> None:
+    """Check every recording against what the model heard, print and save the scores."""
     results = []
     for r in rows:
         heard = heard_for[r["file"]]

@@ -4,6 +4,7 @@ and save every result to results/test_log.csv.
 Usage (from the project root):
     uv run python -m src.transcribe data/samples/banana.wav
     uv run python -m src.transcribe data/samples/bamana.wav --note "robot voice, n->m mistake"
+    uv run python -m src.transcribe data/samples/*.wav --model mrrubino
 """
 
 import argparse
@@ -12,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 from src.audio import load_audio
-from src.models.wav2vec2_lv_60_phoneme import DEFAULT_CHECKPOINT, Wav2Vec2Phoneme
+from src.models import MODELS, load_model
 
 LOG_PATH = Path("results/test_log.csv")
 LOG_COLUMNS = ["timestamp", "model", "file", "heard", "note"]
@@ -32,12 +33,12 @@ def append_to_log(rows: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("files", nargs="+", help="audio files (wav/flac)")
-    parser.add_argument("--checkpoint", default=DEFAULT_CHECKPOINT, help="Hugging Face model id")
+    parser.add_argument("--model", choices=list(MODELS), default="lv60", help="which model to run")
     parser.add_argument("--note", default="", help="a short note saved with each result in the log")
     args = parser.parse_args()
 
-    model = Wav2Vec2Phoneme(args.checkpoint)
-    print(f"model: {model.name} on {model.device}\n")
+    model = load_model(args.model)
+    print(f"model: {model.name} on {getattr(model, 'device', 'cpu')}\n")
 
     timestamp = datetime.now().isoformat(timespec="seconds")
     rows = []
