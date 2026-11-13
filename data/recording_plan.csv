@@ -1,0 +1,142 @@
+plan_id,word,kind,say_like,error_types,wrong_syllables,correct_ipa,said_ipa
+cat_00,cat,correct,cat,,,k æ t,k æ t
+cat_01,cat,mistake,ca,final_consonant_deletion,1,k æ t,k æ
+cat_02,cat,mistake,kak,velar_assimilation;backing,1,k æ t,k æ k
+dog_00,dog,correct,dog,,,d ɔ ɡ,d ɔ ɡ
+dog_01,dog,mistake,do,final_consonant_deletion,1,d ɔ ɡ,d ɔ
+dog_02,dog,mistake,gog,velar_assimilation;backing,1,d ɔ ɡ,ɡ ɔ ɡ
+up_00,up,correct,up,,,ʌ p,ʌ p
+up_01,up,mistake,uh,final_consonant_deletion,1,ʌ p,ʌ
+up_02,up,mistake,oop,vowel_error,1,ʌ p,u p
+run_00,run,correct,run,,,ɹ ʌ n,ɹ ʌ n
+run_01,run,mistake,nun,nasal_assimilation,1,ɹ ʌ n,n ʌ n
+run_02,run,mistake,ruh,final_consonant_deletion,1,ɹ ʌ n,ɹ ʌ
+tab_00,tab,correct,tab,,,t æ b,t æ b
+tab_01,tab,mistake,kab,backing,1,t æ b,k æ b
+tab_02,tab,mistake,ta,final_consonant_deletion,1,t æ b,t æ
+sip_00,sip,correct,sip,,,s ɪ p,s ɪ p
+sip_01,sip,mistake,chip,affrication,1,s ɪ p,tʃ ɪ p
+sip_02,sip,mistake,seep,vowel_error,1,s ɪ p,s i p
+lit_00,lit,correct,lit,,,l ɪ t,l ɪ t
+lit_01,lit,mistake,lick,backing,1,l ɪ t,l ɪ k
+lit_02,lit,mistake,leet,vowel_error,1,l ɪ t,l i t
+thin_00,thin,correct,thin,,,θ ɪ n,θ ɪ n
+thin_01,thin,mistake,chin,affrication,1,θ ɪ n,tʃ ɪ n
+bath_00,bath,correct,bath,,,b æ θ,b æ θ
+bath_01,bath,mistake,batch,affrication,1,b æ θ,b æ tʃ
+ear_00,ear,correct,ear,,,i ɹ,i ɹ
+ear_01,ear,mistake,air,vowel_error,1,i ɹ,ɛ ɹ
+speech_00,speech,correct,speech,,,s p i tʃ,s p i tʃ
+speech_01,speech,mistake,peech,cluster_reduction,1,s p i tʃ,p i tʃ
+speech_02,speech,mistake,seech,cluster_reduction,1,s p i tʃ,s i tʃ
+plant_00,plant,correct,plant,,,p l æ n t,p l æ n t
+plant_01,plant,mistake,pant,cluster_reduction,1,p l æ n t,p æ n t
+plant_02,plant,mistake,plat,cluster_reduction,1,p l æ n t,p l æ t
+make_00,make,correct,make,,,m eɪ k,m eɪ k
+make_01,make,mistake,may,final_consonant_deletion,1,m eɪ k,m eɪ
+leave_00,leave,correct,leave,,,l i v,l i v
+leave_01,leave,mistake,lee,final_consonant_deletion,1,l i v,l i
+leave_02,leave,mistake,liv,vowel_error,1,l i v,l ɪ v
+chief_00,chief,correct,chief,,,tʃ i f,tʃ i f
+chief_01,chief,mistake,chee,final_consonant_deletion,1,tʃ i f,tʃ i
+stuff_00,stuff,correct,stuff,,,s t ʌ f,s t ʌ f
+stuff_01,stuff,mistake,tuff,cluster_reduction,1,s t ʌ f,t ʌ f
+stuff_02,stuff,mistake,suff,cluster_reduction,1,s t ʌ f,s ʌ f
+nice_00,nice,correct,nice,,,n aɪ s,n aɪ s
+nice_01,nice,mistake,nyche (rhymes with 'h-ice' but ending in 'ch'),affrication,1,n aɪ s,n aɪ tʃ
+nice_02,nice,mistake,nye,final_consonant_deletion,1,n aɪ s,n aɪ
+any_00,any,correct,any,,,ɛ | n i,ɛ | n i
+any_01,any,mistake,AY-nee,vowel_error,1,ɛ | n i,eɪ | n i
+very_00,very,correct,very,,,v ɛ | ɹ i,v ɛ | ɹ i
+very_01,very,mistake,VEE-ree,vowel_error,1,v ɛ | ɹ i,v i | ɹ i
+parrot_00,parrot,correct,parrot,,,p ɛ | ɹ ə t,p ɛ | ɹ ə t
+parrot_01,parrot,mistake,par-ROT,vowel_error,2,p ɛ | ɹ ə t,p ɛ | ɹ ɑ t
+parrot_02,parrot,mistake,parro,final_consonant_deletion,2,p ɛ | ɹ ə t,p ɛ | ɹ ə
+monkey_00,monkey,correct,monkey,,,m ʌ ŋ | k i,m ʌ ŋ | k i
+monkey_01,monkey,mistake,mon-KAY,vowel_error,2,m ʌ ŋ | k i,m ʌ ŋ | k eɪ
+tiger_00,tiger,correct,tiger,,,t aɪ | ɡ ɚ,t aɪ | ɡ ɚ
+tiger_01,tiger,mistake,kiger,velar_assimilation;backing,1,t aɪ | ɡ ɚ,k aɪ | ɡ ɚ
+apple_00,apple,correct,apple,,,æ | p ə l,æ | p ə l
+apple_01,apple,mistake,appuh,final_consonant_deletion,2,æ | p ə l,æ | p ə
+pizza_00,pizza,correct,pizza,,,p i t | s ə,p i t | s ə
+pizza_01,pizza,mistake,pitcha,affrication,1;2,p i t | s ə,p i | tʃ ə
+rabbit_00,rabbit,correct,rabbit,,,ɹ æ | b ə t,ɹ æ | b ə t
+rabbit_01,rabbit,mistake,rabbi,final_consonant_deletion,2,ɹ æ | b ə t,ɹ æ | b ə
+rabbit_02,rabbit,mistake,rab-BIT,vowel_error,2,ɹ æ | b ə t,ɹ æ | b ɪ t
+trouser_00,trouser,correct,trouser,,,t ɹ aʊ | z ɚ,t ɹ aʊ | z ɚ
+trouser_01,trouser,mistake,touser,cluster_reduction,1,t ɹ aʊ | z ɚ,t aʊ | z ɚ
+trouser_02,trouser,mistake,krouser,backing,1,t ɹ aʊ | z ɚ,k ɹ aʊ | z ɚ
+laptop_00,laptop,correct,laptop,,,l æ p | t ɑ p,l æ p | t ɑ p
+laptop_01,laptop,mistake,lapto,final_consonant_deletion,2,l æ p | t ɑ p,l æ p | t ɑ
+laptop_02,laptop,mistake,lapkop,backing,2,l æ p | t ɑ p,l æ p | k ɑ p
+pencil_00,pencil,correct,pencil,,,p ɛ n | s ə l,p ɛ n | s ə l
+pencil_01,pencil,mistake,penchil,affrication,2,p ɛ n | s ə l,p ɛ n | tʃ ə l
+pencil_02,pencil,mistake,mencil,nasal_assimilation,1,p ɛ n | s ə l,m ɛ n | s ə l
+pencil_03,pencil,mistake,pen-SILL,vowel_error,2,p ɛ n | s ə l,p ɛ n | s ɪ l
+granny_00,granny,correct,granny,,,ɡ ɹ æ | n i,ɡ ɹ æ | n i
+granny_01,granny,mistake,gannie,cluster_reduction,1,ɡ ɹ æ | n i,ɡ æ | n i
+granny_02,granny,mistake,nanny,nasal_assimilation;cluster_reduction,1,ɡ ɹ æ | n i,n æ | n i
+earring_00,earring,correct,earring,,,ɪ | ɹ ɪ ŋ,ɪ | ɹ ɪ ŋ
+earring_01,earring,mistake,earri,final_consonant_deletion,2,ɪ | ɹ ɪ ŋ,ɪ | ɹ ɪ
+english_00,english,correct,english,,,ɪ ŋ | ɡ l ɪ ʃ,ɪ ŋ | ɡ l ɪ ʃ
+english_01,english,mistake,engish,cluster_reduction,2,ɪ ŋ | ɡ l ɪ ʃ,ɪ ŋ | ɡ ɪ ʃ
+english_02,english,mistake,englitch,affrication,2,ɪ ŋ | ɡ l ɪ ʃ,ɪ ŋ | ɡ l ɪ tʃ
+difficult_00,difficult,correct,difficult,,,d ɪ | f ə | k ə l t,d ɪ | f ə | k ə l t
+difficult_01,difficult,mistake,difficul,cluster_reduction,3,d ɪ | f ə | k ə l t,d ɪ | f ə | k ə l
+difficult_02,difficult,mistake,diff-cult,weak_syllable_deletion,2,d ɪ | f ə | k ə l t,d ɪ f | k ə l t
+difficult_03,difficult,mistake,giffikult,velar_assimilation;backing,1,d ɪ | f ə | k ə l t,ɡ ɪ | f ə | k ə l t
+celebrate_00,celebrate,correct,celebrate,,,s ɛ | l ə | b ɹ eɪ t,s ɛ | l ə | b ɹ eɪ t
+celebrate_01,celebrate,mistake,celebate,cluster_reduction,3,s ɛ | l ə | b ɹ eɪ t,s ɛ | l ə | b eɪ t
+celebrate_02,celebrate,mistake,cel-brate,weak_syllable_deletion,2,s ɛ | l ə | b ɹ eɪ t,s ɛ l | b ɹ eɪ t
+kangaroo_00,kangaroo,correct,kangaroo,,,k æ ŋ | ɡ ɚ | u,k æ ŋ | ɡ ɚ | u
+kangaroo_01,kangaroo,mistake,kang-roo,weak_syllable_deletion,2,k æ ŋ | ɡ ɚ | u,k æ ŋ | ɡ ɹ u
+tomato_00,tomato,correct,tomato,,,t ə | m eɪ | t oʊ,t ə | m eɪ | t oʊ
+tomato_01,tomato,mistake,mato,weak_syllable_deletion,1,t ə | m eɪ | t oʊ,m eɪ | t oʊ
+tomato_02,tomato,mistake,komato,backing,1,t ə | m eɪ | t oʊ,k ə | m eɪ | t oʊ
+tomato_03,tomato,mistake,nomato,nasal_assimilation,1,t ə | m eɪ | t oʊ,n ə | m eɪ | t oʊ
+dinosaur_00,dinosaur,correct,dinosaur,,,d aɪ | n ə | s ɔ ɹ,d aɪ | n ə | s ɔ ɹ
+dinosaur_01,dinosaur,mistake,ninosaur,nasal_assimilation,1,d aɪ | n ə | s ɔ ɹ,n aɪ | n ə | s ɔ ɹ
+dinosaur_02,dinosaur,mistake,ginosaur,backing,1,d aɪ | n ə | s ɔ ɹ,ɡ aɪ | n ə | s ɔ ɹ
+potato_00,potato,correct,potato,,,p ə | t eɪ | t oʊ,p ə | t eɪ | t oʊ
+potato_01,potato,mistake,tato,weak_syllable_deletion,1,p ə | t eɪ | t oʊ,t eɪ | t oʊ
+potato_02,potato,mistake,POH-tato,vowel_error,1,p ə | t eɪ | t oʊ,p oʊ | t eɪ | t oʊ
+potato_03,potato,mistake,pokato,backing,2,p ə | t eɪ | t oʊ,p ə | k eɪ | t oʊ
+alphabet_00,alphabet,correct,alphabet,,,æ l | f ə | b ɛ t,æ l | f ə | b ɛ t
+alphabet_01,alphabet,mistake,al-FAY-bet,vowel_error,2,æ l | f ə | b ɛ t,æ l | f eɪ | b ɛ t
+alphabet_02,alphabet,mistake,alphabe,final_consonant_deletion,3,æ l | f ə | b ɛ t,æ l | f ə | b ɛ
+animal_00,animal,correct,animal,,,æ | n ə | m ə l,æ | n ə | m ə l
+animal_01,animal,mistake,an-EYE-mal,vowel_error,2,æ | n ə | m ə l,æ | n aɪ | m ə l
+animal_02,animal,mistake,animan,nasal_assimilation,3,æ | n ə | m ə l,æ | n ə | m ə n
+animal_03,animal,mistake,an-mal,weak_syllable_deletion,2,æ | n ə | m ə l,æ n | m ə l
+elephant_00,elephant,correct,elephant,,,ɛ | l ə | f ə n t,ɛ | l ə | f ə n t
+elephant_01,elephant,mistake,el-phant,weak_syllable_deletion,2,ɛ | l ə | f ə n t,ɛ l | f ə n t
+elephant_02,elephant,mistake,elephan,cluster_reduction,3,ɛ | l ə | f ə n t,ɛ | l ə | f ə n
+elephant_03,elephant,mistake,el-EE-phant,vowel_error,2,ɛ | l ə | f ə n t,ɛ | l i | f ə n t
+banana_00,banana,correct,banana,,,b ə | n æ | n ə,b ə | n æ | n ə
+banana_01,banana,mistake,nana,weak_syllable_deletion,1,b ə | n æ | n ə,n æ | n ə
+banana_02,banana,mistake,manana,nasal_assimilation,1,b ə | n æ | n ə,m ə | n æ | n ə
+banana_03,banana,mistake,BAH-nan-AH,vowel_error,1;3,b ə | n æ | n ə,b ɑ | n æ | n ɑ
+butterfly_00,butterfly,correct,butterfly,,,b ʌ | t ɚ | f l aɪ,b ʌ | t ɚ | f l aɪ
+butterfly_01,butterfly,mistake,butterfy,cluster_reduction,3,b ʌ | t ɚ | f l aɪ,b ʌ | t ɚ | f aɪ
+butterfly_02,butterfly,mistake,but-fly,weak_syllable_deletion,2,b ʌ | t ɚ | f l aɪ,b ʌ t | f l aɪ
+caterpillar_00,caterpillar,correct,caterpillar,,,k æ | t ə | p ɪ | l ɚ,k æ | t ə | p ɪ | l ɚ
+caterpillar_01,caterpillar,mistake,cackerpillar,velar_assimilation;backing,2,k æ | t ə | p ɪ | l ɚ,k æ | k ə | p ɪ | l ɚ
+caterpillar_02,caterpillar,mistake,cat-pillar,weak_syllable_deletion,2,k æ | t ə | p ɪ | l ɚ,k æ t | p ɪ | l ɚ
+watermelon_00,watermelon,correct,watermelon,,,w ɔ | t ɚ | m ɛ | l ə n,w ɔ | t ɚ | m ɛ | l ə n
+watermelon_01,watermelon,mistake,wa-melon,weak_syllable_deletion,2,w ɔ | t ɚ | m ɛ | l ə n,w ɔ | m ɛ | l ə n
+watermelon_02,watermelon,mistake,wanermelon,nasal_assimilation,2,w ɔ | t ɚ | m ɛ | l ə n,w ɔ | n ɚ | m ɛ | l ə n
+helicopter_00,helicopter,correct,helicopter,,,h ɛ | l ɪ | k ɑ p | t ɚ,h ɛ | l ɪ | k ɑ p | t ɚ
+helicopter_01,helicopter,mistake,hel-copter,weak_syllable_deletion,2,h ɛ | l ɪ | k ɑ p | t ɚ,h ɛ l | k ɑ p | t ɚ
+helicopter_02,helicopter,mistake,helicotter,cluster_reduction,3,h ɛ | l ɪ | k ɑ p | t ɚ,h ɛ | l ɪ | k ɑ | t ɚ
+alligator_00,alligator,correct,alligator,,,æ | l ə | ɡ eɪ | t ɚ,æ | l ə | ɡ eɪ | t ɚ
+alligator_01,alligator,mistake,al-gator,weak_syllable_deletion,2,æ | l ə | ɡ eɪ | t ɚ,æ l | ɡ eɪ | t ɚ
+alligator_02,alligator,mistake,alligaker,velar_assimilation;backing,4,æ | l ə | ɡ eɪ | t ɚ,æ | l ə | ɡ eɪ | k ɚ
+television_00,television,correct,television,,,t ɛ | l ə | v ɪ | ʒ ə n,t ɛ | l ə | v ɪ | ʒ ə n
+television_01,television,mistake,tel-vision,weak_syllable_deletion,2,t ɛ | l ə | v ɪ | ʒ ə n,t ɛ l | v ɪ | ʒ ə n
+television_02,television,mistake,televijun,affrication,4,t ɛ | l ə | v ɪ | ʒ ə n,t ɛ | l ə | v ɪ | dʒ ə n
+television_03,television,mistake,nelevision,nasal_assimilation,1,t ɛ | l ə | v ɪ | ʒ ə n,n ɛ | l ə | v ɪ | ʒ ə n
+avocado_00,avocado,correct,avocado,,,æ | v ə | k ɑ | d oʊ,æ | v ə | k ɑ | d oʊ
+avocado_01,avocado,mistake,av-cado,weak_syllable_deletion,2,æ | v ə | k ɑ | d oʊ,æ v | k ɑ | d oʊ
+avocado_02,avocado,mistake,avocago,velar_assimilation;backing,4,æ | v ə | k ɑ | d oʊ,æ | v ə | k ɑ | ɡ oʊ
+macaroni_00,macaroni,correct,macaroni,,,m æ | k ɚ | oʊ | n i,m æ | k ɚ | oʊ | n i
+macaroni_01,macaroni,mistake,mac-roni,weak_syllable_deletion,2,m æ | k ɚ | oʊ | n i,m æ | k ɹ oʊ | n i

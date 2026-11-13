@@ -1,0 +1,58 @@
+# Target words for the test set. One word per line; lines starting with # are ignored.
+
+# One syllable
+cat
+dog
+up
+run
+tab
+sip
+lit
+thin
+bath
+ear
+speech
+plant
+make
+leave
+chief
+stuff
+nice
+
+# Two syllables
+any
+very
+parrot
+monkey
+tiger
+apple
+pizza
+rabbit
+trouser
+laptop
+pencil
+granny
+earring
+english
+
+# Three syllables
+difficult
+celebrate
+kangaroo
+tomato
+dinosaur
+potato
+alphabet
+animal
+elephant
+banana
+butterfly
+
+# Four syllables
+caterpillar
+watermelon
+helicopter
+alligator
+television
+avocado
+macaroni

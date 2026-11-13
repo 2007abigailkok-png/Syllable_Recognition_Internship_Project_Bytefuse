@@ -1,0 +1,178 @@
+"""Score a model: run it on the labelled recordings, check each result,
+and compare the checker's verdicts with the true labels.
+
+    uv run python -m src.evaluate                      # wav2vec2 on all recordings
+    uv run python -m src.evaluate --source tts         # synthetic recordings only
+    uv run python -m src.evaluate --strict             # strict vowel matching
+    uv run python -m src.evaluate --oracle             # no model: test the checker itself
+
+Model outputs are cached in results/transcriptions/, so re-scoring is fast.
+Use --refresh to re-run the model (e.g. after changing audio processing).
+
+SCORES (counted per syllable, so a 3-syllable word gives 3 judgements):
+  catch rate        = of the syllables that really were wrong, % the checker flagged
+  false alarm rate  = of the syllables that were actually fine, % the checker flagged
+"""
+
+import argparse
+import csv
+from collections import defaultdict
+from pathlib import Path
+
+from src.checker import check
+from src.error_types import ERROR_TYPES_BY_ID
+from src.labels import read_labels
+from src.phonemes import word_syllables
+
+RESULTS_DIR = Path("results")
+CACHE_DIR = RESULTS_DIR / "transcriptions"
+
+
+# ---------- running the model (with a cache) ----------
+
+def get_transcriptions(rows: list[dict], checkpoint: str, refresh: bool) -> dict[str, str]:
+    """file path -> heard sounds (space-separated). Only runs the model on new files."""
+    from src.audio import load_audio
+    from src.models.wav2vec2_lv_60_phoneme import Wav2Vec2Phoneme
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = CACHE_DIR / f"{checkpoint.split('/')[-1]}.csv"
+    cache = {}
+    if cache_path.exists() and not refresh:
+        cache = {r["file"]: r["heard"] for r in csv.DictReader(cache_path.open(encoding="utf-8"))}
+
+    todo = [r["file"] for r in rows if r["file"] not in cache]
+    if todo:
+        print(f"Running model on {len(todo)} new recordings (cached: {len(cache)})...")
+        model = Wav2Vec2Phoneme(checkpoint)
+        for k, path in enumerate(todo, start=1):
+            cache[path] = " ".join(model.transcribe(load_audio(path)))
+            if k % 50 == 0:
+                print(f"  {k}/{len(todo)}")
+        with cache_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=["file", "heard"])
+            writer.writeheader()
+            writer.writerows({"file": k, "heard": v} for k, v in cache.items())
+    return cache
+
+
+# ---------- scoring ----------
+
+def as_set(s: str) -> set[str]:
+    return {x for x in s.split(";") if x}
+
+
+def score(results: list[dict]) -> dict:
+    """Syllable-level counts and rates for a group of checked recordings."""
+    tp = fp = fn = tn = 0
+    for r in results:
+        truth = {int(x) for x in as_set(r["true_wrong_syllables"])}
+        pred = {int(x) for x in as_set(r["pred_wrong_syllables"])}
+        for syl in range(1, r["n_syllables"] + 1):
+            if syl in truth and syl in pred: tp += 1
+            elif syl in truth: fn += 1
+            elif syl in pred: fp += 1
+            else: tn += 1
+    return {
+        "recordings": len(results),
+        "catch_rate": tp / (tp + fn) if tp + fn else None,
+        "false_alarm_rate": fp / (fp + tn) if fp + tn else None,
+    }
+
+
+def pct(x) -> str:
+    return "  n/a" if x is None else f"{x:5.0%}"
+
+
+def report(results: list[dict], title: str) -> list[dict]:
+    print(f"\n{'=' * 70}\n{title}\n{'=' * 70}")
+    overall = score(results)
+    mistakes = [r for r in results if r["kind"] == "mistake"]
+    correct = [r for r in results if r["kind"] == "correct"]
+    print(f"Recordings: {len(results)} ({len(mistakes)} with mistakes, {len(correct)} said correctly)\n")
+    print(f"  Catch rate        {pct(overall['catch_rate'])}   (wrong syllables that were flagged)")
+    print(f"  False alarm rate  {pct(overall['false_alarm_rate'])}   (fine syllables that were flagged)")
+    print(f"  Correct words passed with no flags: "
+          f"{pct(sum(not r['pred_wrong_syllables'] for r in correct) / len(correct) if correct else None)}")
+    print(f"  Mistake words with the error type named: "
+          f"{pct(sum(bool(as_set(r['true_error_types']) & as_set(r['pred_error_types'])) for r in mistakes) / len(mistakes) if mistakes else None)}")
+
+    print(f"\n  {'Error type':<26}{'Priority':<9}{'n':>4}  {'Caught':>6}  {'Named':>6}")
+    by_type = defaultdict(list)
+    for r in mistakes:
+        for t in as_set(r["true_error_types"]):
+            by_type[t].append(r)
+    table = []
+    order = {"High": 0, "Medium": 1, "Low": 2}
+    for t in sorted(by_type, key=lambda t: (order[ERROR_TYPES_BY_ID[t]["priority"]], t)):
+        rs = by_type[t]
+        named = sum(t in as_set(r["pred_error_types"]) for r in rs) / len(rs)
+        caught = score(rs)["catch_rate"]
+        row = {"error_type": t, "priority": ERROR_TYPES_BY_ID[t]["priority"], "n": len(rs),
+               "catch_rate": caught, "named_rate": named}
+        table.append(row)
+        print(f"  {ERROR_TYPES_BY_ID[t]['name']:<26}{row['priority']:<9}{len(rs):>4}  {pct(caught):>6}  {pct(named):>6}")
+
+    speakers = sorted({r["speaker"] for r in results})
+    if len(speakers) > 1:
+        print(f"\n  {'Speaker':<16}{'Caught':>7}  {'False alarms':>12}")
+        for s in speakers:
+            sc = score([r for r in results if r["speaker"] == s])
+            print(f"  {s:<16}{pct(sc['catch_rate']):>7}  {pct(sc['false_alarm_rate']):>12}")
+    return table
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--source", choices=["tts", "human", "nchlt", "all"], default="all")
+    parser.add_argument("--checkpoint", default="facebook/wav2vec2-lv-60-espeak-cv-ft")
+    parser.add_argument("--strict", action="store_true", help="strict vowel matching")
+    parser.add_argument("--oracle", action="store_true", help="use the planned sounds instead of a model")
+    parser.add_argument("--refresh", action="store_true", help="re-run the model, ignoring the cache")
+    args = parser.parse_args()
+
+    rows = [r for r in read_labels() if args.source == "all" or r["source"] == args.source]
+    if not rows:
+        print("No recordings found for that source.")
+        return
+
+    if args.oracle:
+        heard_for = {r["file"]: r["said_ipa"].replace("|", " ") for r in rows}
+        name = "oracle"
+    else:
+        heard_for = get_transcriptions(rows, args.checkpoint, args.refresh)
+        name = args.checkpoint.split("/")[-1]
+
+    results = []
+    for r in rows:
+        heard = heard_for[r["file"]]
+        c = check(r["word"], heard.split(), strict=args.strict)
+        results.append({
+            "source": r["source"], "speaker": r["speaker"], "plan_id": r["plan_id"],
+            "word": r["word"], "kind": r["kind"], "n_syllables": len(word_syllables(r["word"])),
+            "true_wrong_syllables": r["wrong_syllables"], "true_error_types": r["error_types"],
+            "heard_raw": heard, "expected_clean": " ".join(c.expected), "heard_clean": " ".join(c.heard),
+            "pred_wrong_syllables": ";".join(map(str, c.wrong_syllables)),
+            "pred_error_types": ";".join(sorted(c.error_types)),
+            "differences": " | ".join(str(d) for d in c.differences),
+        })
+
+    tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"
+    RESULTS_DIR.mkdir(exist_ok=True)
+    with (RESULTS_DIR / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=results[0].keys())
+        writer.writeheader()
+        writer.writerows(results)
+
+    table = report(results, f"{name} · source={args.source} · vowels={'strict' if args.strict else 'lenient'}")
+    print(f"\nSaved results/checks_{tag}.csv")
+    if table:  # empty when every recording is correct (e.g. NCHLT)
+        with (RESULTS_DIR / f"by_error_type_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=table[0].keys())
+            writer.writeheader()
+            writer.writerows(table)
+        print(f"Saved results/by_error_type_{tag}.csv")
+
+
+if __name__ == "__main__":
+    main()

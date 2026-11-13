@@ -1,0 +1,62 @@
+source,speaker,plan_id,word,kind,n_syllables,true_wrong_syllables,true_error_types,heard_raw,expected_clean,heard_clean,pred_wrong_syllables,pred_error_types,differences
+human,speaker_1,cat_00,cat,correct,1,,,k a t,k æ t,k a t,,,
+human,speaker_1,cat_01,cat,mistake,1,1,final_consonant_deletion,k a,k æ t,k a,1,final_consonant_deletion,syl1 t→∅ [final_consonant_deletion]
+human,speaker_1,cat_02,cat,mistake,1,1,velar_assimilation;backing,k a k,k æ t,k a k,1,backing;velar_assimilation,"syl1 t→k [backing,velar_assimilation]"
+human,speaker_1,dog_00,dog,correct,1,,,d ɑ ɡ,d ɔ ɡ,d ɑ ɡ,1,vowel_error,syl1 ɔ→ɑ [vowel_error]
+human,speaker_1,dog_01,dog,mistake,1,1,final_consonant_deletion,d ɑ,d ɔ ɡ,d ɑ,1,final_consonant_deletion;vowel_error,syl1 ɔ→ɑ [vowel_error] | syl1 ɡ→∅ [final_consonant_deletion]
+human,speaker_1,dog_02,dog,mistake,1,1,velar_assimilation;backing,ɡ ɑ ɡ,d ɔ ɡ,ɡ ɑ ɡ,1,backing;velar_assimilation;vowel_error,"syl1 d→ɡ [backing,velar_assimilation] | syl1 ɔ→ɑ [vowel_error]"
+human,speaker_1,up_00,up,correct,1,,,ʔ a b,ʌ p,a b,1,voicing_error;vowel_error,syl1 ʌ→a [vowel_error] | syl1 p→b [voicing_error]
+human,speaker_1,up_01,up,mistake,1,1,final_consonant_deletion,a,ʌ p,a,1,final_consonant_deletion;vowel_error,syl1 ʌ→a [vowel_error] | syl1 p→∅ [final_consonant_deletion]
+human,speaker_1,up_02,up,mistake,1,1,vowel_error,uː d,ʌ p,u d,1,alveolarization;vowel_error,syl1 ʌ→u [vowel_error] | syl1 p→d [alveolarization]
+human,speaker_1,run_00,run,correct,1,,,ɹ a n,ɹ ʌ n,ɹ a n,1,vowel_error,syl1 ʌ→a [vowel_error]
+human,speaker_1,run_01,run,mistake,1,1,nasal_assimilation,n a n,ɹ ʌ n,n a n,1,nasal_assimilation;vowel_error,syl1 ɹ→n [nasal_assimilation] | syl1 ʌ→a [vowel_error]
+human,speaker_1,run_02,run,mistake,1,1,final_consonant_deletion,ɹ a,ɹ ʌ n,ɹ a,1,final_consonant_deletion;vowel_error,syl1 ʌ→a [vowel_error] | syl1 n→∅ [final_consonant_deletion]
+human,speaker_1,tab_00,tab,correct,1,,,t a b,t æ b,t a b,,,
+human,speaker_1,tab_01,tab,mistake,1,1,backing,k a b,t æ b,k a b,1,backing,syl1 t→k [backing]
+human,speaker_1,tab_02,tab,mistake,1,1,final_consonant_deletion,t aː,t æ b,t a,1,final_consonant_deletion,syl1 b→∅ [final_consonant_deletion]
+human,speaker_1,sip_00,sip,correct,1,,,s b,s ɪ p,s b,1,other_deletion;voicing_error,syl1 ɪ→∅ [other_deletion] | syl1 p→b [voicing_error]
+human,speaker_1,sip_01,sip,mistake,1,1,affrication,tʃ a b,s ɪ p,tʃ a b,1,affrication;voicing_error;vowel_error,syl1 s→tʃ [affrication] | syl1 ɪ→a [vowel_error] | syl1 p→b [voicing_error]
+human,speaker_1,sip_02,sip,mistake,1,1,vowel_error,s iː b,s ɪ p,s i b,1,voicing_error;vowel_error,syl1 ɪ→i [vowel_error] | syl1 p→b [voicing_error]
+human,speaker_1,lit_00,lit,correct,1,,,l ɛ t,l ɪ t,l ɛ t,1,vowel_error,syl1 ɪ→ɛ [vowel_error]
+human,speaker_1,lit_01,lit,mistake,1,1,backing,l k,l ɪ t,l k,1,backing;other_deletion,syl1 ɪ→∅ [other_deletion] | syl1 t→k [backing]
+human,speaker_1,lit_02,lit,mistake,1,1,vowel_error,l iː t,l ɪ t,l i t,1,vowel_error,syl1 ɪ→i [vowel_error]
+human,speaker_1,thin_00,thin,correct,1,,,θ,θ ɪ n,θ,1,final_consonant_deletion;other_deletion,syl1 ɪ→∅ [other_deletion] | syl1 n→∅ [final_consonant_deletion]
+human,speaker_1,thin_01,thin,mistake,1,1,affrication,tʃ i,θ ɪ n,tʃ i,1,affrication;final_consonant_deletion;vowel_error,syl1 θ→tʃ [affrication] | syl1 ɪ→i [vowel_error] | syl1 n→∅ [final_consonant_deletion]
+human,speaker_1,bath_00,bath,correct,1,,,b ɑ θ,b æ θ,b ɑ θ,,,
+human,speaker_1,bath_01,bath,mistake,1,1,affrication,b a θ,b æ θ,b a θ,,,
+human,speaker_1,ear_00,ear,correct,1,,,i,i,i,,,
+human,speaker_1,ear_01,ear,mistake,1,1,vowel_error,ɛ ɹ,i,ɛ,1,vowel_error,syl1 i→ɛ [vowel_error]
+human,speaker_1,speech_00,speech,correct,1,,,s p iː tʃ,s p i tʃ,s p i tʃ,,,
+human,speaker_1,speech_01,speech,mistake,1,1,cluster_reduction,p iː tʃ,s p i tʃ,p i tʃ,1,cluster_reduction,syl1 s→∅ [cluster_reduction]
+human,speaker_1,speech_02,speech,mistake,1,1,cluster_reduction,s i tʃ,s p i tʃ,s i tʃ,1,cluster_reduction,syl1 p→∅ [cluster_reduction]
+human,speaker_1,plant_00,plant,correct,1,,,p l ɑː n t,p l æ n t,p l ɑ n t,,,
+human,speaker_1,plant_01,plant,mistake,1,1,cluster_reduction,p ɑ n t,p l æ n t,p ɑ n t,1,cluster_reduction,syl1 l→∅ [cluster_reduction]
+human,speaker_1,plant_02,plant,mistake,1,1,cluster_reduction,p l ɔ t,p l æ n t,p l ɔ t,1,cluster_reduction;vowel_error,syl1 æ→ɔ [vowel_error] | syl1 n→∅ [cluster_reduction]
+human,speaker_1,make_00,make,correct,1,,,m eɪ k,m eɪ k,m eɪ k,,,
+human,speaker_1,make_01,make,mistake,1,1,final_consonant_deletion,m eɪ,m eɪ k,m eɪ,1,final_consonant_deletion,syl1 k→∅ [final_consonant_deletion]
+human,speaker_1,leave_00,leave,correct,1,,,l iː v,l i v,l i v,,,
+human,speaker_1,leave_01,leave,mistake,1,1,final_consonant_deletion,l iː,l i v,l i,1,final_consonant_deletion,syl1 v→∅ [final_consonant_deletion]
+human,speaker_1,leave_02,leave,mistake,1,1,vowel_error,l e,l i v,l e,1,final_consonant_deletion;vowel_error,syl1 i→e [vowel_error] | syl1 v→∅ [final_consonant_deletion]
+human,speaker_1,chief_00,chief,correct,1,,,tʃ iː θ,tʃ i f,tʃ i θ,1,other_substitution,syl1 f→θ [other_substitution]
+human,speaker_1,chief_01,chief,mistake,1,1,final_consonant_deletion,tʃ i,tʃ i f,tʃ i,1,final_consonant_deletion,syl1 f→∅ [final_consonant_deletion]
+human,speaker_1,stuff_00,stuff,correct,1,,,s t a f,s t ʌ f,s t a f,1,vowel_error,syl1 ʌ→a [vowel_error]
+human,speaker_1,stuff_01,stuff,mistake,1,1,cluster_reduction,t a f,s t ʌ f,t a f,1,cluster_reduction;vowel_error,syl1 s→∅ [cluster_reduction] | syl1 ʌ→a [vowel_error]
+human,speaker_1,stuff_02,stuff,mistake,1,1,cluster_reduction,s ɑ f,s t ʌ f,s ɑ f,1,cluster_reduction;vowel_error,syl1 t→∅ [cluster_reduction] | syl1 ʌ→ɑ [vowel_error]
+human,speaker_1,nice_00,nice,correct,1,,,n ɑ l aɪ s,n aɪ s,n ɑ l aɪ s,1,insertion,syl1 ∅→ɑ [insertion] | syl1 ∅→l [insertion]
+human,speaker_1,nice_01,nice,mistake,1,1,affrication,n ɑ tʃ,n aɪ s,n ɑ tʃ,1,affrication;vowel_error,syl1 aɪ→ɑ [vowel_error] | syl1 s→tʃ [affrication]
+human,speaker_1,nice_02,nice,mistake,1,1,final_consonant_deletion,n aː,n aɪ s,n a,1,final_consonant_deletion;vowel_error,syl1 aɪ→a [vowel_error] | syl1 s→∅ [final_consonant_deletion]
+human,speaker_1,any_00,any,correct,2,,,e n i,ɛ n i,e n i,,,
+human,speaker_1,any_01,any,mistake,2,1,vowel_error,ʔ e n iː,ɛ n i,e n i,,,
+human,speaker_1,very_00,very,correct,2,,,v ɛ ɹ i,v ɛ ɹ i,v ɛ ɹ i,,,
+human,speaker_1,very_01,very,mistake,2,1,vowel_error,v i ɹ i,v ɛ ɹ i,v i ɹ i,1,vowel_error,syl1 ɛ→i [vowel_error]
+human,speaker_1,parrot_00,parrot,correct,2,,,p a ɹ ɪ t,p ɛ ɹ ə t,p a ɹ ɪ t,1;2,vowel_error,syl1 ɛ→a [vowel_error] | syl2 ə→ɪ [vowel_error]
+human,speaker_1,parrot_01,parrot,mistake,2,2,vowel_error,p a r ɑ t,p ɛ ɹ ə t,p a ɹ ɑ t,1;2,vowel_error,syl1 ɛ→a [vowel_error] | syl2 ə→ɑ [vowel_error]
+human,speaker_1,parrot_02,parrot,mistake,2,2,final_consonant_deletion,p a r ɑ,p ɛ ɹ ə t,p a ɹ ɑ,1;2,final_consonant_deletion;vowel_error,syl1 ɛ→a [vowel_error] | syl2 ə→ɑ [vowel_error] | syl2 t→∅ [final_consonant_deletion]
+human,speaker_1,monkey_00,monkey,correct,2,,,m a n k i,m ʌ ŋ k i,m a n k i,1,alveolarization;fronting;vowel_error,"syl1 ʌ→a [vowel_error] | syl1 ŋ→n [fronting,alveolarization]"
+human,speaker_1,monkey_01,monkey,mistake,2,2,vowel_error,m ʌ n k eː,m ʌ ŋ k i,m ʌ n k e,1;2,alveolarization;fronting;vowel_error,"syl1 ŋ→n [fronting,alveolarization] | syl2 i→e [vowel_error]"
+human,speaker_1,tiger_00,tiger,correct,2,,,t aɪ ɡ ɚ,t aɪ ɡ ə,t aɪ ɡ ə,,,
+human,speaker_1,tiger_01,tiger,mistake,2,1,velar_assimilation;backing,k aɪ ɡ ɚ,t aɪ ɡ ə,k aɪ ɡ ə,1,backing;velar_assimilation,"syl1 t→k [backing,velar_assimilation]"
+human,speaker_1,apple_00,apple,correct,2,,,a p o l,æ p ə l,a p o l,2,vowel_error,syl2 ə→o [vowel_error]
+human,speaker_1,apple_01,apple,mistake,2,2,final_consonant_deletion,a p ə,æ p ə l,a p ə,2,final_consonant_deletion,syl2 l→∅ [final_consonant_deletion]
+human,speaker_1,pizza_00,pizza,correct,2,,,p i s a,p i t s ə,p i s a,1;2,cluster_reduction;vowel_error,syl1 t→∅ [cluster_reduction] | syl2 ə→a [vowel_error]
+human,speaker_1,pizza_01,pizza,mistake,2,1;2,affrication,t i tʃ a,p i t s ə,t i tʃ a,1;2,affrication;alveolarization;cluster_reduction;vowel_error,syl1 p→t [alveolarization] | syl1 t→∅ [cluster_reduction] | syl2 s→tʃ [affrication] | syl2 ə→a [vowel_error]

@@ -1,0 +1,50 @@
+word,n_syllables,syllables_ipa,syllables_arpabet,other_pronunciations
+cat,1,k æ t,K AE1 T,0
+dog,1,d ɔ ɡ,D AO1 G,0
+up,1,ʌ p,AH1 P,0
+run,1,ɹ ʌ n,R AH1 N,0
+tab,1,t æ b,T AE1 B,0
+sip,1,s ɪ p,S IH1 P,0
+lit,1,l ɪ t,L IH1 T,0
+thin,1,θ ɪ n,TH IH1 N,0
+bath,1,b æ θ,B AE1 TH,0
+ear,1,i ɹ,IY1 R,1
+speech,1,s p i tʃ,S P IY1 CH,0
+plant,1,p l æ n t,P L AE1 N T,0
+make,1,m eɪ k,M EY1 K,0
+leave,1,l i v,L IY1 V,0
+chief,1,tʃ i f,CH IY1 F,0
+stuff,1,s t ʌ f,S T AH1 F,0
+nice,1,n aɪ s,N AY1 S,1
+any,2,ɛ | n i,EH1 | N IY0,0
+very,2,v ɛ | ɹ i,V EH1 | R IY0,0
+parrot,2,p ɛ | ɹ ə t,P EH1 | R AH0 T,0
+monkey,2,m ʌ ŋ | k i,M AH1 NG | K IY0,0
+tiger,2,t aɪ | ɡ ɚ,T AY1 | G ER0,0
+apple,2,æ | p ə l,AE1 | P AH0 L,0
+pizza,2,p i t | s ə,P IY1 T | S AH0,0
+rabbit,2,ɹ æ | b ə t,R AE1 | B AH0 T,1
+trouser,2,t ɹ aʊ | z ɚ,T R AW1 | Z ER0,0
+laptop,2,l æ p | t ɑ p,L AE1 P | T AA2 P,0
+pencil,2,p ɛ n | s ə l,P EH1 N | S AH0 L,0
+granny,2,ɡ ɹ æ | n i,G R AE1 | N IY0,0
+earring,2,ɪ | ɹ ɪ ŋ,IH1 | R IH0 NG,1
+english,2,ɪ ŋ | ɡ l ɪ ʃ,IH1 NG | G L IH0 SH,1
+difficult,3,d ɪ | f ə | k ə l t,D IH1 | F AH0 | K AH0 L T,0
+celebrate,3,s ɛ | l ə | b ɹ eɪ t,S EH1 | L AH0 | B R EY2 T,0
+kangaroo,3,k æ ŋ | ɡ ɚ | u,K AE2 NG | G ER0 | UW1,0
+tomato,3,t ə | m eɪ | t oʊ,T AH0 | M EY1 | T OW2,1
+dinosaur,3,d aɪ | n ə | s ɔ ɹ,D AY1 | N AH0 | S AO2 R,0
+potato,3,p ə | t eɪ | t oʊ,P AH0 | T EY1 | T OW2,0
+alphabet,3,æ l | f ə | b ɛ t,AE1 L | F AH0 | B EH2 T,0
+animal,3,æ | n ə | m ə l,AE1 | N AH0 | M AH0 L,0
+elephant,3,ɛ | l ə | f ə n t,EH1 | L AH0 | F AH0 N T,0
+banana,3,b ə | n æ | n ə,B AH0 | N AE1 | N AH0,0
+butterfly,3,b ʌ | t ɚ | f l aɪ,B AH1 | T ER0 | F L AY2,0
+caterpillar,4,k æ | t ə | p ɪ | l ɚ,K AE1 | T AH0 | P IH2 | L ER0,1
+watermelon,4,w ɔ | t ɚ | m ɛ | l ə n,W AO1 | T ER0 | M EH2 | L AH0 N,0
+helicopter,4,h ɛ | l ɪ | k ɑ p | t ɚ,HH EH1 | L IH0 | K AA2 P | T ER0,0
+alligator,4,æ | l ə | ɡ eɪ | t ɚ,AE1 | L AH0 | G EY2 | T ER0,0
+television,4,t ɛ | l ə | v ɪ | ʒ ə n,T EH1 | L AH0 | V IH2 | ZH AH0 N,0
+avocado,4,æ | v ə | k ɑ | d oʊ,AE2 | V AH0 | K AA1 | D OW0,0
+macaroni,4,m æ | k ɚ | oʊ | n i,M AE2 | K ER0 | OW1 | N IY0,0

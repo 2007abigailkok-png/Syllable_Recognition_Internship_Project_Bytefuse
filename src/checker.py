@@ -1,0 +1,321 @@
+"""The checker: compare what a model HEARD with what the word SHOULD sound like,
+find the differences, say which syllables are wrong, and name the error types.
+
+    heard ─► 1. CLEAN ─► 2. LINE UP ─► 3. NAME ─► wrong syllables + error types
+    correct ┘
+
+Usage from other code:
+    from src.checker import check
+    result = check("banana", ["n", "æ", "n", "ə"])
+    result.wrong_syllables   # [1]
+    result.error_types       # {"weak_syllable_deletion"}
+
+Run directly to print the cleaning rules and a few worked examples:
+    uv run python -m src.checker
+"""
+
+import re
+from dataclasses import dataclass, field
+
+from src.phonemes import word_syllables
+
+# =====================================================================
+# 1. CLEANING (applied to BOTH the correct and the heard sounds)
+# =====================================================================
+
+# Symbols to translate into our shared set. A list means "split into several".
+SYMBOL_MAP = {
+    # plain-letter spellings of English sounds
+    "g": "ɡ", "r": "ɹ", "ɫ": "l",
+    "ɾ": "t",                              # US "flap" t, as in butter/water
+    # Mandarin-style sounds the multilingual model sometimes outputs -> closest English
+    "th": "t", "kh": "k", "ph": "p",       # aspirated stops
+    "ts.h": "tʃ", "ts.": "tʃ", "tɕh": "tʃ", "tɕ": "tʃ", "dʑ": "dʒ",
+    "ɕ": "ʃ", "s.": "ʃ", "ʂ": "ʃ", "z.": "ʒ", "ʐ": "ʒ",
+    "ts": ["t", "s"], "tsh": ["t", "s"], "dz": ["d", "z"],
+    # "syllabic" consonants written as one symbol, e.g. pencil = p ɛ n s əl
+    "əl": ["ə", "l"], "ən": ["ə", "n"], "əm": ["ə", "m"],
+    # two-letter vowel (diphthong) spellings -> one symbol each
+    "ai": "aɪ", "ɑɪ": "aɪ", "au": "aʊ", "ɑu": "aʊ", "ɑʊ": "aʊ",
+    "ei": "eɪ", "ou": "oʊ", "əʊ": "oʊ", "ɔu": "oʊ", "oi": "ɔɪ",
+    # r-coloured vowels and non-rhotic (no "r") vowel spellings
+    "ɚ": "ə", "ɝ": "ə", "əɜ": "ə",
+    "ɪə": "i", "iə": "i",                  # non-rhotic "ear"
+    "eə": "ɛ", "ɛə": "ɛ",                  # non-rhotic "air"
+}
+
+DROP = {"ʔ", ""}                           # glottal stop: not a separate English sound
+
+# Lenient mode: vowels that differ mainly by ACCENT count as the same.
+VOWEL_GROUPS = {
+    "a": ["æ", "a", "ɑ"],
+    "ə": ["ə", "ʌ", "ɜ", "ɐ"],
+    "ɛ": ["ɛ", "e"],
+    "ɪ": ["ɪ", "ɨ", "ᵻ"],
+    "ɔ": ["ɔ", "ɒ"],
+    "u": ["u", "ʉ"],
+    "oʊ": ["oʊ", "o"],
+}
+GROUP_OF = {v: name for name, members in VOWEL_GROUPS.items() for v in members}
+
+VOWEL_START = set("aeiouæɑɐɒɔəɛɜɪʊʌʉɨᵻɚɝ")
+
+
+def is_vowel(symbol: str) -> bool:
+    return bool(symbol) and symbol[0] in VOWEL_START
+
+
+def clean_symbol(token: str) -> list[str]:
+    """Clean one symbol from a model or the dictionary. May return 0, 1 or 2 symbols."""
+    t = re.sub(r"\d+$", "", token)                         # tone marks: a5 -> a
+    t = t.replace("ː", "").replace("ˑ", "").replace("ʰ", "")  # length/aspiration marks
+    if t in DROP:
+        return []
+    t = SYMBOL_MAP.get(t, t)
+    return t if isinstance(t, list) else [t]
+
+
+def drop_coda_r(symbols: list[str]) -> list[int]:
+    """Non-rhotic accents: an 'r' NOT followed by a vowel is silent.
+    Returns the positions to KEEP."""
+    keep = []
+    for i, s in enumerate(symbols):
+        next_is_vowel = i + 1 < len(symbols) and is_vowel(symbols[i + 1])
+        if s == "ɹ" and not next_is_vowel:
+            continue
+        keep.append(i)
+    return keep
+
+
+# =====================================================================
+# 2. LINING UP (edit distance)
+# =====================================================================
+
+def substitution_cost(a: str, b: str) -> float:
+    if a == b:
+        return 0
+    if is_vowel(a) != is_vowel(b):
+        return 3   # swapping a vowel for a consonant: so expensive it's never chosen
+    return 1
+
+
+def align(expected: list[str], heard: list[str]) -> list[tuple[str, int | None, int | None]]:
+    """Cheapest way to turn `expected` into `heard`.
+    Returns steps: ("match"|"sub", i, j), ("del", i, None) or ("ins", None, j)."""
+    n, m = len(expected), len(heard)
+    cost = [[0.0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        cost[i][0] = i
+    for j in range(1, m + 1):
+        cost[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            cost[i][j] = min(
+                cost[i - 1][j - 1] + substitution_cost(expected[i - 1], heard[j - 1]),
+                cost[i - 1][j] + 1,   # delete expected[i-1]
+                cost[i][j - 1] + 1,   # insert heard[j-1]
+            )
+    # Walk back from the end to recover the steps (prefer match/sub, then delete, then insert)
+    steps, i, j = [], n, m
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and cost[i][j] == cost[i - 1][j - 1] + substitution_cost(expected[i - 1], heard[j - 1]):
+            steps.append(("match" if expected[i - 1] == heard[j - 1] else "sub", i - 1, j - 1))
+            i, j = i - 1, j - 1
+        elif i > 0 and cost[i][j] == cost[i - 1][j] + 1:
+            steps.append(("del", i - 1, None))
+            i -= 1
+        else:
+            steps.append(("ins", None, j - 1))
+            j -= 1
+    return steps[::-1]
+
+
+# =====================================================================
+# 3. NAMING (sound features -> error types)
+# =====================================================================
+
+# consonant: (place, manner, voiced)
+CONSONANTS = {
+    "p": ("labial", "stop", False), "b": ("labial", "stop", True), "m": ("labial", "nasal", True),
+    "f": ("labial", "fricative", False), "v": ("labial", "fricative", True), "w": ("labial", "glide", True),
+    "θ": ("dental", "fricative", False), "ð": ("dental", "fricative", True),
+    "t": ("alveolar", "stop", False), "d": ("alveolar", "stop", True), "n": ("alveolar", "nasal", True),
+    "s": ("alveolar", "fricative", False), "z": ("alveolar", "fricative", True),
+    "l": ("alveolar", "liquid", True), "ɹ": ("alveolar", "liquid", True),
+    "ʃ": ("palatal", "fricative", False), "ʒ": ("palatal", "fricative", True),
+    "tʃ": ("palatal", "affricate", False), "dʒ": ("palatal", "affricate", True), "j": ("palatal", "glide", True),
+    "k": ("velar", "stop", False), "ɡ": ("velar", "stop", True), "ŋ": ("velar", "nasal", True),
+    "h": ("glottal", "fricative", False),
+}
+FRONT = {"labial", "dental", "alveolar"}
+
+# Differences that don't fit any of the 18 error types
+OTHER_TYPES = {"other_substitution", "other_deletion", "insertion"}
+
+
+def name_substitution(x: str, y: str, other_consonants: list[str]) -> list[str]:
+    """Error types for 'expected x was heard as y'.
+    other_consonants = the word's other consonants (for the assimilation rules)."""
+    if is_vowel(x) and is_vowel(y):
+        return ["vowel_error"]
+    if x not in CONSONANTS or y not in CONSONANTS:
+        return ["other_substitution"]
+    (px, mx, vx), (py, my, vy) = CONSONANTS[x], CONSONANTS[y]
+    others = [CONSONANTS[c] for c in other_consonants if c in CONSONANTS]
+    types = []
+    if px in FRONT and py == "velar":
+        types.append("backing")
+    if px == "velar" and py in FRONT:
+        types.append("fronting")
+    if py == "velar" and px != "velar" and any(o[0] == "velar" for o in others):
+        types.append("velar_assimilation")
+    if my == "nasal" and mx != "nasal" and any(o[1] == "nasal" for o in others):
+        types.append("nasal_assimilation")
+    if mx in ("fricative", "affricate") and my == "stop":
+        types.append("stopping")
+    if my == "affricate" and mx != "affricate":
+        types.append("affrication")
+    if mx == "affricate" and my != "affricate":
+        types.append("deaffrication")
+    if mx == "liquid" and my == "glide":
+        types.append("gliding")
+    if py == "alveolar" and px != "alveolar":
+        types.append("alveolarization")
+    if px == "palatal" and py != "palatal":
+        types.append("depalatalization")
+    if py == "labial" and px != "labial":
+        types.append("labialization")
+    if px == py and mx == my and vx != vy:
+        types.append("voicing_error")
+    return types or ["other_substitution"]
+
+
+def name_deletion(i: int, expected: list[str]) -> list[str]:
+    """Error types for 'expected[i] was left out' (weak syllables handled separately)."""
+    x = expected[i]
+    if is_vowel(x):
+        return ["other_deletion"]
+    prev_is_consonant = i > 0 and not is_vowel(expected[i - 1])
+    next_is_consonant = i + 1 < len(expected) and not is_vowel(expected[i + 1])
+    if prev_is_consonant or next_is_consonant:
+        return ["cluster_reduction"]
+    if i == len(expected) - 1:
+        return ["final_consonant_deletion"]
+    return ["other_deletion"]
+
+
+# =====================================================================
+# Putting it together
+# =====================================================================
+
+@dataclass
+class Difference:
+    kind: str                # "sub", "del" or "ins"
+    expected: str | None     # the correct sound (None for insertions)
+    heard: str | None        # what was heard (None for deletions)
+    syllable: int            # which syllable of the target word (1 = first)
+    error_types: list[str]
+
+    def __str__(self) -> str:
+        change = {"sub": f"{self.expected}→{self.heard}", "del": f"{self.expected}→∅",
+                  "ins": f"∅→{self.heard}"}[self.kind]
+        return f"syl{self.syllable} {change} [{','.join(self.error_types)}]"
+
+
+@dataclass
+class CheckResult:
+    expected: list[str]                     # cleaned correct sounds
+    heard: list[str]                        # cleaned heard sounds
+    differences: list[Difference] = field(default_factory=list)
+
+    @property
+    def wrong_syllables(self) -> list[int]:
+        return sorted({d.syllable for d in self.differences})
+
+    @property
+    def error_types(self) -> set[str]:
+        return {t for d in self.differences for t in d.error_types}
+
+
+def check(word: str, heard_tokens: list[str], strict: bool = False) -> CheckResult:
+    """Compare the heard sounds with the correct sounds of `word`.
+
+    strict=False: vowels differing only by accent count as the same (default).
+    strict=True:  every vowel symbol must match exactly.
+    """
+    # --- 1. clean both sides ---
+    syllables = word_syllables(word)
+    exp_raw, exp_syl = [], []
+    for k, syl in enumerate(syllables, start=1):
+        for p in syl.ipa:
+            for c in clean_symbol(p):
+                exp_raw.append(c)
+                exp_syl.append(k)
+    keep = drop_coda_r(exp_raw)
+    expected = [exp_raw[i] for i in keep]
+    expected_syl = [exp_syl[i] for i in keep]
+
+    heard_raw = [c for tok in heard_tokens for c in clean_symbol(tok)]
+    heard = [heard_raw[i] for i in drop_coda_r(heard_raw)]
+
+    def compare_form(s: str) -> str:
+        return s if strict else GROUP_OF.get(s, s)
+
+    # --- 2. line up (using the lenient/strict comparison form) ---
+    steps = align([compare_form(s) for s in expected], [compare_form(s) for s in heard])
+
+    # Weak syllable deletion: an UNSTRESSED syllable whose vowel was deleted
+    deleted = {i for kind, i, _ in steps if kind == "del"}
+    weak_deleted = {
+        expected_syl[i] for i in deleted
+        if is_vowel(expected[i]) and len(syllables) > 1 and not syllables[expected_syl[i] - 1].stressed
+    }
+
+    # --- 3. name each difference ---
+    result = CheckResult(expected=expected, heard=heard)
+    last_syl = 1
+    for kind, i, j in steps:
+        if i is not None:
+            last_syl = expected_syl[i]
+        if kind == "match":
+            continue
+        if kind == "sub":
+            others = [c for k, c in enumerate(expected) if k != i and not is_vowel(c)]
+            types = name_substitution(expected[i], heard[j], others)
+            result.differences.append(Difference("sub", expected[i], heard[j], expected_syl[i], types))
+        elif kind == "del":
+            syl = expected_syl[i]
+            types = ["weak_syllable_deletion"] if syl in weak_deleted else name_deletion(i, expected)
+            result.differences.append(Difference("del", expected[i], None, syl, types))
+        else:  # insertion: belongs to the syllable we were in
+            result.differences.append(Difference("ins", None, heard[j], last_syl, ["insertion"]))
+    return result
+
+
+def main() -> None:
+    print("CLEANING RULES (applied to both sides)")
+    print("  remove: tone digits (a5→a), length ː, aspiration ʰ, glottal stop ʔ")
+    print("  'r' not followed by a vowel is dropped (non-rhotic accents)")
+    for src, dst in SYMBOL_MAP.items():
+        print(f"  {src:>5} → {' '.join(dst) if isinstance(dst, list) else dst}")
+    print("\nLENIENT VOWEL GROUPS")
+    for name, members in VOWEL_GROUPS.items():
+        print(f"  {name:>3}: {', '.join(members)}")
+
+    print("\nWORKED EXAMPLES")
+    examples = [
+        ("banana", "n æ n ə"),            # weak syllable deletion
+        ("dog", "ɡ ɔ ɡ"),                 # backing + velar assimilation
+        ("speech", "p i tʃ"),             # cluster reduction
+        ("cat", "k a5"),                  # final consonant deletion (+ tone mark cleaned)
+        ("tiger", "t aɪ ɡ ə"),            # non-rhotic speaker: should be NO error
+        ("parrot", "p ɛ ɹ ɑ t"),          # vowel error (schwa said as a full vowel)
+    ]
+    for word, heard in examples:
+        r = check(word, heard.split())
+        diffs = "; ".join(str(d) for d in r.differences) or "no differences ✓"
+        print(f"  {word:<8} heard [{heard}]\n           → {diffs}")
+
+
+if __name__ == "__main__":
+    main()

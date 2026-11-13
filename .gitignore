@@ -1,0 +1,78 @@
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# =========================
+# Secrets and environment
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# =========================
+# Audio recordings and data
+# =========================
+recordings/
+data/raw/
+data/processed/
+outputs/
+
+# Audio files (remove these rules if you intend to
+# version-control permitted sample audio)
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# =========================
+# Large model files
+# =========================
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# =========================
+# Editors and IDEs
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Logs and temporary files
+# =========================
+*.log
+*.tmp
+*.bak
