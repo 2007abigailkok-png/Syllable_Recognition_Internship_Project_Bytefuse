@@ -17,6 +17,18 @@ Template for a new entry (copy and fill in):
 ---
 
 ## An Intro -> The structure of my project, as a First Year Comp-Sci student
+words.txt ─► phonemes.py ─► word_syllables.csv
+                 │
+recording_plan.py ─► recording_plan.csv
+                 │                   │
+   recorder/app.py  (human)    synthetic_voices.py  (tts)     nchlt.py  (correct speech)
+                 └──────────── all write ──► labels.csv (answer key)
+                                              │
+audio.py ─► models/*.py (via models/__init__ registry) ─► heard phones
+                                              │
+                 evaluate.py ── calls checker.py (which uses phonemes.py) ──► results/checks_*.csv
+                                              │
+                          analyse.py / charts ──► report/findings.md
 1) The model:
 - wave2vec2_phoneme.py is used to physically load the facebook/wav2vec2-lv-60-espeak-cv-ft model
 - base.py is used to define what every model should be able to do (i.e. it should be able to transcribe audio)
@@ -367,12 +379,105 @@ Results thus far:
 
 
   13/11/2026
-- To try and investigate the impact of accent on the model performance in more depth, I decided to include the NCHLT speech corpus. This includes ordinary speech from about two hundred South African Speakers, and is freely available online. The dataset contains no incorrect words, but will allow me to evaluate the misclassification rate of models.
+- To try and investigate the impact of accent on the model performance in more depth, I decided to include the NCHLT speech corpus. This includes ordinary speech from about two hundred South African Speakers, and is freely available online. The dataset contains no incorrect words, but will allow me to evaluate the misclassification rate of models. MUST CITE in final report.
 - Models I am planning to test and why:
-  - wav2vec2-lv-60-espeak -> High Phonetic feature accuracy and large amount of self-supervised pretraining (60000 hours of unlabled audio pretraining in Enlglish only). Built by Meta
+  - wav2vec2-lv-60-espeak -> High Phonetic feature accuracy and large amount of self-supervised pretraining (60000 hours of unlabled audio pretraining in Enlglish only). Built by Meta, under Apache 2.0 licencse (free, open-source). Very low-resource labeled data evaluation (trained on 10 minutes of labeled data)
   - wave2vec2-xlsr-53-espeak -> Pretrained on 53 languages, using approximately 56 000 hours of speech. May work well given the difficulty with accents. Developed by Meta in 2021.
 (NOTE: When actually developing this platform, consider using facebook/wav2vec2-xls-r-300m model. This model needs to be manually fine-tuned, which is time and resource-intensive, but may produce more accurate interpreation of South African accents.)
   - vitouphy/wav2vec2-xls-r-300m-timit-phoneme -> English-only model fine-tuned on exceptionally high-quality English audio and annotations (done by human listeners). Only American English used in training process. Built by Meta.
   - mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme -> May be the best model for my task. Fine-tuned on non-native English accents. Inclues 'manual annotations of phoneme substitutions, deletions, andditions' made by non-native speakers
+  - mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme fine-tuned using data from NCHLT corpus. Some data held out.
+  - TO DO: mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme fine-tuned using supervised implementation.
   - Allosaurus -> Very fast to run, trained on multi-corpus human phonetic datasets. Created by Carnegie Mellon University (CMU)
   - Whisper -> Speech-to-text model trained by OpenAI. Slower model that handles background data well, but may over-correct speakers' words.
+
+  - Side Note: What is Wav2Vec2?
+  1) Wave2Vec 2.0
+  - Developed by Meta AI
+  - Self-supervised development, then fine-tuned
+  - Architecture:
+  -> Feature encoder ==> Convert audio into numerical representation. Uses Convolutional Neural Network (CNN)
+  -> Context network/ Transformer ==> Look at features in relation to each other
+  -> Quantisation module ==> Convert features into discrete representations to act as learning targets
+  -> Classification layer ==> Make predictions
+  -> CTC decoding (Connectionist Temporal Classification) ==> Combine frame-by-frame phoneme predictions into final prediction
+(Sub-models)
+- wave2vec2-xlsr-53-espeak ==> Trained on multilingual data
+- wav2vec2-lv-60-espeak ==> Pre-trained on English data\
+- vitouphy/wav2vec2-xls-r-300m-timit-phoneme ==> English only, on TIMT dataset
+- mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme ==> Fine-tuned on speech from non-native English speakers
+
+
+  2) Whisper
+  -> Developed by OpenAI
+  -> Primary purpose is speech-to-text
+  -> Automatic Speech recognition model
+  -> Uses large-scale weak supervison
+  -> Architecture:
+    - Encoder ==> Cerates numerical representations to capture information about speech
+    - Decoder ==> Use encoder information to generate sequence of tokens
+    - Outputs actual WORDS
+
+3) Allosaurus
+-> Researchers from Carnegie Mellon University
+-> Recognise speech sounds across languages. Therecfore, output PHONES.
+- `supervised
+-> Architecture:
+- Language-independent encoder ==> Extract info from audio without immediately commiting to the phoneme system of a particular language
+- Universal phone predictor ==> Predicts phones likely from shared inventory of speech sounds
+- Language-dependent allophone layer ==> Maps universal phone predictions into phoneme categories associated with particular language
+- ┌─────────────────────────────┬─────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────────────────────────┐
+│            File             │                        Model                        │                          Output quirk and how it is handled                           │
+├─────────────────────────────┼─────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────┤
+│ wav2vec2_lv_60_phoneme.py   │ facebook/wav2vec2-lv-60-espeak-cv-ft                │ Outputs space-separated espeak phonemes, so text.split() is enough.                   │
+│                             │                                                     │ do_phonemize=False means the espeak system library is not needed.                     │
+├─────────────────────────────┼─────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────┤
+│ wav2vec2_xlsr_53_phoneme.py │ Same recipe with the multilingual XLSR-53 base      │ May output non-English symbols such as ts.h, which checker.py cleans up.              │
+├─────────────────────────────┼─────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────┤
+│ vitouphy_phoneme.py         │ vitouphy/wav2vec2-xls-r-300m-timit-phoneme          │ Outputs glued-together tokens with no spaces (bɑmɑnɑ). split_by_vocab() splits them   │
+│                             │                                                     │ by longest match against the model's own vocabulary. SYMBOL_FIXES maps ʧ→tʃ and g→ɡ.  │
+├─────────────────────────────┼─────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────┤
+│                             │                                                     │ Outputs IPA characters with no phone boundaries, so split_ipa() re-builds phones. It  │
+│ mrrubino_phoneme.py         │ mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme   │ joins tie-bar affricates (t͡ʃ), keeps diphthongs (aɪ), and drops stress marks. It      │
+│                             │                                                     │ never outputs schwa ə.                                                                │
+├─────────────────────────────┼─────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────┤
+│ allosaurus_phoneme.py       │ Allosaurus universal phone recogniser, English      │ It accepts only a file path, so the audio is written to a temporary WAV first.        │
+│                             │ inventory                                           │                                                                                       │
+├─────────────────────────────┼─────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────┤
+│                             │                                                     │ A different approach: speech-to-text, then dictionary lookup. It is a baseline that   │
+│ whisper_phoneme.py          │ Whisper base plus CMUdict                           │ is expected to "auto-correct" mispronunciations. Words not in CMUdict are skipped     │
+│                             │                                                     │ with a printed note.                                                                  │
+└─────────────────────────────┴─────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────────────┘
+
+
+SIDE NOTE:
+- Phone: 'Concrete, physical speech sound actally produced or heard in speech'
+- Phoneme: 'Abstract, mental unit of sound in a specific language that can change the meaning of a word.'
+
+  - For more data, I can incorporate the LibriSpeech dataset (from project Gutenberg recordings) or the DARPA TIMIT Acoustic-Phonetic Continuous Speech Corpus (American English)
+
+----------------
+TO INVESTIGATE
+----------------
+* The impact of multilingual training on model performace
+* The impact of fine-tuning a model
+ (Already had Claude Code implement continued pre-training on Wav2Vec2 mmrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme model using unlabelled audio. Propose that another model using supervised adaptation be implemented)
+* The impact of world length, certain phonemes, audio sources (e.g. background noise), vowel combinations, synthetic speech
+* Do models struggle more with specific South African Accents
+* Practical implementation of models -> How efficient are they? Run-time, storage requirements, memory usage etc?
+* If time, the impact of mapping sounds to CMU dict vs South African pronounciation dictionary
+
+--------------------------------
+EVALUATION METRICS TO CONSIDER:
+--------------------------------
+* Phoneme Error rate ==> 'Phoneme Error Rate (PER): The primary intrinsic metric, analogous to Word Error Rate (WER) in ASR. It calculates the minimum edit distance (Levenshtein distance) between the predicted phoneme sequence and the ground-truth phoneme sequence (often in International Phonetic Alphabet or IPA format), normalized by the total number of reference phonemes:
+\(\text{PER}=\frac{S+D+I}{N}\)
+(where S = substitutions, D = deletions, I = insertions, and N = total reference phonemes). Variants like weighted PER adjust error costs based on phoneme frequency or clinical severity.'
+* Precision, recall, F1-score per phoneme class/ error type/ word length
+
+
+When trying to train the second mrrubino model, I ran into a slight problem. The computer memory was too small. I adjusted batch size from 8 to 1, and am hoping for the best.
+Then, the training process became unstable (NaN). Attepted to reduce the learning rate to from 5x10e5 to 1x10e5.
+
+Model trained using the following commands: 
+caffeinate -i uv run python -m src.train_mrrubino_cont_pre --stage all --ctc-steps 1200 2>&1 | tee train_log.txt

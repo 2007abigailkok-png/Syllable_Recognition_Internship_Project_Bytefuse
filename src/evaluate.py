@@ -144,7 +144,13 @@ def main() -> None:
         evaluate_one(rows, heard_for, "oracle", args)
         return
     for key in (MODELS if args.model == "all" else [args.model]):
-        heard_for = get_transcriptions(rows, key, args.refresh)
+        try:
+            heard_for = get_transcriptions(rows, key, args.refresh)
+        except FileNotFoundError as e:
+            if args.model != "all":
+                raise
+            print(f"Skipping {key}: {e}")   # e.g. mrrubino_cont before it has been trained
+            continue
         evaluate_one(rows, heard_for, MODELS[key][0], args)
 
 

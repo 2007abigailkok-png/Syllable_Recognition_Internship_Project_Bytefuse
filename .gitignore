@@ -50,6 +50,7 @@ outputs/
 # =========================
 # Large model files
 # =========================
+models/
 *.pt
 *.pth
 *.ckpt

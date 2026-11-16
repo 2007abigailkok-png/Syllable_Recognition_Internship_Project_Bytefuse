@@ -32,6 +32,11 @@ def _mrrubino():
     return MrRubino()
 
 
+def _mrrubino_cont():
+    from .mrrubino_cont_pre import MrRubinoContPre
+    return MrRubinoContPre()
+
+
 def _allosaurus():
     from .allosaurus_phoneme import Allosaurus
     return Allosaurus("eng")
@@ -48,6 +53,7 @@ MODELS = {
     "xlsr53":     ("wav2vec2-xlsr-53-espeak-cv-ft", _xlsr53),
     "vitouphy":   ("wav2vec2-xls-r-300m-timit-phoneme", _vitouphy),
     "mrrubino":   ("wav2vec2-large-xlsr-53-l2-arctic-phoneme", _mrrubino),
+    "mrrubino_cont": ("mrrubino_cont_pre", _mrrubino_cont),
     "allosaurus": ("allosaurus-eng", _allosaurus),
     "whisper":    ("whisper-base", _whisper),
 }

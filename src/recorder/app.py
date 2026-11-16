@@ -135,4 +135,4 @@ with gr.Blocks(title="Syllable test-set recorder") as app:
 
 
 if __name__ == "__main__":
-    app.launch()
+    app.launch(share=True)
