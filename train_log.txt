@@ -1,0 +1,156 @@
+W1116 20:53:12.672000 21439 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Training pool: 67060 recordings (20 held-out speakers excluded, 20 speaker blocks)
+Using device: cpu
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 60616.31it/s]
+[transformers] [1mWav2Vec2ForPreTraining LOAD REPORT[0m from: mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme
+Key                          | Status     | 
+-----------------------------+------------+-
+lm_head.weight               | UNEXPECTED | 
+lm_head.bias                 | UNEXPECTED | 
+project_hid.weight           | MISSING    | 
+project_q.weight             | MISSING    | 
+project_hid.bias             | MISSING    | 
+quantizer.weight_proj.weight | MISSING    | 
+quantizer.weight_proj.bias   | MISSING    | 
+quantizer.codevectors        | MISSING    | 
+project_q.bias               | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+SSL: encoder loaded from mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme. Randomly initialised (not in checkpoint): 7 tensors, unused from checkpoint: 2 (the CTC head)
+[ssl 1/1000] loss 2077.693  grad norm 260.8  codebook perplexity 509.7  7.00 s/step
+[ssl 21/1000] loss 2269.796  grad norm 254.4  codebook perplexity 516.4  7.19 s/step
+[ssl 41/1000] loss 2077.183  grad norm 310.3  codebook perplexity 526.8  6.83 s/step
+[ssl 61/1000] loss 2220.968  grad norm 241.7  codebook perplexity 554.4  6.85 s/step
+[ssl 81/1000] loss 2617.115  grad norm 361.0  codebook perplexity 579.9  7.05 s/step
+[ssl 101/1000] loss 2805.668  grad norm 452.2  codebook perplexity 547.8  6.79 s/step
+[ssl 121/1000] loss 2611.038  grad norm 521.6  codebook perplexity 517.7  6.78 s/step
+[ssl 141/1000] loss 2315.411  grad norm 695.3  codebook perplexity 518.7  6.80 s/step
+[ssl 161/1000] loss 2642.697  grad norm 566.0  codebook perplexity 415.0  6.83 s/step
+[ssl 181/1000] loss 2368.851  grad norm 661.1  codebook perplexity 480.5  7.13 s/step
+[ssl 201/1000] loss 2265.026  grad norm 565.5  codebook perplexity 383.6  7.03 s/step
+[ssl 221/1000] loss 2137.507  grad norm 589.5  codebook perplexity 452.6  6.97 s/step
+[ssl 241/1000] loss 2507.984  grad norm 730.5  codebook perplexity 354.5  6.91 s/step
+[ssl 261/1000] loss 2100.654  grad norm 953.0  codebook perplexity 366.4  6.87 s/step
+[ssl 281/1000] loss 2423.371  grad norm 989.8  codebook perplexity 356.4  6.77 s/step
+[ssl 301/1000] loss 2385.557  grad norm 1296.2  codebook perplexity 424.1  6.76 s/step
+[ssl 321/1000] loss 1894.693  grad norm 682.2  codebook perplexity 385.9  6.71 s/step
+[ssl 341/1000] loss 1967.964  grad norm 780.3  codebook perplexity 377.7  6.67 s/step
+[ssl 361/1000] loss 2242.352  grad norm 1306.2  codebook perplexity 324.1  6.64 s/step
+[ssl 381/1000] loss 2128.574  grad norm 775.3  codebook perplexity 362.7  6.61 s/step
+[ssl 401/1000] loss 1916.013  grad norm 778.1  codebook perplexity 321.8  6.58 s/step
+[ssl 421/1000] loss 1943.117  grad norm 862.0  codebook perplexity 374.2  6.56 s/step
+[ssl 441/1000] loss 2237.051  grad norm 976.5  codebook perplexity 296.8  6.54 s/step
+[ssl 461/1000] loss 1914.713  grad norm 813.6  codebook perplexity 328.7  6.52 s/step
+[ssl 481/1000] loss 1861.026  grad norm 757.9  codebook perplexity 330.5  6.71 s/step
+[ssl 501/1000] loss 2248.519  grad norm 971.6  codebook perplexity 315.1  6.67 s/step
+[ssl 521/1000] loss 1494.371  grad norm 1033.4  codebook perplexity 322.3  6.70 s/step
+[ssl 541/1000] loss 1890.419  grad norm 930.3  codebook perplexity 244.2  6.64 s/step
+[ssl 561/1000] loss 2065.296  grad norm 732.1  codebook perplexity 235.7  6.61 s/step
+[ssl 581/1000] loss 2193.792  grad norm 970.1  codebook perplexity 229.7  6.61 s/step
+[ssl 601/1000] loss 1906.945  grad norm 899.9  codebook perplexity 228.1  6.61 s/step
+[ssl 621/1000] loss 1835.453  grad norm 925.0  codebook perplexity 253.0  6.60 s/step
+[ssl 641/1000] loss 2043.212  grad norm 1214.8  codebook perplexity 243.6  6.60 s/step
+[ssl 661/1000] loss 1888.136  grad norm 1058.0  codebook perplexity 213.3  6.61 s/step
+[ssl 681/1000] loss 1771.615  grad norm 1242.1  codebook perplexity 230.7  6.58 s/step
+[ssl 701/1000] loss 1818.620  grad norm 1023.2  codebook perplexity 219.0  6.57 s/step
+[ssl 721/1000] loss 1724.036  grad norm 940.0  codebook perplexity 209.9  6.57 s/step
+[ssl 741/1000] loss 1653.804  grad norm 899.1  codebook perplexity 257.0  6.56 s/step
+[ssl 761/1000] loss 1987.801  grad norm 1949.0  codebook perplexity 208.7  6.56 s/step
+[ssl 781/1000] loss 1723.583  grad norm 827.8  codebook perplexity 193.3  6.55 s/step
+[ssl 801/1000] loss 1924.057  grad norm 1265.8  codebook perplexity 244.9  6.54 s/step
+[ssl 821/1000] loss 2116.372  grad norm 1771.1  codebook perplexity 187.3  6.53 s/step
+[ssl 841/1000] loss 2211.383  grad norm 898.0  codebook perplexity 224.3  6.51 s/step
+[ssl 861/1000] loss 2026.652  grad norm 1143.5  codebook perplexity 207.5  6.49 s/step
+[ssl 881/1000] loss 2105.726  grad norm 1087.6  codebook perplexity 201.9  6.50 s/step
+[ssl 901/1000] loss 1881.694  grad norm 1105.2  codebook perplexity 193.7  6.50 s/step
+[ssl 921/1000] loss 1758.067  grad norm 966.5  codebook perplexity 254.7  6.50 s/step
+[ssl 941/1000] loss 2113.293  grad norm 1058.0  codebook perplexity 235.2  6.49 s/step
+[ssl 961/1000] loss 1849.066  grad norm 1245.0  codebook perplexity 208.0  6.48 s/step
+[ssl 981/1000] loss 2188.962  grad norm 1077.2  codebook perplexity 190.3  6.48 s/step
+[ssl 1000/1000] loss 1797.910  grad norm 945.2  codebook perplexity 186.9  6.50 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.46it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.45it/s]
+SSL done -> models/mrrubino_cont_pre/ssl
+CTC: 60680 of 67060 utterances have a complete phoneme label
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 8753.52it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: models/mrrubino_cont_pre/ssl
+Key                          | Status     | 
+-----------------------------+------------+-
+project_q.bias               | UNEXPECTED | 
+quantizer.weight_proj.weight | UNEXPECTED | 
+project_hid.weight           | UNEXPECTED | 
+quantizer.weight_proj.bias   | UNEXPECTED | 
+quantizer.codevectors        | UNEXPECTED | 
+project_q.weight             | UNEXPECTED | 
+project_hid.bias             | UNEXPECTED | 
+lm_head.bias                 | MISSING    | 
+lm_head.weight               | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[ctc 1/1200] loss 23.300  6.36 s/step
+[ctc 21/1200] loss 22.241  4.26 s/step
+[ctc 41/1200] loss 16.478  4.61 s/step
+[ctc 61/1200] loss 8.710  4.36 s/step
+[ctc 81/1200] loss 3.614  4.19 s/step
+[ctc 101/1200] loss 3.401  4.16 s/step
+[ctc 121/1200] loss 3.038  4.60 s/step
+[ctc 141/1200] loss 2.016  4.60 s/step
+[ctc 161/1200] loss 1.425  4.52 s/step
+[ctc 181/1200] loss 0.766  4.48 s/step
+[ctc 201/1200] loss 0.984  4.45 s/step
+[ctc 221/1200] loss 1.405  4.40 s/step
+[ctc 241/1200] loss 0.873  4.37 s/step
+[ctc 261/1200] loss 0.612  4.50 s/step
+[ctc 281/1200] loss 0.813  4.47 s/step
+[ctc 301/1200] loss 0.876  4.43 s/step
+[ctc 321/1200] loss 0.784  4.38 s/step
+[ctc 341/1200] loss 0.555  4.36 s/step
+[ctc 361/1200] loss 0.698  4.32 s/step
+[ctc 381/1200] loss 0.754  4.29 s/step
+[ctc 401/1200] loss 0.621  4.27 s/step
+[ctc 421/1200] loss 1.181  4.25 s/step
+[ctc 441/1200] loss 0.621  4.25 s/step
+[ctc 461/1200] loss 0.808  4.40 s/step
+[ctc 481/1200] loss 0.249  4.37 s/step
+[ctc 501/1200] loss 0.323  4.36 s/step
+[ctc 521/1200] loss 0.611  4.35 s/step
+[ctc 541/1200] loss 0.561  4.33 s/step
+[ctc 561/1200] loss 0.646  4.31 s/step
+[ctc 581/1200] loss 0.757  4.30 s/step
+[ctc 601/1200] loss 0.700  4.28 s/step
+[ctc 621/1200] loss 0.685  4.26 s/step
+[ctc 641/1200] loss 0.612  4.25 s/step
+[ctc 661/1200] loss 0.951  4.25 s/step
+[ctc 681/1200] loss 0.579  4.26 s/step
+[ctc 701/1200] loss 1.052  4.25 s/step
+[ctc 721/1200] loss 0.389  4.23 s/step
+[ctc 741/1200] loss 0.795  4.22 s/step
+[ctc 761/1200] loss 0.441  4.20 s/step
+[ctc 781/1200] loss 0.440  4.19 s/step
+[ctc 801/1200] loss 0.397  4.19 s/step
+[ctc 821/1200] loss 0.842  4.18 s/step
+[ctc 841/1200] loss 0.347  4.17 s/step
+[ctc 861/1200] loss 0.351  4.18 s/step
+[ctc 881/1200] loss 0.353  4.17 s/step
+[ctc 901/1200] loss 0.433  4.17 s/step
+[ctc 921/1200] loss 0.432  4.16 s/step
+[ctc 941/1200] loss 1.056  4.16 s/step
+[ctc 961/1200] loss 0.460  4.15 s/step
+[ctc 981/1200] loss 0.802  4.16 s/step
+[ctc 1001/1200] loss 0.501  4.18 s/step
+[ctc 1021/1200] loss 0.867  4.18 s/step
+[ctc 1041/1200] loss 0.532  4.17 s/step
+[ctc 1061/1200] loss 0.580  4.17 s/step
+[ctc 1081/1200] loss 0.572  4.16 s/step
+[ctc 1101/1200] loss 0.788  4.16 s/step
+[ctc 1121/1200] loss 0.345  4.15 s/step
+[ctc 1141/1200] loss 0.288  4.15 s/step
+[ctc 1161/1200] loss 0.550  4.15 s/step
+[ctc 1181/1200] loss 0.511  4.15 s/step
+[ctc 1200/1200] loss 0.556  4.14 s/step
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.68it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.67it/s]
+CTC done -> models/mrrubino_cont_pre

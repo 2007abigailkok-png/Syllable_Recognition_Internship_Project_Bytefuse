@@ -33,12 +33,12 @@ CACHE_DIR = RESULTS_DIR / "transcriptions"
 
 # ---------- running the model (with a cache) ----------
 
-def get_transcriptions(rows: list[dict], model_key: str, refresh: bool) -> dict[str, str]:
+def get_transcriptions(rows: list[dict], model_key: str, refresh: bool, cache_suffix='') -> dict[str, str]:
     """file path -> heard sounds (space-separated). Only runs the model on new files."""
     from src.audio import load_audio
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cache_path = CACHE_DIR / f"{MODELS[model_key][0]}.csv"
+    cache_path = CACHE_DIR / f"{MODELS[model_key][0]}{cache_suffix}.csv"
     cache = {}
     if cache_path.exists() and not refresh:
         cache = {r["file"]: r["heard"] for r in csv.DictReader(cache_path.open(encoding="utf-8"))}
@@ -48,7 +48,16 @@ def get_transcriptions(rows: list[dict], model_key: str, refresh: bool) -> dict[
         print(f"Running model on {len(todo)} new recordings (cached: {len(cache)})...")
         model = load_model(model_key)
         for k, path in enumerate(todo, start=1):
-            cache[path] = " ".join(model.transcribe(load_audio(path)))
+            if not Path(path).is_file():
+                print(f' Skipping missing recording: {path}')
+                continue
+
+            try:
+                audio = load_audio(path)
+                cache[path] = " ".join(model.transcribe(audio))
+            except(OSError, RuntimeError) as e:
+                print(f'Skipping unreadable recording: {path} ({e})')
+
             if k % 50 == 0:
                 print(f"  {k}/{len(todo)}")
         with cache_path.open("w", newline="", encoding="utf-8") as f:
@@ -132,30 +141,113 @@ def main() -> None:
     parser.add_argument("--strict", action="store_true", help="strict vowel matching")
     parser.add_argument("--oracle", action="store_true", help="use the planned sounds instead of a model")
     parser.add_argument("--refresh", action="store_true", help="re-run the model, ignoring the cache")
+    parser.add_argument('--noisy', action='store_true', help='evaluate the noisy recordings.')
+    parser.add_argument('--snr', choices=['5', '10', '20', 'all'], default= None, help='snr level for noisy recordings.')
     args = parser.parse_args()
 
-    rows = [r for r in read_labels() if args.source == "all" or r["source"] == args.source]
-    if not rows:
+    if args.snr is not None and not args.noisy:
+        raise ValueError('Cannot evaluate SNR for non-noisy recordings.')
+
+    if args.noisy:
+        if args.snr == 'all' or args.snr is None:
+            snr = ['5', '10', '20']
+        else:
+            snr = [args.snr]
+    else:
+        snr = [None]
+
+
+    original_rows = [
+        r for r in read_labels()
+        if args.source == "all" or r["source"] == args.source
+    ]
+
+    if not original_rows:
         print("No recordings found for that source.")
         return
 
-    if args.oracle:
-        heard_for = {r["file"]: r["said_ipa"].replace("|", " ") for r in rows}
-        evaluate_one(rows, heard_for, "oracle", args)
+    if args.oracle and args.noisy:
+        raise ValueError('Oracle evaluation does not use noisy recordings.')
+
+    elif args.oracle:
+        heard_for = {r["file"]: r["said_ipa"].replace("|", " ") for r in original_rows}
+        evaluate_one(original_rows, heard_for, "oracle", args)
         return
-    for key in (MODELS if args.model == "all" else [args.model]):
-        try:
-            heard_for = get_transcriptions(rows, key, args.refresh)
-        except FileNotFoundError as e:
-            if args.model != "all":
-                raise
-            print(f"Skipping {key}: {e}")   # e.g. mrrubino_cont before it has been trained
+
+
+    for snr_level in snr:
+
+        if args.noisy:
+            rows = make_noisy_rows(original_rows, snr_level)
+            print(f"\nEvaluating SNR {snr_level} dB")
+        else:
+            rows = original_rows
+
+        if not rows:
+            print(f"No recordings found for SNR {snr_level}")
             continue
-        evaluate_one(rows, heard_for, MODELS[key][0], args)
+
+        print(f"Evaluating {len(rows)} recordings")
+
+        for key in (MODELS if args.model == "all" else [args.model]):
+
+            cache_suffix = (f'_noisy_snr_{snr_level}' if args.noisy else '')
+            try:
+                heard_for = get_transcriptions(rows, key, args.refresh, cache_suffix)
+            except FileNotFoundError as e:
+                if args.model != "all":
+                    raise
+                print(f"Skipping {key}: {e}")   # e.g. mrrubino_cont before it has been trained
+                continue
+
+           # Only evaluate recordings for which we have a transcription.
+            valid_rows = [r for r in rows if r['file'] in heard_for]
+
+            if not valid_rows:
+                print('No recordings have usable transcriptions.')
+                continue
+
+            skipped = len(rows) - len(valid_rows)
+            if skipped:
+                print(f'Skipped {skipped} recordings without transcriptions.')
+
+            evaluate_one(valid_rows, heard_for, MODELS[key][0], args, snr_level)
 
 
-def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args) -> None:
+def make_noisy_rows(original_rows, snr_level):
+    noisy_rows = []
+
+  
+    for r in original_rows:
+        if r["source"] != "human" and r['source'] != 'tts':
+            continue
+
+        relative_path = Path(r["file"]).relative_to("data/recordings")
+
+        speaker = relative_path.parts[0]
+        filename = Path(*relative_path.parts[1:])
+
+        noisy_path = (
+            Path("data/recordings_noisy")
+            / speaker
+            / f"snr_{snr_level}"
+            / filename
+        )
+
+        if noisy_path.is_file():
+            new_row = r.copy()
+            new_row["file"] = str(noisy_path)
+            noisy_rows.append(new_row)
+
+    print("\nMatching recordings:", len(noisy_rows))
+    return noisy_rows
+
+def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, snr_level=None) -> None:
     """Check every recording against what the model heard, print and save the scores."""
+    if not rows:
+        print('No recordings to evaluate.')
+        return
+    
     results = []
     for r in rows:
         heard = heard_for[r["file"]]
@@ -171,13 +263,22 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args) -
         })
 
     tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"
+    if args.noisy:
+        tag += f'_noisy_snr_{snr_level}'
+    
     RESULTS_DIR.mkdir(exist_ok=True)
     with (RESULTS_DIR / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=results[0].keys())
         writer.writeheader()
         writer.writerows(results)
 
-    table = report(results, f"{name} · source={args.source} · vowels={'strict' if args.strict else 'lenient'}")
+    title = f"{name} · source={args.source} · vowels={'strict' if args.strict else 'lenient'}"
+
+    if args.noisy:
+        title += f" · SNR={snr_level} dB"
+
+    table = report(results, title)
+
     print(f"\nSaved results/checks_{tag}.csv")
     if table:  # empty when every recording is correct (e.g. NCHLT)
         with (RESULTS_DIR / f"by_error_type_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
