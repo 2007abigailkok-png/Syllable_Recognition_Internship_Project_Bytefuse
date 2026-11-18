@@ -14,6 +14,12 @@ Use --refresh to re-run the model (e.g. after changing audio processing).
 SCORES (counted per syllable, so a 3-syllable word gives 3 judgements):
   catch rate        = of the syllables that really were wrong, % the checker flagged
   false alarm rate  = of the syllables that were actually fine, % the checker flagged
+  precision         = of the syllables the checker flagged, % that really were wrong
+  F1 score          = harmonic mean of precision and catch rate (1.0 is perfect)
+
+PHONEME ERROR RATE (counted per phoneme, after the checker's cleaning and alignment):
+  (substitutions + deletions + insertions) / number of correct phonemes
+  Can exceed 100% when the model inserts many extra sounds.
 """
 
 import argparse
@@ -84,10 +90,17 @@ def score(results: list[dict]) -> dict:
             elif syl in truth: fn += 1
             elif syl in pred: fp += 1
             else: tn += 1
+
+    phonemes = sum(r["phonemes"] for r in results)
+    phoneme_errors = sum(r["substitutions"] + r["deletions"] + r["insertions"] for r in results)
+    f1_denominator = 2 * tp + fp + fn
     return {
         "recordings": len(results),
         "catch_rate": tp / (tp + fn) if tp + fn else None,
         "false_alarm_rate": fp / (fp + tn) if fp + tn else None,
+        "precision": tp / (tp + fp) if tp + fp else None,
+        "f1": 2 * tp / f1_denominator if f1_denominator else None,
+        "phoneme_error_rate": phoneme_errors / phonemes if phonemes else None,
     }
 
 
@@ -103,6 +116,10 @@ def report(results: list[dict], title: str) -> list[dict]:
     print(f"Recordings: {len(results)} ({len(mistakes)} with mistakes, {len(correct)} said correctly)\n")
     print(f"  Catch rate        {pct(overall['catch_rate'])}   (wrong syllables that were flagged)")
     print(f"  False alarm rate  {pct(overall['false_alarm_rate'])}   (fine syllables that were flagged)")
+    print(f"  Precision         {pct(overall['precision'])}   (flagged syllables that really were wrong)")
+    f1 = "  n/a" if overall["f1"] is None else f"{overall['f1']:5.2f}"
+    print(f"  F1 score          {f1}   (harmonic mean of precision and catch rate)")
+    print(f"  Phoneme error rate {pct(overall['phoneme_error_rate'])}   (substituted + deleted + inserted, per correct phoneme)")
     print(f"  Correct words passed with no flags: "
           f"{pct(sum(not r['pred_wrong_syllables'] for r in correct) / len(correct) if correct else None)}")
     print(f"  Mistake words with the error type named: "
@@ -260,6 +277,10 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
             "pred_wrong_syllables": ";".join(map(str, c.wrong_syllables)),
             "pred_error_types": ";".join(sorted(c.error_types)),
             "differences": " | ".join(str(d) for d in c.differences),
+            "phonemes": len(c.expected),
+            "substitutions": sum(d.kind == "sub" for d in c.differences),
+            "deletions": sum(d.kind == "del" for d in c.differences),
+            "insertions": sum(d.kind == "ins" for d in c.differences),
         })
 
     tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"

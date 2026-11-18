@@ -1,0 +1,641 @@
+---
+title: "Syllable mistake detection: model results"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+jupyter: python3
+execute:
+  echo: true
+---
+
+This report plots the scored results in `../results/`. Each `checks_*.csv` file holds one model's verdict on one recording set, syllable by syllable.
+
+The report has three parts: overall comparisons across models, a noise-level comparison, and then **one subsection per model** showing that model's results under every condition (lenient or strict vowels, no noise or each noise level) that has a results file.
+
+**Terms used below**
+
+- **Catch rate**: of the syllables that really were wrong, the share the checker flagged.
+- **False alarm rate**: of the syllables that were actually fine, the share the checker flagged.
+- **Precision**: of the syllables the checker flagged, the share that really were wrong.
+- **F1 score**: the harmonic mean of precision and catch rate. 1.00 is perfect; a model that flags everything or nothing scores low.
+- **Phoneme error rate (PER)**: (substitutions + deletions + insertions) divided by the number of correct phonemes, after the checker's cleaning and alignment. It can exceed 100% if a model inserts many extra sounds.
+- **Lenient vowels**: vowels that differ only by accent count as the same sound (the default).
+- **Strict vowels**: every vowel symbol must match exactly.
+- **Noisy**: the recording had Gaussian noise added at a set signal-to-noise ratio (SNR). A lower SNR means more noise. Every noise level found in `results/` is picked up automatically, so adding a new `..._noisy_snr_<dB>.csv` file and re-rendering is all it takes to include it.
+
+## Setup
+
+The plots are regenerated only when a results file (or this plotting code) has changed since the last render. Saved plots live in `report/figures/`, and `report/figures/manifest.json` stores a fingerprint of the data they came from.
+
+```{python}
+#| label: setup
+import contextlib
+import csv
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from IPython.display import Image, Markdown, display
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.ticker import PercentFormatter
+
+RESULTS = Path("../results")  # Quarto runs with report/ as the working directory
+PROJECT = Path("..").resolve()
+sys.path.insert(0, str(PROJECT))  # lets us import the project's checker
+FIG_DIR = Path("figures")
+FIG_DIR.mkdir(exist_ok=True)
+MANIFEST = FIG_DIR / "manifest.json"
+LV60 = "wav2vec2-lv-60-espeak-cv-ft"
+PLOT_VERSION = "3"  # bump when the plotting code changes, to force a rebuild
+
+# Reference palette, light mode. Slots 1-3 are validated for all-pairs use.
+BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
+INK, INK_2, SURFACE = "#0b0b0b", "#52514e", "#fcfcfb"
+CMAP = LinearSegmentedColormap.from_list("blue_ramp", [SURFACE, BLUE])  # one hue, light to dark
+plt.rcParams.update({
+    "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
+    "axes.edgecolor": INK_2, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK_2, "ytick.color": INK_2,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": True, "axes.grid.axis": "x", "grid.color": "#e4e3df", "grid.linewidth": 0.6,
+    "font.size": 10, "savefig.dpi": 150,
+})
+```
+
+## Scan of result files
+
+Each file name encodes its condition: `checks_<model>_<source>[_strict][_noisy_snr_<dB>].csv`. The scan sorts every file into one of four groups: noisy or no noise, crossed with lenient or strict vowels.
+
+```{python}
+#| label: scan
+NAME = re.compile(
+    r"^checks_(?P<model>.+?)_(?P<source>all|tts|human|nchlt)"
+    r"(?P<strict>_strict)?(?:_noisy_snr_(?P<snr>\d+))?\.csv$"
+)
+
+
+def parse_name(path):
+    m = NAME.match(path.name)
+    if m is None:
+        return None
+    return {"path": path, "model": m["model"], "source": m["source"],
+            "strict": m["strict"] is not None, "snr": m["snr"]}
+
+
+def load_rows(path):
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+FILES = []
+for p in sorted(RESULTS.glob("checks_*.csv")):
+    info = parse_name(p)
+    if info is not None:
+        info["rows"] = load_rows(p)
+        FILES.append(info)
+
+CATEGORIES = [
+    ("Noisy, lenient vowels", lambda i: bool(i["snr"]) and not i["strict"]),
+    ("Noisy, strict vowels", lambda i: bool(i["snr"]) and i["strict"]),
+    ("No noise, lenient vowels", lambda i: not i["snr"] and not i["strict"]),
+    ("No noise, strict vowels", lambda i: not i["snr"] and i["strict"]),
+]
+
+lines = ["| Category | File | Model | Source | Recordings | SNR (dB) |",
+         "|---|---|---|---|---|---|"]
+for label, test in CATEGORIES:
+    hits = [i for i in FILES if test(i)]
+    if not hits:
+        lines.append(f"| {label} | *no files found* | | | | |")
+    for i in hits:
+        lines.append(f"| {label} | `{i['path'].name}` | {i['model']} | {i['source']} "
+                     f"| {len(i['rows'])} | {i['snr'] or '-'} |")
+display(Markdown("\n".join(lines)))
+```
+
+## Scoring
+
+Scores follow `score()` and `evaluate_one()` in `src/evaluate.py`. Syllable scores count each syllable once. The phoneme counts are recomputed here with the project's checker, so every file gets PER even if it was written before those columns existed.
+
+```{python}
+#| label: scoring
+from src.checker import check  # the project's checker (imported from PROJECT)
+
+
+def add_phoneme_counts(info):
+    for r in info["rows"]:
+        c = check(r["word"], r["heard_raw"].split(), strict=info["strict"])
+        r["phonemes"] = len(c.expected)
+        r["errors"] = len(c.differences)  # substitutions + deletions + insertions
+
+
+# The checker reads data/ relative to the project root, so run it from there
+with contextlib.chdir(PROJECT):
+    for info in FILES:
+        add_phoneme_counts(info)
+
+
+def as_set(s):
+    return {x for x in s.split(";") if x}
+
+
+def score(rows):
+    """Syllable-level rates plus phoneme error rate for a group of checked recordings."""
+    if not rows:
+        return None
+    tp = fp = fn = tn = 0
+    for r in rows:
+        truth = {int(x) for x in as_set(r["true_wrong_syllables"])}
+        pred = {int(x) for x in as_set(r["pred_wrong_syllables"])}
+        for syl in range(1, int(r["n_syllables"]) + 1):
+            if syl in truth and syl in pred:
+                tp += 1
+            elif syl in truth:
+                fn += 1
+            elif syl in pred:
+                fp += 1
+            else:
+                tn += 1
+    total = tp + fp + fn + tn
+    f1_denominator = 2 * tp + fp + fn
+    phonemes = sum(r["phonemes"] for r in rows)
+    errors = sum(r["errors"] for r in rows)
+    return {
+        "catch": tp / (tp + fn) if tp + fn else None,
+        "false_alarm": fp / (fp + tn) if fp + tn else None,
+        "accuracy": (tp + tn) / total if total else None,
+        "precision": tp / (tp + fp) if tp + fp else None,
+        "f1": 2 * tp / f1_denominator if f1_denominator else None,
+        "per": errors / phonemes if phonemes else None,
+        "syllable_error": (fp + fn) / total if total else None,
+    }
+
+
+def find(model, source="all", strict=False, snr=None):
+    for i in FILES:
+        if (i["model"] == model and i["source"] == source
+                and i["strict"] == strict and i["snr"] == snr):
+            return i
+    return None
+
+
+def minus(x):
+    return None if x is None else 1 - x
+
+
+def speaker_1(rows):
+    return [r for r in rows if r["speaker"] == "speaker_1"]
+
+
+# Models with a clean, lenient file: used by the overall comparison plots
+MODELS = sorted({i["model"] for i in FILES
+                 if i["source"] == "all" and not i["strict"] and not i["snr"]})
+# Every model that has any file at all: used by the per-model sections
+ALL_MODELS = sorted({i["model"] for i in FILES})
+# Every noise level found, quietest first
+SNRS = sorted({int(i["snr"]) for i in FILES if i["snr"]}, reverse=True)
+# Levels shown on the noise plot and coverage table: always 5, 10 and 20 dB, plus any other found
+NOISE_LEVELS = sorted({5, 10, 20} | set(SNRS), reverse=True)
+
+# The three conditions compared in the F1, PER, error-type and word-length plots
+COND_NAMES = ["Lenient, all speakers", "Lenient, speaker_1", "Noisy 10 dB, speaker_1"]
+
+
+def condition_rows(model):
+    """Recordings for each condition, or None where no file exists for that model."""
+    lenient = find(model)
+    noisy = find(model, snr="10")
+    return [
+        lenient["rows"] if lenient else None,
+        speaker_1(lenient["rows"]) if lenient else None,
+        speaker_1(noisy["rows"]) if noisy else None,
+    ]
+
+
+CONDITION_ROWS = {m: condition_rows(m) for m in MODELS}
+CONDITION_SCORES = {m: [score(rs) for rs in CONDITION_ROWS[m]] for m in MODELS}
+```
+
+## Plotting helpers and regeneration
+
+```{python}
+#| label: plot-functions
+def hbars(ax, labels, series, colors, fmt="{:.0%}", percent=True, xmax=1.12, xlabel="",
+          legend=True):
+    """Grouped horizontal bars with a value label on every bar. None means n/a."""
+    n = len(series)
+    y = np.arange(len(labels))
+    h = 0.8 / n
+    for k, ((name, values), color) in enumerate(zip(series, colors)):
+        vals = [np.nan if v is None else v for v in values]
+        bars = ax.barh(y + (k - (n - 1) / 2) * h, vals, height=h * 0.9,
+                       color=color, label=name)
+        for bar, v in zip(bars, vals):
+            text = "n/a" if np.isnan(v) else fmt.format(v)
+            x = 0 if np.isnan(v) else v
+            ax.annotate(text, (x, bar.get_y() + bar.get_height() / 2),
+                        xytext=(3, 0), textcoords="offset points",
+                        va="center", fontsize=8, color=INK_2)
+    ax.set_yticks(y, labels)
+    ax.invert_yaxis()
+    ax.set_xlim(0, xmax)
+    if percent:
+        ax.xaxis.set_major_formatter(PercentFormatter(1.0))
+    ax.set_xlabel(xlabel)
+    if legend:
+        ax.legend(frameon=False, ncol=n, loc="upper center", bbox_to_anchor=(0.5, -0.12))
+
+
+def heatmap(ax, values, row_labels, col_labels, title):
+    """One-hue heatmap of rates in [0, 1]. None cells are shown as n/a."""
+    data = np.array([[np.nan if v is None else v for v in row] for row in values], dtype=float)
+    im = ax.imshow(np.ma.masked_invalid(data), cmap=CMAP, vmin=0, vmax=1, aspect="auto")
+    ax.set_xticks(range(len(col_labels)), col_labels, rotation=30, ha="right")
+    ax.set_yticks(range(len(row_labels)), row_labels)
+    ax.set_title(title, loc="left")
+    ax.grid(False)
+    for i in range(data.shape[0]):
+        for j in range(data.shape[1]):
+            v = data[i, j]
+            text = "n/a" if np.isnan(v) else f"{v:.0%}"
+            color = "white" if not np.isnan(v) and v > 0.6 else INK
+            ax.text(j, i, text, ha="center", va="center", fontsize=8, color=color)
+    return im
+
+
+def save(fig, name):
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / name, bbox_inches="tight")
+    plt.close(fig)
+
+
+def metric_series(key):
+    """One series per condition, values for every model in MODELS."""
+    return [(COND_NAMES[k], [None if CONDITION_SCORES[m][k] is None
+                             else CONDITION_SCORES[m][k][key] for m in MODELS])
+            for k in range(len(COND_NAMES))]
+
+
+EMPTY = {"catch": None, "false_alarm": None, "accuracy": None}
+
+
+def slug(text):
+    return re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
+
+
+def condition_label(info):
+    """Readable name for one results file, e.g. 'No noise, lenient' or 'Noisy 10 dB, strict'."""
+    noise = f"Noisy {info['snr']} dB" if info["snr"] else "No noise"
+    vowels = "strict" if info["strict"] else "lenient"
+    prefix = "" if info["source"] == "all" else f"{info['source']} only: "
+    return f"{prefix}{noise}, {vowels}"
+
+
+def model_files(model):
+    """A model's files, ordered: no noise first, then quieter to noisier; lenient before strict."""
+    files = [i for i in FILES if i["model"] == model]
+    return sorted(files, key=lambda i: (i["source"] != "all", i["source"],
+                                        -int(i["snr"]) if i["snr"] else -10**6,
+                                        i["strict"]))
+
+
+def model_fig_name(model):
+    return f"model_{slug(model)}.png"
+
+
+def build_model_plot(model):
+    """Accuracy bars for every condition of one model: all speakers, then speaker_1 only."""
+    files = model_files(model)
+    labels = [condition_label(i) for i in files]
+    panels = [("All speakers in each file", [score(i["rows"]) or EMPTY for i in files]),
+              ("speaker_1 only (the same speaker in every file)",
+               [score(speaker_1(i["rows"])) or EMPTY for i in files])]
+    panel_h = 0.62 * len(files) + 1.2
+    fig, axes = plt.subplots(2, 1, figsize=(9, 2 * panel_h + 1.6),
+                             gridspec_kw={"hspace": 0.55})
+    for ax, (title, per) in zip(axes, panels):
+        hbars(ax, labels, [
+            ("Catch rate", [p["catch"] for p in per]),
+            ("False alarm rate", [p["false_alarm"] for p in per]),
+            ("Overall accuracy", [p["accuracy"] for p in per]),
+        ], [BLUE, ORANGE, AQUA], xlabel="Share of syllables", legend=False)
+        ax.set_title(title, loc="left", pad=8)
+    # one shared legend at the bottom, so it never collides with the second panel's title
+    handles, names = axes[0].get_legend_handles_labels()
+    fig.legend(handles, names, frameon=False, ncol=3, loc="lower center")
+    fig.tight_layout(rect=(0, 0.05, 1, 1), h_pad=3)
+    fig.savefig(FIG_DIR / model_fig_name(model), bbox_inches="tight")
+    plt.close(fig)
+
+
+def comparable_rows(model, levels):
+    """Rows per level for one model, limited to speakers present at every level that has a file,
+    so every point on a line is scored on the same speakers."""
+    infos = {lvl: find(model, snr=lvl) for lvl in levels}
+    present = {lvl: i for lvl, i in infos.items() if i}
+    if not present:
+        return {}
+    common = set.intersection(*[{r["speaker"] for r in i["rows"]} for i in present.values()])
+    return {lvl: ([r for r in i["rows"] if r["speaker"] in common] if common else i["rows"])
+            for lvl, i in present.items()}
+
+
+def build_noise_plot():
+    """Catch, false alarm and accuracy against noise level, one panel per model with noise files.
+    The axis always shows 5, 10 and 20 dB (plus any other level found)."""
+    noisy_models = [m for m in ALL_MODELS if any(i["model"] == m and i["snr"] for i in FILES)]
+    if not noisy_models:
+        return
+    levels = [None] + [str(s) for s in NOISE_LEVELS]
+    xlabels = ["No noise"] + [f"{s} dB" for s in NOISE_LEVELS]
+    ncols = min(3, len(noisy_models))
+    nrows = -(-len(noisy_models) // ncols)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(4.4 * ncols, 3.4 * nrows),
+                             sharey=True, squeeze=False)
+    for ax in axes.flat:
+        ax.set_visible(False)
+    for ax, m in zip(axes.flat, noisy_models):
+        ax.set_visible(True)
+        rows_by_level = comparable_rows(m, levels)
+        scores = {lvl: score(rs) for lvl, rs in rows_by_level.items()}
+        for key, name, color in [("catch", "Catch rate", BLUE),
+                                 ("false_alarm", "False alarm rate", ORANGE),
+                                 ("accuracy", "Overall accuracy", AQUA)]:
+            ys = [np.nan if scores.get(lvl) is None or scores[lvl][key] is None
+                  else scores[lvl][key] for lvl in levels]
+            ax.plot(range(len(levels)), ys, marker="o", color=color, label=name)
+        ax.set_xticks(range(len(levels)), xlabels)
+        ax.set_ylim(0, 1.05)
+        ax.yaxis.set_major_formatter(PercentFormatter(1.0))
+        ax.grid(True, axis="y")
+        ax.grid(False, axis="x")
+        ax.set_title(m, loc="left", fontsize=9)
+    axes.flat[0].legend(frameon=False, fontsize=8, loc="lower left")
+    fig.suptitle("Effect of noise level (lenient vowels)", x=0.02, ha="left")
+    save(fig, "noise_levels.png")
+
+
+def build_plots():
+    # 1. Accuracy by model: no noise, lenient vowels, all sources
+    sc = {m: CONDITION_SCORES[m][0] for m in MODELS}
+    fig, ax = plt.subplots(figsize=(9, 0.55 * len(MODELS) + 1.8))
+    hbars(ax, MODELS, [
+        ("Catch rate", [sc[m]["catch"] for m in MODELS]),
+        ("Correct syllables passed (1 − false alarm)",
+         [minus(sc[m]["false_alarm"]) for m in MODELS]),
+        ("Overall accuracy", [sc[m]["accuracy"] for m in MODELS]),
+    ], [BLUE, ORANGE, AQUA], xlabel="Share of syllables (higher is better)")
+    ax.set_title("Accuracy by model (no noise, lenient vowels, all sources)", loc="left")
+    save(fig, "accuracy_by_model.png")
+
+    # 2. Error rates by model: the two ways the checker can be wrong
+    fig, ax = plt.subplots(figsize=(9, 0.55 * len(MODELS) + 1.8))
+    hbars(ax, MODELS, [
+        ("Miss rate (1 − catch)", [minus(sc[m]["catch"]) for m in MODELS]),
+        ("False alarm rate", [sc[m]["false_alarm"] for m in MODELS]),
+    ], [BLUE, ORANGE], xlabel="Share of syllables (lower is better)")
+    ax.set_title("Error rates by model (no noise, lenient vowels, all sources)", loc="left")
+    save(fig, "error_rates_by_model.png")
+
+    # 3. Performance per speaker: the main model, human and TTS speakers
+    groups = {}
+    for r in find(LV60)["rows"]:
+        if r["source"] in ("human", "tts"):
+            groups.setdefault((r["source"], r["speaker"]), []).append(r)
+    keys = sorted(groups)
+    labels = [f"{s}: {sp} (n={len(groups[(s, sp)])})" for s, sp in keys]
+    per = [score(groups[k]) for k in keys]
+    fig, ax = plt.subplots(figsize=(9, 0.5 * len(keys) + 1.8))
+    hbars(ax, labels, [
+        ("Catch rate", [p["catch"] for p in per]),
+        ("False alarm rate", [p["false_alarm"] for p in per]),
+    ], [BLUE, ORANGE], xlabel="Share of syllables")
+    ax.set_title(f"Performance per speaker ({LV60}, no noise, lenient vowels)", loc="left")
+    save(fig, "per_speaker.png")
+
+    # 4. F1 score per model
+    fig, ax = plt.subplots(figsize=(9, 0.6 * len(MODELS) + 2))
+    hbars(ax, MODELS, metric_series("f1"), [BLUE, ORANGE, AQUA],
+          fmt="{:.2f}", percent=False, xmax=1.12, xlabel="F1 score (1.00 is perfect)")
+    ax.set_title("F1 score per model (syllable level)", loc="left")
+    save(fig, "f1_by_model.png")
+
+    # 5. Phoneme error rate per model
+    series = metric_series("per")
+    top = max([v for _, vals in series for v in vals if v is not None] + [1.0])
+    fig, ax = plt.subplots(figsize=(9, 0.6 * len(MODELS) + 2))
+    hbars(ax, MODELS, series, [BLUE, ORANGE, AQUA], xmax=top * 1.15,
+          xlabel="Phoneme error rate (lower is better)")
+    ax.set_title("Phoneme error rate per model", loc="left")
+    save(fig, "phoneme_error_rate_by_model.png")
+
+    # 6. Error types by model: catch rate for each kind of mistake
+    mistakes = {m: [[r for r in rs if r["kind"] == "mistake"] if rs else None
+                    for rs in CONDITION_ROWS[m]] for m in MODELS}
+    types = sorted({t for m in MODELS for k in (0, 2) if mistakes[m][k]
+                    for r in mistakes[m][k] for t in as_set(r["true_error_types"])})
+
+    def catch_by_type(rows, t):
+        rs = [r for r in rows if t in as_set(r["true_error_types"])]
+        return score(rs)["catch"] if rs else None
+
+    type_labels = [t.replace("_", " ").capitalize() for t in types]
+    fig, axes = plt.subplots(1, 3, figsize=(max(11, 1.1 * len(types) + 6), 0.5 * len(MODELS) + 2.2),
+                             gridspec_kw={"width_ratios": [1, 1, 0.04]})
+    for ax, k in zip(axes[:2], (0, 2)):
+        values = [[None if mistakes[m][k] is None else catch_by_type(mistakes[m][k], t)
+                   for t in types] for m in MODELS]
+        im = heatmap(ax, values, MODELS, type_labels, COND_NAMES[k])
+    axes[1].set_yticks(range(len(MODELS)), [])  # same rows as the left panel
+    fig.colorbar(im, cax=axes[2], label="Catch rate (wrong syllables flagged)")
+    fig.suptitle("Catch rate by error type and model", x=0.02, ha="left")
+    save(fig, "error_types_by_model.png")
+
+    # 7. Errors by word length: syllable error rate (wrong flags + misses) per syllable count
+    lengths = sorted({int(r["n_syllables"]) for m in MODELS for k in (0, 2)
+                      if CONDITION_ROWS[m][k] for r in CONDITION_ROWS[m][k]})
+
+    def error_by_length(rows, n):
+        rs = [r for r in rows if int(r["n_syllables"]) == n]
+        return score(rs)["syllable_error"] if rs else None
+
+    length_labels = [f"{n} syllable{'s' if n > 1 else ''}" for n in lengths]
+    fig, axes = plt.subplots(1, 3, figsize=(max(11, 1.3 * len(lengths) + 6), 0.5 * len(MODELS) + 2.2),
+                             gridspec_kw={"width_ratios": [1, 1, 0.04]})
+    for ax, k in zip(axes[:2], (0, 2)):
+        values = [[None if CONDITION_ROWS[m][k] is None else error_by_length(CONDITION_ROWS[m][k], n)
+                   for n in lengths] for m in MODELS]
+        im = heatmap(ax, values, MODELS, length_labels, COND_NAMES[k])
+    axes[1].set_yticks(range(len(MODELS)), [])  # same rows as the left panel
+    fig.colorbar(im, cax=axes[2], label="Syllable error rate (wrong flags + misses)")
+    fig.suptitle("Syllable error rate by word length and model", x=0.02, ha="left")
+    save(fig, "errors_by_word_length.png")
+
+    # 8. Noise levels, and 9. one figure per model
+    build_noise_plot()
+    for m in ALL_MODELS:
+        build_model_plot(m)
+
+
+def fingerprint(paths):
+    """One hash over every input file and the plot version, so any change triggers a rebuild."""
+    h = hashlib.sha256(PLOT_VERSION.encode())
+    for p in paths:
+        h.update(p.name.encode())
+        h.update(hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()
+
+
+OUTPUTS = ["accuracy_by_model.png", "error_rates_by_model.png", "per_speaker.png",
+           "f1_by_model.png", "phoneme_error_rate_by_model.png",
+           "error_types_by_model.png", "errors_by_word_length.png"]
+if SNRS:
+    OUTPUTS.append("noise_levels.png")
+OUTPUTS += [model_fig_name(m) for m in ALL_MODELS]
+
+DATA_FILES = sorted(RESULTS.glob("checks_*.csv"))
+current = fingerprint(DATA_FILES)
+previous = json.loads(MANIFEST.read_text())["fingerprint"] if MANIFEST.exists() else None
+stale = previous != current or not all((FIG_DIR / o).exists() for o in OUTPUTS)
+
+if stale:
+    build_plots()
+    MANIFEST.write_text(json.dumps(
+        {"fingerprint": current, "files": [p.name for p in DATA_FILES]}, indent=2))
+    print("Data changed or plots missing: plots regenerated.")
+else:
+    print("Data unchanged since the last render: reusing saved plots.")
+```
+
+# Overall comparisons
+
+## Accuracy
+
+Accuracy by model, with catch rate and the share of correct syllables passed.
+
+```{python}
+#| label: fig-accuracy
+display(Image(FIG_DIR / "accuracy_by_model.png"))
+```
+
+## Error rates
+
+The same checks split into the two kinds of error: missed mistakes and false alarms.
+
+```{python}
+#| label: fig-error-rates
+display(Image(FIG_DIR / "error_rates_by_model.png"))
+```
+
+## Performance per speaker
+
+```{python}
+#| label: fig-per-speaker
+display(Image(FIG_DIR / "per_speaker.png"))
+```
+
+## F1 score per model
+
+F1 balances precision (how often a flag is right) and catch rate (how many real mistakes are flagged). The lenient and speaker_1 series show the same model on different subsets of recordings. The noisy series appears only for models that have a 10 dB file.
+
+```{python}
+#| label: fig-f1
+display(Image(FIG_DIR / "f1_by_model.png"))
+```
+
+## Phoneme error rate per model
+
+Phoneme error rate counts every substitution, deletion and insertion against the correct sounds, so it can catch errors the syllable checker does not flag.
+
+```{python}
+#| label: fig-per
+display(Image(FIG_DIR / "phoneme_error_rate_by_model.png"))
+```
+
+## Error types by model
+
+Each cell is the catch rate for that error type: of the wrong syllables in recordings with that error type, the share the checker flagged. A cell marked n/a means the model has no file for that condition, or the error type never occurs in it.
+
+```{python}
+#| label: fig-error-types
+display(Image(FIG_DIR / "error_types_by_model.png"))
+```
+
+## Errors by word length
+
+Each cell is the share of syllables with a wrong flag or a miss, grouped by how many syllables the target word has.
+
+```{python}
+#| label: fig-word-length
+display(Image(FIG_DIR / "errors_by_word_length.png"))
+```
+
+# Noise levels
+
+## Which models have which noise levels
+
+A tick means a lenient-vowel results file exists for that model at that noise level. Models with at least one noise level appear in the plot below; the more levels a model has, the more informative its line.
+
+```{python}
+#| label: noise-coverage
+header = ["No noise"] + [f"{s} dB" for s in NOISE_LEVELS]
+lines = ["| Model | " + " | ".join(header) + " |",
+         "|---|" + "---|" * len(header)]
+for m in ALL_MODELS:
+    cells = ["✓" if find(m, snr=lvl) else "–" for lvl in [None] + [str(s) for s in NOISE_LEVELS]]
+    lines.append(f"| {m} | " + " | ".join(cells) + " |")
+display(Markdown("\n".join(lines)))
+```
+
+## Effect of noise level
+
+Catch rate, false alarm rate and overall accuracy as the recording gets noisier, left to right. The axis always shows 20, 10 and 5 dB. Within each panel, every point is scored on the speakers that appear in all of that model's files, so the points are comparable. A gap in a line means that noise level has no file for that model.
+
+```{python}
+#| label: fig-noise-levels
+if SNRS:
+    display(Image(FIG_DIR / "noise_levels.png"))
+else:
+    display(Markdown("*No noisy results files found yet.*"))
+```
+
+# Results for each model
+
+Each subsection below covers one model. The top plot shows every file for that model: no noise and each noise level, with lenient and strict vowels. The first panel uses all the recordings in each file; the second uses speaker_1 only, which is the fair comparison because the noisy files cover speaker_1 only. A bar marked n/a means that file has no recordings for that group. The table underneath adds precision, F1 and phoneme error rate.
+
+```{python}
+#| label: per-model
+#| output: asis
+def pct(v):
+    return "n/a" if v is None else f"{v:.1%}"
+
+
+def table_for(files):
+    lines = ["| Condition | Speakers | Recordings | Catch | False alarm | Accuracy | Precision | F1 | PER |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for i in files:
+        for who, rows in (("all", i["rows"]), ("speaker_1", speaker_1(i["rows"]))):
+            s = score(rows)
+            if s is None:
+                continue
+            f1 = "n/a" if s["f1"] is None else f"{s['f1']:.2f}"
+            lines.append(f"| {condition_label(i)} | {who} | {len(rows)} | {pct(s['catch'])} "
+                         f"| {pct(s['false_alarm'])} | {pct(s['accuracy'])} "
+                         f"| {pct(s['precision'])} | {f1} | {pct(s['per'])} |")
+    return "\n".join(lines)
+
+
+for m in ALL_MODELS:
+    files = model_files(m)
+    print(f"\n## {m}\n")
+    print(f"{len(files)} results file{'s' if len(files) != 1 else ''}: "
+          + ", ".join(f"`{i['path'].name}`" for i in files) + "\n")
+    print(f"![]({(FIG_DIR / model_fig_name(m)).as_posix()})\n")
+    print(table_for(files) + "\n")
+```

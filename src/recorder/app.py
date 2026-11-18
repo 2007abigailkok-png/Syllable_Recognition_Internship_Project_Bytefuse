@@ -2,7 +2,7 @@
 """Browser-based recorder for building the labelled test set.
 
 Start from the project root:
-
+ uv run python -m src.recorder.app
 
 Output:
     data/recordings/<speaker>/<plan_id>_take<N>.wav

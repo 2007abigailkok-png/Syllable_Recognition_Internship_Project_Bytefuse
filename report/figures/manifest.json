@@ -1,0 +1,20 @@
+{
+  "fingerprint": "6fc4039983eb82172eae691f87f82adbd0fc08f6cbe0a4dc20a8230b16b867b9",
+  "files": [
+    "checks_allosaurus-eng_all.csv",
+    "checks_mrrubino_cont_pre_all.csv",
+    "checks_oracle_all.csv",
+    "checks_oracle_tts.csv",
+    "checks_wav2vec2-large-xlsr-53-l2-arctic-phoneme_all.csv",
+    "checks_wav2vec2-lv-60-espeak-cv-ft_all.csv",
+    "checks_wav2vec2-lv-60-espeak-cv-ft_all_noisy_snr_10.csv",
+    "checks_wav2vec2-lv-60-espeak-cv-ft_all_strict.csv",
+    "checks_wav2vec2-lv-60-espeak-cv-ft_human.csv",
+    "checks_wav2vec2-lv-60-espeak-cv-ft_nchlt.csv",
+    "checks_wav2vec2-lv-60-espeak-cv-ft_tts.csv",
+    "checks_wav2vec2-lv-60-espeak-cv-ft_tts_strict.csv",
+    "checks_wav2vec2-xls-r-300m-timit-phoneme_all.csv",
+    "checks_wav2vec2-xlsr-53-espeak-cv-ft_all.csv",
+    "checks_whisper-base_all.csv"
+  ]
+}

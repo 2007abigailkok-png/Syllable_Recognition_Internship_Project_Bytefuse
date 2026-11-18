@@ -914,3 +914,116 @@ Recordings: 1472 (829 with mistakes, 643 said correctly)
   tts_karen           87%           53%
   tts_samantha        89%           43%
   tts_tessa           86%           45%
+
+
+EXPERIMENTAL SIDE-NOTE:
+- As far as I can see, there was no data leakage in training the second mrrubino model. The NCHLT speakers used in training were explicitly excluded in load_items() in train_mrrubino_cont_pre.py
+
+
+------------------------------------
+An intro to Matplotlib and Quarto:
+------------------------------------
+ggplot2	          Matplotlib
+ggplot(data)	    plt.subplots()
+aes(x, y)	        data["x"], data["y"]
+geom_point()	    ax.scatter()
+geom_line()	      ax.plot()
+geom_col()	      ax.bar()
+geom_histogram()	ax.hist()
+labs()	          ax.set_title(), ax.set_xlabel()
+facet_wrap()	    Multiple axes using plt.subplots()
+
+
+The basics:
+'''
+uv run python src/matplotlib_prac.py
+'''
+
+
+import matplotlib.pyplot as plt
+
+x = [2, 4, 6, 4]
+y = [3, 2, 4, 6]
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+ax.scatter(x, y, color='orange', marker=(4, 0, 90), s = 100, alpha = 0.3, edgecolor = 'black')
+ax.grid(True)
+ax.set_xlim(0, 8)
+ax.set_ylim(0, 8)
+ax.set_title('My graph')
+ax.set_xlabel('X variable')
+ax.set_ylabel('Y variable')
+
+plt.show()
+
+experiments = [1, 2, 3, 4, 5]
+
+model_a = [0.65, 0.72, 0.70, 0.81, 0.85]
+model_b = [0.60, 0.68, 0.75, 0.77, 0.82]
+
+fig, ax = plt.subplots(figsize = (8, 5))
+
+ax.plot(experiments, model_a, label = 'Model A', color = 'blue')
+ax.plot(experiments, model_b, label = 'Model B', color = 'red')
+ax.legend()
+
+ax.set_xlabel('Experiment')
+ax.set_ylabel('Accuracy')
+ax.set_ylim(0, 1)
+
+plt.show()
+
+experiments = [1, 2, 3, 4, 5]
+
+accuracy_a = [0.65, 0.72, 0.70, 0.81, 0.85]
+accuracy_b = [0.60, 0.68, 0.75, 0.77, 0.82]
+
+false_alarm_a = [0.20, 0.18, 0.15, 0.12, 0.10]
+false_alarm_b = [0.25, 0.22, 0.19, 0.16, 0.14]
+
+fig, ax = plt.subplots(1, 2, figsize = (12, 5))
+ax[0].plot(experiments, model_a, label = 'Model A', color = 'blue')
+ax[0].plot(experiments, model_b, label = 'Model B', color = 'red')
+ax[0].legend()
+
+ax[0].set_xlabel('Experiment')
+ax[0].set_ylabel('Accuracy')
+ax[0].set_ylim(0, 1)
+
+ax[1].plot(experiments, model_a, label = 'Model A', color = 'blue')
+ax[1].plot(experiments, model_b, label = 'Model B', color = 'red')
+ax[1].legend()
+
+ax[1].set_xlabel('Experiment')
+ax[1].set_ylabel('Accuracy')
+ax[1].set_ylim(0, 1)
+
+plt.show()
+
+
+matrix = [
+    [80, 20],
+    [10, 90]
+]
+
+fig, ax = plt.subplots(figsize = (8, 5))
+
+image = ax.imshow(matrix)
+ax.set_title('My heatmap')
+ax.set_xlabel('Predicted class')
+ax.set_ylabel('Actual class')
+
+ax.set_xticks([0, 1])
+ax.set_xticklabels(['Incorrect', 'Correct'])
+
+ax.set_yticks([0, 1])
+ax.set_yticklabels(["Incorrect", "Correct"])
+
+for i in range(2):
+    for j in range(2):
+        ax.text(j, i, matrix[i][j])
+
+fig.colorbar(image, ax = ax, label='Value Intensity')
+
+plt.show()

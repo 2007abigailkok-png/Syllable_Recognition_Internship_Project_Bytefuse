@@ -8,7 +8,7 @@ import csv
 from datetime import datetime
 from pathlib import Path
 
-RECORDINGS_DIR = Path("data/recohhordings")
+RECORDINGS_DIR = Path("data/recordings")
 LABELS_PATH = RECORDINGS_DIR / "labels.csv"
 LABEL_COLUMNS = [
     "timestamp", "source", "speaker", "file", "plan_id", "word", "kind", "say_like",
