@@ -91,8 +91,8 @@ def score(results: list[dict]) -> dict:
             elif syl in pred: fp += 1
             else: tn += 1
 
-    phonemes = sum(r["phonemes"] for r in results)
-    phoneme_errors = sum(r["substitutions"] + r["deletions"] + r["insertions"] for r in results)
+    phonemes = sum(int(r["phonemes"]) for r in results)
+    phoneme_errors = sum(int(r["substitutions"]) + int(r["deletions"]) + int(r["insertions"]) for r in results)
     f1_denominator = 2 * tp + fp + fn
     return {
         "recordings": len(results),
@@ -234,7 +234,7 @@ def main() -> None:
 def make_noisy_rows(original_rows, snr_level):
     noisy_rows = []
 
-  
+
     for r in original_rows:
         if r["source"] != "human" and r['source'] != 'tts':
             continue
@@ -264,7 +264,7 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
     if not rows:
         print('No recordings to evaluate.')
         return
-    
+
     results = []
     for r in rows:
         heard = heard_for[r["file"]]
@@ -286,7 +286,7 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
     tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"
     if args.noisy:
         tag += f'_noisy_snr_{snr_level}'
-    
+
     RESULTS_DIR.mkdir(exist_ok=True)
     with (RESULTS_DIR / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=results[0].keys())

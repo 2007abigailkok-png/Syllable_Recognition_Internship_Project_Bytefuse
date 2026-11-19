@@ -1,4 +1,3 @@
-
 """Browser-based recorder for building the labelled test set.
 
 Start from the project root:
@@ -187,22 +186,9 @@ def jump_to_unrecorded(name: str):
     return index, prompt_markdown(index, speaker), None, ""
 
 
-def redo(last_saved_index, name: str):
-    """Return to the most recently saved item for another take."""
-
-    if last_saved_index is None:
-        return 0, prompt_markdown(0, ""), None, (
-            "⚠️ There is no saved recording to redo yet."
-        )
-
-    speaker = clean_speaker(name) if name else ""
-
-    return (
-        last_saved_index,
-        prompt_markdown(last_saved_index, speaker),
-        None,
-        "🔄 Ready to record another take.",
-    )
+def clear_take():
+    """Discard the current (unsaved) recording so the speaker can redo it."""
+    return None, "🔄 Redo recording."
 
 
 def save(index: int, name: str, consent: bool, audio, last_saved_index):
@@ -227,7 +213,7 @@ def save(index: int, name: str, consent: bool, audio, last_saved_index):
 
     if audio is None:
         return index, prompt_markdown(index, speaker), audio, (
-            "⚠️ Please record something first."
+            "⚠️ Please record something first (if you just recorded, wait a moment for it to finish uploading, then press Save again)."
         ), last_saved_index
 
     try:
@@ -366,11 +352,12 @@ with gr.Blocks(title="Syllable test-set recorder") as app:
     with gr.Row():
         back_btn = gr.Button("◀ Back")
         skip_btn = gr.Button("Skip ▶")
-        redo_btn = gr.Button("🔄 Another take of last saved")
+        rerecord_btn = gr.Button("🔄 Redo recording")
         jump_btn = gr.Button("⏭ Jump to first unrecorded")
         save_btn = gr.Button(
             "💾 Save & next",
             variant="primary",
+            interactive=False,
         )
 
     status = gr.Markdown()
@@ -402,11 +389,11 @@ with gr.Blocks(title="Syllable test-set recorder") as app:
         outputs=[index_state, prompt, mic, status],
     )
 
-    # Redo the most recently saved item.
-    redo_btn.click(
-        redo,
-        inputs=[last_saved_state, speaker_box],
-        outputs=[index_state, prompt, mic, status],
+    # Discard the current unsaved take (redo recording).
+    rerecord_btn.click(
+        clear_take,
+        inputs=None,
+        outputs=[mic, status],
     )
 
     # Save and advance.
@@ -426,6 +413,19 @@ with gr.Blocks(title="Syllable test-set recorder") as app:
             status,
             last_saved_state,
         ],
+    )
+
+    # Keep Save disabled until the recording has finished uploading (the public
+    # share link is slow, and saving too early finds no audio).
+    mic.start_recording(
+        lambda: gr.update(interactive=False),
+        inputs=None,
+        outputs=[save_btn],
+    )
+    mic.change(
+        lambda a: gr.update(interactive=a is not None),
+        inputs=[mic],
+        outputs=[save_btn],
     )
 
 

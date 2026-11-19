@@ -1,9 +1,9 @@
 error_type,priority,n,catch_rate,named_rate
-affrication,High,40,0.9555555555555556,0.725
-backing,High,71,0.9577464788732394,0.7183098591549296
-final_consonant_deletion,High,75,1.0,0.84
-nasal_assimilation,High,46,1.0,0.9782608695652174
-velar_assimilation,High,35,0.9142857142857143,0.6857142857142857
-cluster_reduction,Medium,75,0.9866666666666667,0.9066666666666666
-vowel_error,Medium,80,1.0,0.975
-weak_syllable_deletion,Medium,81,1.0,0.9135802469135802
+affrication,High,69,0.9487179487179487,0.7101449275362319
+backing,High,128,0.9609375,0.765625
+final_consonant_deletion,High,141,1.0,0.8723404255319149
+nasal_assimilation,High,82,1.0,0.9390243902439024
+velar_assimilation,High,63,0.9206349206349206,0.746031746031746
+cluster_reduction,Medium,132,0.9848484848484849,0.9318181818181818
+vowel_error,Medium,143,0.9868421052631579,0.972027972027972
+weak_syllable_deletion,Medium,143,1.0,0.8671328671328671

@@ -479,6 +479,10 @@ EVALUATION METRICS TO CONSIDER:
 When trying to train the second mrrubino model, I ran into a slight problem. The computer memory was too small. I adjusted batch size from 8 to 1, and am hoping for the best.
 Then, the training process became unstable (NaN). Attepted to reduce the learning rate to from 5x10e5 to 1x10e5.
 
+New model Architecture: mrrubino_cont_pre:
+
+
+
 Model trained using the following commands: 
 caffeinate -i uv run python -m src.train_mrrubino_cont_pre --stage all --ctc-steps 1200 2>&1 | tee train_log.txt
 

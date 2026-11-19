@@ -144,3 +144,1130 @@ data/recordings_noisy/speaker_1/snr_10/avocado_01_take1.wav,a b k ɑ d ə
 data/recordings_noisy/speaker_1/snr_10/avocado_02_take1.wav,æ v ə k ɔ d ə
 data/recordings_noisy/speaker_1/snr_10/macaroni_00_take1.wav,m a k a v a l m i
 data/recordings_noisy/speaker_1/snr_10/macaroni_01_take1.wav,m a k u ɹ a j i
+data/recordings_noisy/tts_tessa/snr_10/cat_00_take1.wav,th a5
+data/recordings_noisy/tts_tessa/snr_10/cat_01_take1.wav,th ɑ5
+data/recordings_noisy/tts_tessa/snr_10/cat_02_take1.wav,th a5
+data/recordings_noisy/tts_tessa/snr_10/dog_00_take1.wav,tɕ onɡ5
+data/recordings_noisy/tts_tessa/snr_10/dog_01_take1.wav,t
+data/recordings_noisy/tts_tessa/snr_10/dog_02_take1.wav,w əɜ
+data/recordings_noisy/tts_tessa/snr_10/up_00_take1.wav,a
+data/recordings_noisy/tts_tessa/snr_10/up_01_take1.wav,x ɑ5
+data/recordings_noisy/tts_tessa/snr_10/up_02_take1.wav,f
+data/recordings_noisy/tts_tessa/snr_10/run_00_take1.wav,l aː n
+data/recordings_noisy/tts_tessa/snr_10/run_01_take1.wav,n ɑ n
+data/recordings_noisy/tts_tessa/snr_10/run_02_take1.wav,b aː
+data/recordings_noisy/tts_tessa/snr_10/tab_00_take1.wav,th a5 n
+data/recordings_noisy/tts_tessa/snr_10/tab_01_take1.wav,th a5
+data/recordings_noisy/tts_tessa/snr_10/tab_02_take1.wav,ts.h a5
+data/recordings_noisy/tts_tessa/snr_10/sip_00_take1.wav,s i.5
+data/recordings_noisy/tts_tessa/snr_10/sip_01_take1.wav,ʃ i f
+data/recordings_noisy/tts_tessa/snr_10/sip_02_take1.wav,s i5
+data/recordings_noisy/tts_tessa/snr_10/lit_00_take1.wav,l
+data/recordings_noisy/tts_tessa/snr_10/lit_01_take1.wav,l i
+data/recordings_noisy/tts_tessa/snr_10/lit_02_take1.wav,i
+data/recordings_noisy/tts_tessa/snr_10/thin_00_take1.wav,i5 n
+data/recordings_noisy/tts_tessa/snr_10/thin_01_take1.wav,ɕ i5
+data/recordings_noisy/tts_tessa/snr_10/bath_00_take1.wav,f w a5
+data/recordings_noisy/tts_tessa/snr_10/bath_01_take1.wav,s a t
+data/recordings_noisy/tts_tessa/snr_10/ear_00_take1.wav,iɛ5
+data/recordings_noisy/tts_tessa/snr_10/ear_01_take1.wav,iɛ5
+data/recordings_noisy/tts_tessa/snr_10/speech_00_take1.wav,s p iː tʃ
+data/recordings_noisy/tts_tessa/snr_10/speech_01_take1.wav,f i t
+data/recordings_noisy/tts_tessa/snr_10/speech_02_take1.wav,s iː dʒ
+data/recordings_noisy/tts_tessa/snr_10/plant_00_take1.wav,l ɑ ŋ
+data/recordings_noisy/tts_tessa/snr_10/plant_01_take1.wav,th a5 n
+data/recordings_noisy/tts_tessa/snr_10/plant_02_take1.wav,l a
+data/recordings_noisy/tts_tessa/snr_10/make_00_take1.wav,n eɪ
+data/recordings_noisy/tts_tessa/snr_10/make_01_take1.wav,m eː
+data/recordings_noisy/tts_tessa/snr_10/leave_00_take1.wav,i
+data/recordings_noisy/tts_tessa/snr_10/leave_01_take1.wav,l i5
+data/recordings_noisy/tts_tessa/snr_10/leave_02_take1.wav,l i
+data/recordings_noisy/tts_tessa/snr_10/chief_00_take1.wav,tɕh i5
+data/recordings_noisy/tts_tessa/snr_10/chief_01_take1.wav,th i5
+data/recordings_noisy/tts_tessa/snr_10/stuff_00_take1.wav,t a
+data/recordings_noisy/tts_tessa/snr_10/stuff_01_take1.wav,ts.h a5
+data/recordings_noisy/tts_tessa/snr_10/stuff_02_take1.wav,s ɑ
+data/recordings_noisy/tts_tessa/snr_10/nice_00_take1.wav,n aɪ
+data/recordings_noisy/tts_tessa/snr_10/nice_01_take1.wav,k
+data/recordings_noisy/tts_tessa/snr_10/nice_02_take1.wav,n aː
+data/recordings_noisy/tts_tessa/snr_10/any_00_take1.wav,i
+data/recordings_noisy/tts_tessa/snr_10/any_01_take1.wav,t aɪ i
+data/recordings_noisy/tts_tessa/snr_10/very_00_take1.wav,t i ɹ i
+data/recordings_noisy/tts_tessa/snr_10/very_01_take1.wav,d i
+data/recordings_noisy/tts_tessa/snr_10/parrot_00_take1.wav,th a5 n
+data/recordings_noisy/tts_tessa/snr_10/parrot_01_take1.wav,th eː m
+data/recordings_noisy/tts_tessa/snr_10/parrot_02_take1.wav,th a5 l əɜ
+data/recordings_noisy/tts_tessa/snr_10/monkey_00_take1.wav,m a ŋ k i
+data/recordings_noisy/tts_tessa/snr_10/monkey_01_take1.wav,m a5 n th ei5
+data/recordings_noisy/tts_tessa/snr_10/tiger_00_take1.wav,th ɑ5 t əɜ
+data/recordings_noisy/tts_tessa/snr_10/tiger_01_take1.wav,th ɑ5 k əɜ
+data/recordings_noisy/tts_tessa/snr_10/apple_00_take1.wav,a f
+data/recordings_noisy/tts_tessa/snr_10/apple_01_take1.wav,a k a
+data/recordings_noisy/tts_tessa/snr_10/pizza_00_take1.wav,th i5 ts ə5 n
+data/recordings_noisy/tts_tessa/snr_10/pizza_01_take1.wav,f i tʃ a
+data/recordings_noisy/tts_tessa/snr_10/rabbit_00_take1.wav,l a ð
+data/recordings_noisy/tts_tessa/snr_10/rabbit_01_take1.wav,l a5 p a5 n
+data/recordings_noisy/tts_tessa/snr_10/rabbit_02_take1.wav,n a d
+data/recordings_noisy/tts_tessa/snr_10/trouser_00_take1.wav,x ɑu5 z əɜ
+data/recordings_noisy/tts_tessa/snr_10/trouser_01_take1.wav,th ɑu5 ts. əɜ
+data/recordings_noisy/tts_tessa/snr_10/trouser_02_take1.wav,p l aʊ z ə
+data/recordings_noisy/tts_tessa/snr_10/laptop_00_take1.wav,n a t w a
+data/recordings_noisy/tts_tessa/snr_10/laptop_01_take1.wav,n a t ʉ
+data/recordings_noisy/tts_tessa/snr_10/laptop_02_take1.wav,n a k ɑ
+data/recordings_noisy/tts_tessa/snr_10/pencil_00_take1.wav,ph ə5 n ts. ə5
+data/recordings_noisy/tts_tessa/snr_10/pencil_01_take1.wav,th ə5 n ts.h ə5
+data/recordings_noisy/tts_tessa/snr_10/pencil_02_take1.wav,n e n t o
+data/recordings_noisy/tts_tessa/snr_10/pencil_03_take1.wav,th i5 n ɕ i5
+data/recordings_noisy/tts_tessa/snr_10/granny_00_take1.wav,ɹ aː n
+data/recordings_noisy/tts_tessa/snr_10/granny_01_take1.wav,dʒ a n i
+data/recordings_noisy/tts_tessa/snr_10/granny_02_take1.wav,n a l
+data/recordings_noisy/tts_tessa/snr_10/earring_00_take1.wav,i l i
+data/recordings_noisy/tts_tessa/snr_10/earring_01_take1.wav,y5
+data/recordings_noisy/tts_tessa/snr_10/english_00_take1.wav,ɪ ŋ l ɪ ʃ
+data/recordings_noisy/tts_tessa/snr_10/english_01_take1.wav,i n d i ʃ
+data/recordings_noisy/tts_tessa/snr_10/english_02_take1.wav,ɪ ŋ ɡ ɪ ʃ
+data/recordings_noisy/tts_tessa/snr_10/difficult_00_take1.wav,l e f i k ɔ̃
+data/recordings_noisy/tts_tessa/snr_10/difficult_01_take1.wav,l i.5 f k onɡ5
+data/recordings_noisy/tts_tessa/snr_10/difficult_02_take1.wav,d ə k ɑ̃
+data/recordings_noisy/tts_tessa/snr_10/difficult_03_take1.wav,ʃ e t i k ɑ
+data/recordings_noisy/tts_tessa/snr_10/celebrate_00_take1.wav,s ei5 l k w ei5
+data/recordings_noisy/tts_tessa/snr_10/celebrate_01_take1.wav,s a l d
+data/recordings_noisy/tts_tessa/snr_10/celebrate_02_take1.wav,s ɐ̃ b i
+data/recordings_noisy/tts_tessa/snr_10/kangaroo_00_take1.wav,k a n d l
+data/recordings_noisy/tts_tessa/snr_10/kangaroo_01_take1.wav,a n h iː
+data/recordings_noisy/tts_tessa/snr_10/tomato_00_take1.wav,ts. i.5 m ɑ5 əɜ
+data/recordings_noisy/tts_tessa/snr_10/tomato_01_take1.wav,m ɑu5 kh əɜ
+data/recordings_noisy/tts_tessa/snr_10/tomato_02_take1.wav,f ʌ n æ t ɚ
+data/recordings_noisy/tts_tessa/snr_10/tomato_03_take1.wav,l ə n a t o
+data/recordings_noisy/tts_tessa/snr_10/dinosaur_00_take1.wav,ts. a5 j y5 s u5
+data/recordings_noisy/tts_tessa/snr_10/dinosaur_01_take1.wav,i d i s o
+data/recordings_noisy/tts_tessa/snr_10/dinosaur_02_take1.wav,ts. i n u s ɔ̃
+data/recordings_noisy/tts_tessa/snr_10/potato_00_take1.wav,i.5 th ei5 ts.h ə5
+data/recordings_noisy/tts_tessa/snr_10/potato_01_take1.wav,ts.h ei5 th əɜ
+data/recordings_noisy/tts_tessa/snr_10/potato_02_take1.wav,th o5 th ei5 th əɜ
+data/recordings_noisy/tts_tessa/snr_10/potato_03_take1.wav,th o5 th a5 ŋ th əɜ
+data/recordings_noisy/tts_tessa/snr_10/alphabet_00_take1.wav,ɑ k ʉ d e
+data/recordings_noisy/tts_tessa/snr_10/alphabet_01_take1.wav,a5 ŋ f ei5 p iɛ5
+data/recordings_noisy/tts_tessa/snr_10/alphabet_02_take1.wav,a l f ei5
+data/recordings_noisy/tts_tessa/snr_10/animal_00_take1.wav,th a5 n i5 onɡ5
+data/recordings_noisy/tts_tessa/snr_10/animal_01_take1.wav,əɜ n ɑ5 m ɑ5 w oɜ
+data/recordings_noisy/tts_tessa/snr_10/animal_02_take1.wav,th a5 n
+data/recordings_noisy/tts_tessa/snr_10/animal_03_take1.wav,a n n o
+data/recordings_noisy/tts_tessa/snr_10/elephant_00_take1.wav,a l k
+data/recordings_noisy/tts_tessa/snr_10/elephant_01_take1.wav,e l f ʉ
+data/recordings_noisy/tts_tessa/snr_10/elephant_02_take1.wav,a l t
+data/recordings_noisy/tts_tessa/snr_10/banana_00_take1.wav,ʉ m a n
+data/recordings_noisy/tts_tessa/snr_10/banana_01_take1.wav,n a
+data/recordings_noisy/tts_tessa/snr_10/banana_02_take1.wav,m a n l a n
+data/recordings_noisy/tts_tessa/snr_10/banana_03_take1.wav,f a5 n əɜ n ɑ5
+data/recordings_noisy/tts_tessa/snr_10/butterfly_00_take1.wav,f a t ə f m a
+data/recordings_noisy/tts_tessa/snr_10/butterfly_01_take1.wav,f a5 tɕh i.5 ph iɜ
+data/recordings_noisy/tts_tessa/snr_10/butterfly_02_take1.wav,v a t m a
+data/recordings_noisy/tts_tessa/snr_10/caterpillar_00_take1.wav,kh iɑ5 tɕh i.5 p i5 l əɜ
+data/recordings_noisy/tts_tessa/snr_10/caterpillar_01_take1.wav,kh o5 f i5 l a
+data/recordings_noisy/tts_tessa/snr_10/caterpillar_02_take1.wav,k a t t i d a
+data/recordings_noisy/tts_tessa/snr_10/watermelon_00_take1.wav,d t n a d
+data/recordings_noisy/tts_tessa/snr_10/watermelon_01_take1.wav,v aː n l ʉ
+data/recordings_noisy/tts_tessa/snr_10/watermelon_02_take1.wav,l i n a l
+data/recordings_noisy/tts_tessa/snr_10/helicopter_00_take1.wav,f a l i q a q dʒ a
+data/recordings_noisy/tts_tessa/snr_10/helicopter_01_take1.wav,h a k a t a
+data/recordings_noisy/tts_tessa/snr_10/helicopter_02_take1.wav,f a l p ʉ t a n
+data/recordings_noisy/tts_tessa/snr_10/alligator_00_take1.wav,a5 l i5 k ei5 ts.h əɜ
+data/recordings_noisy/tts_tessa/snr_10/alligator_01_take1.wav,a5 u5 t ei5 ts.h ə5
+data/recordings_noisy/tts_tessa/snr_10/alligator_02_take1.wav,ʔ a l i b k a
+data/recordings_noisy/tts_tessa/snr_10/television_00_take1.wav,t a m f ʃ
+data/recordings_noisy/tts_tessa/snr_10/television_01_take1.wav,tɕ i.5 f i5 s. əɜ
+data/recordings_noisy/tts_tessa/snr_10/television_02_take1.wav,t ə l ɛ v d n
+data/recordings_noisy/tts_tessa/snr_10/television_03_take1.wav,l aː l f ts. n
+data/recordings_noisy/tts_tessa/snr_10/avocado_00_take1.wav,a5 f o5 kh a5 ts. əɜ
+data/recordings_noisy/tts_tessa/snr_10/avocado_01_take1.wav,ɑ5 th a t
+data/recordings_noisy/tts_tessa/snr_10/avocado_02_take1.wav,a v k a ɡ ɔ
+data/recordings_noisy/tts_tessa/snr_10/macaroni_00_take1.wav,n a k u b ɑ n i
+data/recordings_noisy/tts_tessa/snr_10/macaroni_01_take1.wav,n k œ j i
+data/recordings_noisy/tts_daniel/snr_10/cat_00_take1.wav,k a r
+data/recordings_noisy/tts_daniel/snr_10/cat_01_take1.wav,s. a5
+data/recordings_noisy/tts_daniel/snr_10/cat_02_take1.wav,f a5
+data/recordings_noisy/tts_daniel/snr_10/dog_00_take1.wav,tɕ ɑ
+data/recordings_noisy/tts_daniel/snr_10/dog_01_take1.wav,i.5
+data/recordings_noisy/tts_daniel/snr_10/dog_02_take1.wav,d ɑ
+data/recordings_noisy/tts_daniel/snr_10/up_00_take1.wav,t ɑ
+data/recordings_noisy/tts_daniel/snr_10/up_01_take1.wav,t a
+data/recordings_noisy/tts_daniel/snr_10/up_02_take1.wav,
+data/recordings_noisy/tts_daniel/snr_10/run_00_take1.wav,a5
+data/recordings_noisy/tts_daniel/snr_10/run_01_take1.wav,n a
+data/recordings_noisy/tts_daniel/snr_10/run_02_take1.wav,l aː
+data/recordings_noisy/tts_daniel/snr_10/tab_00_take1.wav,th a5
+data/recordings_noisy/tts_daniel/snr_10/tab_01_take1.wav,f a5 m
+data/recordings_noisy/tts_daniel/snr_10/tab_02_take1.wav,s. a5
+data/recordings_noisy/tts_daniel/snr_10/sip_00_take1.wav,s ei5
+data/recordings_noisy/tts_daniel/snr_10/sip_01_take1.wav,s. ə5
+data/recordings_noisy/tts_daniel/snr_10/sip_02_take1.wav,s i5
+data/recordings_noisy/tts_daniel/snr_10/lit_00_take1.wav,l eː
+data/recordings_noisy/tts_daniel/snr_10/lit_01_take1.wav,l eː
+data/recordings_noisy/tts_daniel/snr_10/lit_02_take1.wav,l eɪ
+data/recordings_noisy/tts_daniel/snr_10/thin_00_take1.wav,t iɛ5
+data/recordings_noisy/tts_daniel/snr_10/thin_01_take1.wav,s. ə5 n
+data/recordings_noisy/tts_daniel/snr_10/bath_00_take1.wav,b a
+data/recordings_noisy/tts_daniel/snr_10/bath_01_take1.wav,b a t
+data/recordings_noisy/tts_daniel/snr_10/ear_00_take1.wav,i
+data/recordings_noisy/tts_daniel/snr_10/ear_01_take1.wav,t əɜ
+data/recordings_noisy/tts_daniel/snr_10/speech_00_take1.wav,i t
+data/recordings_noisy/tts_daniel/snr_10/speech_01_take1.wav,f iː t
+data/recordings_noisy/tts_daniel/snr_10/speech_02_take1.wav,s iː t
+data/recordings_noisy/tts_daniel/snr_10/plant_00_take1.wav,w a5
+data/recordings_noisy/tts_daniel/snr_10/plant_01_take1.wav,t a5 n
+data/recordings_noisy/tts_daniel/snr_10/plant_02_take1.wav,f w ɑ5
+data/recordings_noisy/tts_daniel/snr_10/make_00_take1.wav,m eɪ
+data/recordings_noisy/tts_daniel/snr_10/make_01_take1.wav,m ɛ
+data/recordings_noisy/tts_daniel/snr_10/leave_00_take1.wav,l iː
+data/recordings_noisy/tts_daniel/snr_10/leave_01_take1.wav,l i
+data/recordings_noisy/tts_daniel/snr_10/leave_02_take1.wav,l eː
+data/recordings_noisy/tts_daniel/snr_10/chief_00_take1.wav,s. i5
+data/recordings_noisy/tts_daniel/snr_10/chief_01_take1.wav,ts.h i5
+data/recordings_noisy/tts_daniel/snr_10/stuff_00_take1.wav,s a
+data/recordings_noisy/tts_daniel/snr_10/stuff_01_take1.wav,th a5
+data/recordings_noisy/tts_daniel/snr_10/stuff_02_take1.wav,s a5
+data/recordings_noisy/tts_daniel/snr_10/nice_00_take1.wav,n a i
+data/recordings_noisy/tts_daniel/snr_10/nice_01_take1.wav,l ɪ t
+data/recordings_noisy/tts_daniel/snr_10/nice_02_take1.wav,m aː
+data/recordings_noisy/tts_daniel/snr_10/any_00_take1.wav,a ɹ i
+data/recordings_noisy/tts_daniel/snr_10/any_01_take1.wav,e ɡ i
+data/recordings_noisy/tts_daniel/snr_10/very_00_take1.wav,v ɛ ɹ i
+data/recordings_noisy/tts_daniel/snr_10/very_01_take1.wav,l i5 w ei5
+data/recordings_noisy/tts_daniel/snr_10/parrot_00_take1.wav,th a5
+data/recordings_noisy/tts_daniel/snr_10/parrot_01_take1.wav,ph ei5 p ɑu5
+data/recordings_noisy/tts_daniel/snr_10/parrot_02_take1.wav,th ɑ5 ʐ
+data/recordings_noisy/tts_daniel/snr_10/monkey_00_take1.wav,m a5 ŋ k iɜ
+data/recordings_noisy/tts_daniel/snr_10/monkey_01_take1.wav,m ʌ n k aɪ
+data/recordings_noisy/tts_daniel/snr_10/tiger_00_take1.wav,x ai5 k ə1
+data/recordings_noisy/tts_daniel/snr_10/tiger_01_take1.wav,x ai5 t ə1
+data/recordings_noisy/tts_daniel/snr_10/apple_00_take1.wav,aː f o
+data/recordings_noisy/tts_daniel/snr_10/apple_01_take1.wav,a p aː
+data/recordings_noisy/tts_daniel/snr_10/pizza_00_take1.wav,v i ts a
+data/recordings_noisy/tts_daniel/snr_10/pizza_01_take1.wav,ei5 tɕh iɑ5
+data/recordings_noisy/tts_daniel/snr_10/rabbit_00_take1.wav,ɹ a v ʉ
+data/recordings_noisy/tts_daniel/snr_10/rabbit_01_take1.wav,w ai5 p ɑ5
+data/recordings_noisy/tts_daniel/snr_10/rabbit_02_take1.wav,ɹ a m b eː
+data/recordings_noisy/tts_daniel/snr_10/trouser_00_take1.wav,f a5 ts əɜ
+data/recordings_noisy/tts_daniel/snr_10/trouser_01_take1.wav,ts.h a5 ts əɜ
+data/recordings_noisy/tts_daniel/snr_10/trouser_02_take1.wav,k w a5 f əɜ
+data/recordings_noisy/tts_daniel/snr_10/laptop_00_take1.wav,m a t ɑ
+data/recordings_noisy/tts_daniel/snr_10/laptop_01_take1.wav,m a t o
+data/recordings_noisy/tts_daniel/snr_10/laptop_02_take1.wav,m a t ɑ
+data/recordings_noisy/tts_daniel/snr_10/pencil_00_take1.wav,ph iɛ5 n ts ou5
+data/recordings_noisy/tts_daniel/snr_10/pencil_01_take1.wav,th a5 n tɕh onɡ5
+data/recordings_noisy/tts_daniel/snr_10/pencil_02_take1.wav,m ɛ n t o
+data/recordings_noisy/tts_daniel/snr_10/pencil_03_take1.wav,p ɛ n s o
+data/recordings_noisy/tts_daniel/snr_10/granny_00_take1.wav,ɡ ɹ a n i
+data/recordings_noisy/tts_daniel/snr_10/granny_01_take1.wav,ɡ a n i
+data/recordings_noisy/tts_daniel/snr_10/granny_02_take1.wav,m a r i
+data/recordings_noisy/tts_daniel/snr_10/earring_00_take1.wav,i ɹ ʉ
+data/recordings_noisy/tts_daniel/snr_10/earring_01_take1.wav,p i5 ei5
+data/recordings_noisy/tts_daniel/snr_10/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings_noisy/tts_daniel/snr_10/english_01_take1.wav,ɛ ŋ ɡ ə ʃ
+data/recordings_noisy/tts_daniel/snr_10/english_02_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings_noisy/tts_daniel/snr_10/difficult_00_take1.wav,l e t əɜ k ɔ
+data/recordings_noisy/tts_daniel/snr_10/difficult_01_take1.wav,d ə f e t ɑ̃
+data/recordings_noisy/tts_daniel/snr_10/difficult_02_take1.wav,v ɪ t aʊ l
+data/recordings_noisy/tts_daniel/snr_10/difficult_03_take1.wav,dʒ iɛ5 f t ɑu5
+data/recordings_noisy/tts_daniel/snr_10/celebrate_00_take1.wav,s a l ə ɡ ɹ eɪ
+data/recordings_noisy/tts_daniel/snr_10/celebrate_01_take1.wav,t a l a b a
+data/recordings_noisy/tts_daniel/snr_10/celebrate_02_take1.wav,s aʊ b ɹ ʌ
+data/recordings_noisy/tts_daniel/snr_10/kangaroo_00_take1.wav,k ʌ n d ʉ ɹ ʉ
+data/recordings_noisy/tts_daniel/snr_10/kangaroo_01_take1.wav,k a5 n b ʉ
+data/recordings_noisy/tts_daniel/snr_10/tomato_00_take1.wav,th i.5 m ɑ5 th əɜ
+data/recordings_noisy/tts_daniel/snr_10/tomato_01_take1.wav,m ɑ5 th əɜ
+data/recordings_noisy/tts_daniel/snr_10/tomato_02_take1.wav,t ə m ai5 t oɜ
+data/recordings_noisy/tts_daniel/snr_10/tomato_03_take1.wav,n oʊ m æ t ɚ
+data/recordings_noisy/tts_daniel/snr_10/dinosaur_00_take1.wav,t ai5 l ə1 s ou5
+data/recordings_noisy/tts_daniel/snr_10/dinosaur_01_take1.wav,n i m ɐ s o
+data/recordings_noisy/tts_daniel/snr_10/dinosaur_02_take1.wav,tɕ i5 n ə1 tsh ou5
+data/recordings_noisy/tts_daniel/snr_10/potato_00_take1.wav,p o5 th ai5 th əɜ
+data/recordings_noisy/tts_daniel/snr_10/potato_01_take1.wav,ts.h ei5 th əɜ
+data/recordings_noisy/tts_daniel/snr_10/potato_02_take1.wav,th ə5 th ei5 kh əɜ
+data/recordings_noisy/tts_daniel/snr_10/potato_03_take1.wav,x ei5 th ɑu5 tsh əɜ
+data/recordings_noisy/tts_daniel/snr_10/alphabet_00_take1.wav,a h uː f ɑ b a
+data/recordings_noisy/tts_daniel/snr_10/alphabet_01_take1.wav,a l p aɪ ɡ aɪ
+data/recordings_noisy/tts_daniel/snr_10/alphabet_02_take1.wav,a f əɜ
+data/recordings_noisy/tts_daniel/snr_10/animal_00_take1.wav,a n i m a
+data/recordings_noisy/tts_daniel/snr_10/animal_01_take1.wav,ai5 n ai5 m ai5
+data/recordings_noisy/tts_daniel/snr_10/animal_02_take1.wav,a n i m a
+data/recordings_noisy/tts_daniel/snr_10/animal_03_take1.wav,a n
+data/recordings_noisy/tts_daniel/snr_10/elephant_00_take1.wav,ɛ l ə f ə
+data/recordings_noisy/tts_daniel/snr_10/elephant_01_take1.wav,ɛ l f ʌ
+data/recordings_noisy/tts_daniel/snr_10/elephant_02_take1.wav,ɛ l ə f a
+data/recordings_noisy/tts_daniel/snr_10/banana_00_take1.wav,b ə n ɑ n ə
+data/recordings_noisy/tts_daniel/snr_10/banana_01_take1.wav,n a d a
+data/recordings_noisy/tts_daniel/snr_10/banana_02_take1.wav,m a m j ɑ n
+data/recordings_noisy/tts_daniel/snr_10/banana_03_take1.wav,b ɑ m a n ɑ
+data/recordings_noisy/tts_daniel/snr_10/butterfly_00_take1.wav,b ɑ t ə f l a
+data/recordings_noisy/tts_daniel/snr_10/butterfly_01_take1.wav,p ɑ5 s o2 x ei5
+data/recordings_noisy/tts_daniel/snr_10/butterfly_02_take1.wav,b a p l a
+data/recordings_noisy/tts_daniel/snr_10/caterpillar_00_take1.wav,k iɑ5 ŋ ts.h o5 th ə1 l ɑ5
+data/recordings_noisy/tts_daniel/snr_10/caterpillar_01_take1.wav,ʃ a k a t ə l a
+data/recordings_noisy/tts_daniel/snr_10/caterpillar_02_take1.wav,k a t ʉ v a
+data/recordings_noisy/tts_daniel/snr_10/watermelon_00_take1.wav,m u k ə m a l
+data/recordings_noisy/tts_daniel/snr_10/watermelon_01_take1.wav,d a m ə l a
+data/recordings_noisy/tts_daniel/snr_10/watermelon_02_take1.wav,w o d a m a m a
+data/recordings_noisy/tts_daniel/snr_10/helicopter_00_take1.wav,t a l k ɔ t a
+data/recordings_noisy/tts_daniel/snr_10/helicopter_01_take1.wav,f ɛ l t ɔ t ɚ
+data/recordings_noisy/tts_daniel/snr_10/helicopter_02_take1.wav,h a l a k a t a
+data/recordings_noisy/tts_daniel/snr_10/alligator_00_take1.wav,j iɑ5 l ei5 k ei5 t əɜ
+data/recordings_noisy/tts_daniel/snr_10/alligator_01_take1.wav,ɑu5 b ei5 t ə2
+data/recordings_noisy/tts_daniel/snr_10/alligator_02_take1.wav,a l ɛ ɡ ə k a
+data/recordings_noisy/tts_daniel/snr_10/television_00_take1.wav,s a l a b e ʒ a
+data/recordings_noisy/tts_daniel/snr_10/television_01_take1.wav,s e l v e ʒ ɐ̃
+data/recordings_noisy/tts_daniel/snr_10/television_02_take1.wav,s. i.5 n ɛ v ə tɕ əɜ
+data/recordings_noisy/tts_daniel/snr_10/television_03_take1.wav,n a l ɐ v e ʒ a
+data/recordings_noisy/tts_daniel/snr_10/avocado_00_take1.wav,a v a t ɑ b ə
+data/recordings_noisy/tts_daniel/snr_10/avocado_01_take1.wav,a m k a d ɑ
+data/recordings_noisy/tts_daniel/snr_10/avocado_02_take1.wav,ɑ5 p ə1 kh iɑ5 k ɑu5
+data/recordings_noisy/tts_daniel/snr_10/macaroni_00_take1.wav,m a t ʌ w ʉ m
+data/recordings_noisy/tts_daniel/snr_10/macaroni_01_take1.wav,m ʌ k o v i
+data/recordings_noisy/tts_karen/snr_10/cat_00_take1.wav,k a d
+data/recordings_noisy/tts_karen/snr_10/cat_01_take1.wav,th a
+data/recordings_noisy/tts_karen/snr_10/cat_02_take1.wav,th aː
+data/recordings_noisy/tts_karen/snr_10/dog_00_take1.wav,d ɑ
+data/recordings_noisy/tts_karen/snr_10/dog_01_take1.wav,t i.5
+data/recordings_noisy/tts_karen/snr_10/dog_02_take1.wav,t ɑ
+data/recordings_noisy/tts_karen/snr_10/up_00_take1.wav,t a
+data/recordings_noisy/tts_karen/snr_10/up_01_take1.wav,t aː
+data/recordings_noisy/tts_karen/snr_10/up_02_take1.wav,f ʉ
+data/recordings_noisy/tts_karen/snr_10/run_00_take1.wav,l aː n
+data/recordings_noisy/tts_karen/snr_10/run_01_take1.wav,n a n
+data/recordings_noisy/tts_karen/snr_10/run_02_take1.wav,l aː
+data/recordings_noisy/tts_karen/snr_10/tab_00_take1.wav,th aː
+data/recordings_noisy/tts_karen/snr_10/tab_01_take1.wav,t aː
+data/recordings_noisy/tts_karen/snr_10/tab_02_take1.wav,th a
+data/recordings_noisy/tts_karen/snr_10/sip_00_take1.wav,s i5
+data/recordings_noisy/tts_karen/snr_10/sip_01_take1.wav,ɕ i5
+data/recordings_noisy/tts_karen/snr_10/sip_02_take1.wav,s i5
+data/recordings_noisy/tts_karen/snr_10/lit_00_take1.wav,l iː
+data/recordings_noisy/tts_karen/snr_10/lit_01_take1.wav,l ei5
+data/recordings_noisy/tts_karen/snr_10/lit_02_take1.wav,l iː
+data/recordings_noisy/tts_karen/snr_10/thin_00_take1.wav,i5
+data/recordings_noisy/tts_karen/snr_10/thin_01_take1.wav,ɕ i5 n
+data/recordings_noisy/tts_karen/snr_10/bath_00_take1.wav,t a
+data/recordings_noisy/tts_karen/snr_10/bath_01_take1.wav,b a t
+data/recordings_noisy/tts_karen/snr_10/ear_00_take1.wav,a
+data/recordings_noisy/tts_karen/snr_10/ear_01_take1.wav,eː
+data/recordings_noisy/tts_karen/snr_10/speech_00_take1.wav,f i dʒ
+data/recordings_noisy/tts_karen/snr_10/speech_01_take1.wav,k i
+data/recordings_noisy/tts_karen/snr_10/speech_02_take1.wav,s i t
+data/recordings_noisy/tts_karen/snr_10/plant_00_take1.wav,l aː n
+data/recordings_noisy/tts_karen/snr_10/plant_01_take1.wav,f aː n
+data/recordings_noisy/tts_karen/snr_10/plant_02_take1.wav,l a d
+data/recordings_noisy/tts_karen/snr_10/make_00_take1.wav,n eː
+data/recordings_noisy/tts_karen/snr_10/make_01_take1.wav,m eː
+data/recordings_noisy/tts_karen/snr_10/leave_00_take1.wav,l ei5
+data/recordings_noisy/tts_karen/snr_10/leave_01_take1.wav,l eɪ
+data/recordings_noisy/tts_karen/snr_10/leave_02_take1.wav,l ei5
+data/recordings_noisy/tts_karen/snr_10/chief_00_take1.wav,tɕh i5
+data/recordings_noisy/tts_karen/snr_10/chief_01_take1.wav,ɕ i5
+data/recordings_noisy/tts_karen/snr_10/stuff_00_take1.wav,t aː
+data/recordings_noisy/tts_karen/snr_10/stuff_01_take1.wav,th a5
+data/recordings_noisy/tts_karen/snr_10/stuff_02_take1.wav,t a
+data/recordings_noisy/tts_karen/snr_10/nice_00_take1.wav,n aː
+data/recordings_noisy/tts_karen/snr_10/nice_01_take1.wav,n eː t
+data/recordings_noisy/tts_karen/snr_10/nice_02_take1.wav,n aː
+data/recordings_noisy/tts_karen/snr_10/any_00_take1.wav,n i
+data/recordings_noisy/tts_karen/snr_10/any_01_take1.wav,t ai5 m iɜ
+data/recordings_noisy/tts_karen/snr_10/very_00_take1.wav,v ɛ ɹ i
+data/recordings_noisy/tts_karen/snr_10/very_01_take1.wav,h i l eɪ
+data/recordings_noisy/tts_karen/snr_10/parrot_00_take1.wav,h a
+data/recordings_noisy/tts_karen/snr_10/parrot_01_take1.wav,x eː l ɑ
+data/recordings_noisy/tts_karen/snr_10/parrot_02_take1.wav,f eː r a
+data/recordings_noisy/tts_karen/snr_10/monkey_00_take1.wav,m a n k
+data/recordings_noisy/tts_karen/snr_10/monkey_01_take1.wav,i.5 th ei5
+data/recordings_noisy/tts_karen/snr_10/tiger_00_take1.wav,th ɑ5 k əɜ
+data/recordings_noisy/tts_karen/snr_10/tiger_01_take1.wav,x ɑ5 dʒ ɑ
+data/recordings_noisy/tts_karen/snr_10/apple_00_take1.wav,a t
+data/recordings_noisy/tts_karen/snr_10/apple_01_take1.wav,a t a
+data/recordings_noisy/tts_karen/snr_10/pizza_00_take1.wav,th i5 t əɜ
+data/recordings_noisy/tts_karen/snr_10/pizza_01_take1.wav,f i ts.h a
+data/recordings_noisy/tts_karen/snr_10/rabbit_00_take1.wav,m a ð d
+data/recordings_noisy/tts_karen/snr_10/rabbit_01_take1.wav,l a t a
+data/recordings_noisy/tts_karen/snr_10/rabbit_02_take1.wav,m a t i d
+data/recordings_noisy/tts_karen/snr_10/trouser_00_take1.wav,ts.h iɑ5 t əɜ
+data/recordings_noisy/tts_karen/snr_10/trouser_01_take1.wav,ts.h iɑ5 t əɜ
+data/recordings_noisy/tts_karen/snr_10/trouser_02_take1.wav,x a d a
+data/recordings_noisy/tts_karen/snr_10/laptop_00_take1.wav,l a t ɑ
+data/recordings_noisy/tts_karen/snr_10/laptop_01_take1.wav,l a t o
+data/recordings_noisy/tts_karen/snr_10/laptop_02_take1.wav,l a t ɑ
+data/recordings_noisy/tts_karen/snr_10/pencil_00_take1.wav,th iɛ5 n t u5
+data/recordings_noisy/tts_karen/snr_10/pencil_01_take1.wav,th iɛ5 n ts.h u5
+data/recordings_noisy/tts_karen/snr_10/pencil_02_take1.wav,m e n t uː
+data/recordings_noisy/tts_karen/snr_10/pencil_03_take1.wav,f iɛ5 n f y5
+data/recordings_noisy/tts_karen/snr_10/granny_00_take1.wav,aː n i
+data/recordings_noisy/tts_karen/snr_10/granny_01_take1.wav,t a n i
+data/recordings_noisy/tts_karen/snr_10/granny_02_take1.wav,n aː n i
+data/recordings_noisy/tts_karen/snr_10/earring_00_take1.wav,p i l i
+data/recordings_noisy/tts_karen/snr_10/earring_01_take1.wav,i5 l ei5 ŋ
+data/recordings_noisy/tts_karen/snr_10/english_00_take1.wav,ɪ n d eɪ
+data/recordings_noisy/tts_karen/snr_10/english_01_take1.wav,ɛ n d i ʃ
+data/recordings_noisy/tts_karen/snr_10/english_02_take1.wav,ɪ n d eɪ
+data/recordings_noisy/tts_karen/snr_10/difficult_00_take1.wav,l i5 p i k ɐ̃ʊ̃
+data/recordings_noisy/tts_karen/snr_10/difficult_01_take1.wav,ð ə p iː p əl
+data/recordings_noisy/tts_karen/snr_10/difficult_02_take1.wav,d i k aː
+data/recordings_noisy/tts_karen/snr_10/difficult_03_take1.wav,ʃ i p i t a
+data/recordings_noisy/tts_karen/snr_10/celebrate_00_take1.wav,s ɛ l ᵻ b ɹ eɪ t
+data/recordings_noisy/tts_karen/snr_10/celebrate_01_take1.wav,t a l ʉ d e d
+data/recordings_noisy/tts_karen/snr_10/celebrate_02_take1.wav,t ɑu5 p ei5
+data/recordings_noisy/tts_karen/snr_10/kangaroo_00_take1.wav,th a5 n t ə1 l əɜ y5
+data/recordings_noisy/tts_karen/snr_10/kangaroo_01_take1.wav,th a5 n th o5
+data/recordings_noisy/tts_karen/snr_10/tomato_00_take1.wav,t i.5 m ɑ5 th əɜ
+data/recordings_noisy/tts_karen/snr_10/tomato_01_take1.wav,n a t a
+data/recordings_noisy/tts_karen/snr_10/tomato_02_take1.wav,f a n a t a
+data/recordings_noisy/tts_karen/snr_10/tomato_03_take1.wav,n ə m ɛ t ə
+data/recordings_noisy/tts_karen/snr_10/dinosaur_00_take1.wav,ts. a5 l f u5
+data/recordings_noisy/tts_karen/snr_10/dinosaur_01_take1.wav,m i n ʉ k uː
+data/recordings_noisy/tts_karen/snr_10/dinosaur_02_take1.wav,t i l f ɛ j
+data/recordings_noisy/tts_karen/snr_10/potato_00_take1.wav,o5 th ai5 th əɜ
+data/recordings_noisy/tts_karen/snr_10/potato_01_take1.wav,ts.h ɑ5 th əɜ
+data/recordings_noisy/tts_karen/snr_10/potato_02_take1.wav,th ou5 ts.h ai5 th əɜ
+data/recordings_noisy/tts_karen/snr_10/potato_03_take1.wav,ə k æ t oʊ
+data/recordings_noisy/tts_karen/snr_10/alphabet_00_take1.wav,a l p ʉ d ɛ
+data/recordings_noisy/tts_karen/snr_10/alphabet_01_take1.wav,ɑu5 f ei5 t ə1
+data/recordings_noisy/tts_karen/snr_10/alphabet_02_take1.wav,a5 l f ei5
+data/recordings_noisy/tts_karen/snr_10/animal_00_take1.wav,a l i m uː
+data/recordings_noisy/tts_karen/snr_10/animal_01_take1.wav,a n ɑ m a
+data/recordings_noisy/tts_karen/snr_10/animal_02_take1.wav,a l i m a
+data/recordings_noisy/tts_karen/snr_10/animal_03_take1.wav,a n uː
+data/recordings_noisy/tts_karen/snr_10/elephant_00_take1.wav,a l ʉ k ʉ n
+data/recordings_noisy/tts_karen/snr_10/elephant_01_take1.wav,ɑ l f ʉ n
+data/recordings_noisy/tts_karen/snr_10/elephant_02_take1.wav,a l ʉ k ʌ
+data/recordings_noisy/tts_karen/snr_10/banana_00_take1.wav,e n aː n a
+data/recordings_noisy/tts_karen/snr_10/banana_01_take1.wav,n a m a
+data/recordings_noisy/tts_karen/snr_10/banana_02_take1.wav,l n a n a
+data/recordings_noisy/tts_karen/snr_10/banana_03_take1.wav,t ɑ n e n ɑ
+data/recordings_noisy/tts_karen/snr_10/butterfly_00_take1.wav,f əɜ x i p l aː
+data/recordings_noisy/tts_karen/snr_10/butterfly_01_take1.wav,t a r f i
+data/recordings_noisy/tts_karen/snr_10/butterfly_02_take1.wav,d a t l a
+data/recordings_noisy/tts_karen/snr_10/caterpillar_00_take1.wav,k a r b l a
+data/recordings_noisy/tts_karen/snr_10/caterpillar_01_take1.wav,x ə th uei5 f ʉ l a
+data/recordings_noisy/tts_karen/snr_10/caterpillar_02_take1.wav,k a l a
+data/recordings_noisy/tts_karen/snr_10/watermelon_00_take1.wav,m oː r ə n ʌ l ʌ n
+data/recordings_noisy/tts_karen/snr_10/watermelon_01_take1.wav,m aː d l ʌ m
+data/recordings_noisy/tts_karen/snr_10/watermelon_02_take1.wav,ʉ n a d l a n
+data/recordings_noisy/tts_karen/snr_10/helicopter_00_take1.wav,x ɛ l i5 kh ɔ t əɜ
+data/recordings_noisy/tts_karen/snr_10/helicopter_01_take1.wav,x iou2 kh ɑu5 th əɜ
+data/recordings_noisy/tts_karen/snr_10/helicopter_02_take1.wav,h a l i k a tʃ a
+data/recordings_noisy/tts_karen/snr_10/alligator_00_take1.wav,t iɑ5 w ei5 t ai5 tɕh a5 ŋ
+data/recordings_noisy/tts_karen/snr_10/alligator_01_take1.wav,t ɑu5 k ai5 ts.h ə5
+data/recordings_noisy/tts_karen/snr_10/alligator_02_take1.wav,t a l i d ʌ t n a
+data/recordings_noisy/tts_karen/snr_10/television_00_take1.wav,tɕh iɑ5 l ei5 p i5 s. əɜ n
+data/recordings_noisy/tts_karen/snr_10/television_01_take1.wav,tɕ i.5 p i5 ɕ ə5 n
+data/recordings_noisy/tts_karen/snr_10/television_02_take1.wav,t i l a b i dʒ a n
+data/recordings_noisy/tts_karen/snr_10/television_03_take1.wav,n a l b i ʃ a n
+data/recordings_noisy/tts_karen/snr_10/avocado_00_take1.wav,a b k ɑ d ɑ
+data/recordings_noisy/tts_karen/snr_10/avocado_01_take1.wav,t a b a r ɑ
+data/recordings_noisy/tts_karen/snr_10/avocado_02_take1.wav,a d k a d ɑ
+data/recordings_noisy/tts_karen/snr_10/macaroni_00_take1.wav,n a b a n i
+data/recordings_noisy/tts_karen/snr_10/macaroni_01_take1.wav,a k a n i
+data/recordings_noisy/tts_samantha/snr_10/cat_00_take1.wav,th aː
+data/recordings_noisy/tts_samantha/snr_10/cat_01_take1.wav,th ɑu5
+data/recordings_noisy/tts_samantha/snr_10/cat_02_take1.wav,th aː
+data/recordings_noisy/tts_samantha/snr_10/dog_00_take1.wav,ts. ɑu5
+data/recordings_noisy/tts_samantha/snr_10/dog_01_take1.wav,t i.5
+data/recordings_noisy/tts_samantha/snr_10/dog_02_take1.wav,t a5
+data/recordings_noisy/tts_samantha/snr_10/up_00_take1.wav,a
+data/recordings_noisy/tts_samantha/snr_10/up_01_take1.wav,aː
+data/recordings_noisy/tts_samantha/snr_10/up_02_take1.wav,f u
+data/recordings_noisy/tts_samantha/snr_10/run_00_take1.wav,v aː n
+data/recordings_noisy/tts_samantha/snr_10/run_01_take1.wav,n ɑ n
+data/recordings_noisy/tts_samantha/snr_10/run_02_take1.wav,w a5
+data/recordings_noisy/tts_samantha/snr_10/tab_00_take1.wav,th ai5
+data/recordings_noisy/tts_samantha/snr_10/tab_01_take1.wav,th iɑ5
+data/recordings_noisy/tts_samantha/snr_10/tab_02_take1.wav,th ɑu5
+data/recordings_noisy/tts_samantha/snr_10/sip_00_take1.wav,s. iɛ5
+data/recordings_noisy/tts_samantha/snr_10/sip_01_take1.wav,ɕ iɛ5
+data/recordings_noisy/tts_samantha/snr_10/sip_02_take1.wav,x i5
+data/recordings_noisy/tts_samantha/snr_10/lit_00_take1.wav,m a
+data/recordings_noisy/tts_samantha/snr_10/lit_01_take1.wav,m eː
+data/recordings_noisy/tts_samantha/snr_10/lit_02_take1.wav,l i5
+data/recordings_noisy/tts_samantha/snr_10/thin_00_take1.wav,x iɛ5 n
+data/recordings_noisy/tts_samantha/snr_10/thin_01_take1.wav,ɕ iɛ5 n
+data/recordings_noisy/tts_samantha/snr_10/bath_00_take1.wav,t a5
+data/recordings_noisy/tts_samantha/snr_10/bath_01_take1.wav,t a
+data/recordings_noisy/tts_samantha/snr_10/ear_00_take1.wav,p i5 əɜ
+data/recordings_noisy/tts_samantha/snr_10/ear_01_take1.wav,a j a
+data/recordings_noisy/tts_samantha/snr_10/speech_00_take1.wav,f i5
+data/recordings_noisy/tts_samantha/snr_10/speech_01_take1.wav,th i5
+data/recordings_noisy/tts_samantha/snr_10/speech_02_take1.wav,i5
+data/recordings_noisy/tts_samantha/snr_10/plant_00_take1.wav,w a5 n
+data/recordings_noisy/tts_samantha/snr_10/plant_01_take1.wav,th a5 n
+data/recordings_noisy/tts_samantha/snr_10/plant_02_take1.wav,th w ɑ5
+data/recordings_noisy/tts_samantha/snr_10/make_00_take1.wav,n eː
+data/recordings_noisy/tts_samantha/snr_10/make_01_take1.wav,l ei5
+data/recordings_noisy/tts_samantha/snr_10/leave_00_take1.wav,l i5
+data/recordings_noisy/tts_samantha/snr_10/leave_01_take1.wav,l i5
+data/recordings_noisy/tts_samantha/snr_10/leave_02_take1.wav,m ei5
+data/recordings_noisy/tts_samantha/snr_10/chief_00_take1.wav,tɕh i5
+data/recordings_noisy/tts_samantha/snr_10/chief_01_take1.wav,tɕh i5
+data/recordings_noisy/tts_samantha/snr_10/stuff_00_take1.wav,t ɑu5
+data/recordings_noisy/tts_samantha/snr_10/stuff_01_take1.wav,th a5
+data/recordings_noisy/tts_samantha/snr_10/stuff_02_take1.wav,s ɑu5
+data/recordings_noisy/tts_samantha/snr_10/nice_00_take1.wav,n aː
+data/recordings_noisy/tts_samantha/snr_10/nice_01_take1.wav,l iɛ5
+data/recordings_noisy/tts_samantha/snr_10/nice_02_take1.wav,n ɑ
+data/recordings_noisy/tts_samantha/snr_10/any_00_take1.wav,a m i
+data/recordings_noisy/tts_samantha/snr_10/any_01_take1.wav,e n i
+data/recordings_noisy/tts_samantha/snr_10/very_00_take1.wav,x iɑ5
+data/recordings_noisy/tts_samantha/snr_10/very_01_take1.wav,x i5 w ei5
+data/recordings_noisy/tts_samantha/snr_10/parrot_00_take1.wav,th iɛ5
+data/recordings_noisy/tts_samantha/snr_10/parrot_01_take1.wav,h eː r v a
+data/recordings_noisy/tts_samantha/snr_10/parrot_02_take1.wav,x e ŋ
+data/recordings_noisy/tts_samantha/snr_10/monkey_00_take1.wav,m ʌ n k i
+data/recordings_noisy/tts_samantha/snr_10/monkey_01_take1.wav,m ɑ n t ɛ
+data/recordings_noisy/tts_samantha/snr_10/tiger_00_take1.wav,th ai5 k əɜ
+data/recordings_noisy/tts_samantha/snr_10/tiger_01_take1.wav,th ai5 k əɜ
+data/recordings_noisy/tts_samantha/snr_10/apple_00_take1.wav,iɑ5 p u5
+data/recordings_noisy/tts_samantha/snr_10/apple_01_take1.wav,a th aː
+data/recordings_noisy/tts_samantha/snr_10/pizza_00_take1.wav,th i5 iɑ5
+data/recordings_noisy/tts_samantha/snr_10/pizza_01_take1.wav,th i.5 tɕh iɑ5
+data/recordings_noisy/tts_samantha/snr_10/rabbit_00_take1.wav,ʐ ɑ5 t əɜ
+data/recordings_noisy/tts_samantha/snr_10/rabbit_01_take1.wav,w iɑ5 x ɑ5
+data/recordings_noisy/tts_samantha/snr_10/rabbit_02_take1.wav,w a f iɛ5
+data/recordings_noisy/tts_samantha/snr_10/trouser_00_take1.wav,ts. ɑ5 t əɜ
+data/recordings_noisy/tts_samantha/snr_10/trouser_01_take1.wav,th ɑu5 k əɜ
+data/recordings_noisy/tts_samantha/snr_10/trouser_02_take1.wav,ɑ5 t əɜ
+data/recordings_noisy/tts_samantha/snr_10/laptop_00_take1.wav,w a t ɑ
+data/recordings_noisy/tts_samantha/snr_10/laptop_01_take1.wav,l a
+data/recordings_noisy/tts_samantha/snr_10/laptop_02_take1.wav,a th ɑ
+data/recordings_noisy/tts_samantha/snr_10/pencil_00_take1.wav,t ɛ n p əl
+data/recordings_noisy/tts_samantha/snr_10/pencil_01_take1.wav,th a5 n ts. onɡ5
+data/recordings_noisy/tts_samantha/snr_10/pencil_02_take1.wav,n a n t o
+data/recordings_noisy/tts_samantha/snr_10/pencil_03_take1.wav,th a5 n iɛ5
+data/recordings_noisy/tts_samantha/snr_10/granny_00_take1.wav,w a5 n i
+data/recordings_noisy/tts_samantha/snr_10/granny_01_take1.wav,k a n i5
+data/recordings_noisy/tts_samantha/snr_10/granny_02_take1.wav,n a m i
+data/recordings_noisy/tts_samantha/snr_10/earring_00_take1.wav,h iː ɹ ɪ ŋ
+data/recordings_noisy/tts_samantha/snr_10/earring_01_take1.wav,p i5 ai5
+data/recordings_noisy/tts_samantha/snr_10/english_00_take1.wav,t i ŋ ɡ w ɛ
+data/recordings_noisy/tts_samantha/snr_10/english_01_take1.wav,a n d a ʃ
+data/recordings_noisy/tts_samantha/snr_10/english_02_take1.wav,i5 ŋ ɡ w ei5
+data/recordings_noisy/tts_samantha/snr_10/difficult_00_take1.wav,t i5 f uei5 kh ɑu5
+data/recordings_noisy/tts_samantha/snr_10/difficult_01_take1.wav,t i5 x i5 kh ɑu5
+data/recordings_noisy/tts_samantha/snr_10/difficult_02_take1.wav,d ʉ k ɑ
+data/recordings_noisy/tts_samantha/snr_10/difficult_03_take1.wav,tɕ iɛ5 f uei5 th ɑu5
+data/recordings_noisy/tts_samantha/snr_10/celebrate_00_take1.wav,t ɑu5 p ɹ eɪ
+data/recordings_noisy/tts_samantha/snr_10/celebrate_01_take1.wav,tɕ ɑu5 w t əɜ
+data/recordings_noisy/tts_samantha/snr_10/celebrate_02_take1.wav,tɕ ɑu5 f əɜ
+data/recordings_noisy/tts_samantha/snr_10/kangaroo_00_take1.wav,th iɑ5 ŋ t onɡ5
+data/recordings_noisy/tts_samantha/snr_10/kangaroo_01_take1.wav,ɕ a5 n k u5
+data/recordings_noisy/tts_samantha/snr_10/tomato_00_take1.wav,s. i.5 m ei5 t ɑu5
+data/recordings_noisy/tts_samantha/snr_10/tomato_01_take1.wav,m ɑ5 t ɑu5
+data/recordings_noisy/tts_samantha/snr_10/tomato_02_take1.wav,f ə n a r ɑ
+data/recordings_noisy/tts_samantha/snr_10/tomato_03_take1.wav,n ə n a r ɑ
+data/recordings_noisy/tts_samantha/snr_10/dinosaur_00_take1.wav,tɕ ai5 n ə1 f uo5
+data/recordings_noisy/tts_samantha/snr_10/dinosaur_01_take1.wav,m i5 n ə t w
+data/recordings_noisy/tts_samantha/snr_10/dinosaur_02_take1.wav,tɕ iɛ5 n ə1 f uo5
+data/recordings_noisy/tts_samantha/snr_10/potato_00_take1.wav,f ə1 th eɪ t onɡ5
+data/recordings_noisy/tts_samantha/snr_10/potato_01_take1.wav,th ɑu5 j ɑu5
+data/recordings_noisy/tts_samantha/snr_10/potato_02_take1.wav,th ou5 th ɑu5 ʐ ɑu5
+data/recordings_noisy/tts_samantha/snr_10/potato_03_take1.wav,ʌ k a r ɔ
+data/recordings_noisy/tts_samantha/snr_10/alphabet_00_take1.wav,ɑu5 f oɜ t əɜ
+data/recordings_noisy/tts_samantha/snr_10/alphabet_01_take1.wav,ɑu5 f ei5 t əɜ
+data/recordings_noisy/tts_samantha/snr_10/alphabet_02_take1.wav,aʊ f eɪ
+data/recordings_noisy/tts_samantha/snr_10/animal_00_take1.wav,a m i m ɑ
+data/recordings_noisy/tts_samantha/snr_10/animal_01_take1.wav,ʌ n ɑ5 n ɑu5
+data/recordings_noisy/tts_samantha/snr_10/animal_02_take1.wav,a m i m a n
+data/recordings_noisy/tts_samantha/snr_10/animal_03_take1.wav,a m
+data/recordings_noisy/tts_samantha/snr_10/elephant_00_take1.wav,j ɑu5 w s əɜ n
+data/recordings_noisy/tts_samantha/snr_10/elephant_01_take1.wav,ɑu5 f əɜ n
+data/recordings_noisy/tts_samantha/snr_10/elephant_02_take1.wav,j ɑu5 w ei5 s əɜ n
+data/recordings_noisy/tts_samantha/snr_10/banana_00_take1.wav,f əɜ n a n a
+data/recordings_noisy/tts_samantha/snr_10/banana_01_take1.wav,j a n a
+data/recordings_noisy/tts_samantha/snr_10/banana_02_take1.wav,m a5 p iɑ5 ŋ l əɜ
+data/recordings_noisy/tts_samantha/snr_10/banana_03_take1.wav,f a5 ŋ t a5 n ɑu5
+data/recordings_noisy/tts_samantha/snr_10/butterfly_00_take1.wav,p a ɾ i k l a m
+data/recordings_noisy/tts_samantha/snr_10/butterfly_01_take1.wav,f ɑ5 t əɜ f iɜ
+data/recordings_noisy/tts_samantha/snr_10/butterfly_02_take1.wav,k ɑ t v a
+data/recordings_noisy/tts_samantha/snr_10/caterpillar_00_take1.wav,th ɑ5 ʐ i.5 f u5 w əɜ
+data/recordings_noisy/tts_samantha/snr_10/caterpillar_01_take1.wav,i5 kh o5 p i5 w əɜ
+data/recordings_noisy/tts_samantha/snr_10/caterpillar_02_take1.wav,k æ f uː ɚ
+data/recordings_noisy/tts_samantha/snr_10/watermelon_00_take1.wav,w ɑ5 ʐ əɜ n iɑ5 l əɜ n
+data/recordings_noisy/tts_samantha/snr_10/watermelon_01_take1.wav,w a5 n m əɜ n
+data/recordings_noisy/tts_samantha/snr_10/watermelon_02_take1.wav,b u n a d l a n
+data/recordings_noisy/tts_samantha/snr_10/helicopter_00_take1.wav,th iɑ5 w ei5 kh ɑ5 ph yɛɜ
+data/recordings_noisy/tts_samantha/snr_10/helicopter_01_take1.wav,tɕh iɑ5 th ɑ5 tɕh ə5
+data/recordings_noisy/tts_samantha/snr_10/helicopter_02_take1.wav,x ɑu5 w ei5 th t əɜ
+data/recordings_noisy/tts_samantha/snr_10/alligator_00_take1.wav,ɑu5 w ei5 t ei5 t əɜ
+data/recordings_noisy/tts_samantha/snr_10/alligator_01_take1.wav,aʊ k eɪ t ɚ
+data/recordings_noisy/tts_samantha/snr_10/alligator_02_take1.wav,t ɑu5 w ei5 t ə1 kh əɜ
+data/recordings_noisy/tts_samantha/snr_10/television_00_take1.wav,ɕ iɑ5 ŋ w ei5 f ei5 ɕ əɜ ŋ
+data/recordings_noisy/tts_samantha/snr_10/television_01_take1.wav,tɕh j f i5 s. əɜ n
+data/recordings_noisy/tts_samantha/snr_10/television_02_take1.wav,t i5 l ɛ v i tɕ əɜ n
+data/recordings_noisy/tts_samantha/snr_10/television_03_take1.wav,n ɔ w ʌ t i s ə
+data/recordings_noisy/tts_samantha/snr_10/avocado_00_take1.wav,ɑː ð ə k ɑː l ɔ
+data/recordings_noisy/tts_samantha/snr_10/avocado_01_take1.wav,t a b k a r ɑ
+data/recordings_noisy/tts_samantha/snr_10/avocado_02_take1.wav,t iɑ5 t ə1 th iɑ5 k ɔ
+data/recordings_noisy/tts_samantha/snr_10/macaroni_00_take1.wav,n a k w ɔ m i
+data/recordings_noisy/tts_samantha/snr_10/macaroni_01_take1.wav,n ʌ k ɹ ɔ m i
+data/recordings_noisy/tts_tessa/snr_10/elephant_03_take1.wav,l i t ʉ
+data/recordings_noisy/tts_daniel/snr_10/elephant_03_take1.wav,h ʌ l iː f ʌ n
+data/recordings_noisy/tts_karen/snr_10/elephant_03_take1.wav,i5 l ei5 f əɜ n
+data/recordings_noisy/tts_samantha/snr_10/elephant_03_take1.wav,i5 l i5 f əɜ n
+data/recordings_noisy/speaker_2/snr_10/cat_00_take1.wav,ɑ
+data/recordings_noisy/speaker_2/snr_10/cat_01_take1.wav,i5 th ai5
+data/recordings_noisy/speaker_2/snr_10/cat_02_take1.wav,k ɛ k
+data/recordings_noisy/speaker_2/snr_10/dog_00_take1.wav,t ɑ r
+data/recordings_noisy/speaker_2/snr_10/dog_01_take1.wav,d ɑ
+data/recordings_noisy/speaker_2/snr_10/dog_02_take1.wav,k ɑ
+data/recordings_noisy/speaker_2/snr_10/up_00_take1.wav,a f
+data/recordings_noisy/speaker_2/snr_10/up_01_take1.wav,a
+data/recordings_noisy/speaker_2/snr_10/up_02_take1.wav,o
+data/recordings_noisy/speaker_2/snr_10/run_00_take1.wav,l a n
+data/recordings_noisy/speaker_2/snr_10/run_01_take1.wav,l a n
+data/recordings_noisy/speaker_2/snr_10/run_02_take1.wav,a
+data/recordings_noisy/speaker_2/snr_10/tab_00_take1.wav,h ɛ v
+data/recordings_noisy/speaker_2/snr_10/tab_01_take1.wav,k ɛ v
+data/recordings_noisy/speaker_2/snr_10/tab_02_take1.wav,th aː
+data/recordings_noisy/speaker_2/snr_10/sip_00_take1.wav,s a
+data/recordings_noisy/speaker_2/snr_10/sip_01_take1.wav,ʃ a b
+data/recordings_noisy/speaker_2/snr_10/sip_02_take1.wav,x y5
+data/recordings_noisy/speaker_2/snr_10/lit_00_take1.wav,l t
+data/recordings_noisy/speaker_2/snr_10/lit_01_take1.wav,l i
+data/recordings_noisy/speaker_2/snr_10/lit_02_take1.wav,v i
+data/recordings_noisy/speaker_2/snr_10/thin_00_take1.wav,t ʉ n
+data/recordings_noisy/speaker_2/snr_10/thin_01_take1.wav,k e n
+data/recordings_noisy/speaker_2/snr_10/bath_00_take1.wav,f ɑ
+data/recordings_noisy/speaker_2/snr_10/ear_00_take1.wav,p
+data/recordings_noisy/speaker_2/snr_10/ear_01_take1.wav,eː
+data/recordings_noisy/speaker_2/snr_10/speech_00_take1.wav,s p i t
+data/recordings_noisy/speaker_2/snr_10/speech_01_take1.wav,p i t
+data/recordings_noisy/speaker_2/snr_10/speech_02_take1.wav,s i t
+data/recordings_noisy/speaker_2/snr_10/plant_00_take1.wav,h ɑ n
+data/recordings_noisy/speaker_2/snr_10/plant_01_take1.wav,p a n
+data/recordings_noisy/speaker_2/snr_10/plant_02_take1.wav,k a t
+data/recordings_noisy/speaker_2/snr_10/make_00_take1.wav,l eː k
+data/recordings_noisy/speaker_2/snr_10/make_01_take1.wav,m eː
+data/recordings_noisy/speaker_2/snr_10/leave_00_take1.wav,l iː m
+data/recordings_noisy/speaker_2/snr_10/leave_01_take1.wav,l i
+data/recordings_noisy/speaker_2/snr_10/leave_02_take1.wav,l i
+data/recordings_noisy/speaker_2/snr_10/chief_00_take1.wav,ʃ i5
+data/recordings_noisy/speaker_2/snr_10/chief_01_take1.wav,ʃ i5
+data/recordings_noisy/speaker_2/snr_10/stuff_01_take1.wav,t a
+data/recordings_noisy/speaker_2/snr_10/stuff_02_take1.wav,s a
+data/recordings_noisy/speaker_2/snr_10/nice_00_take1.wav,l aɪ
+data/recordings_noisy/speaker_2/snr_10/nice_01_take1.wav,l a ʃ
+data/recordings_noisy/speaker_2/snr_10/nice_02_take1.wav,l aɪ
+data/recordings_noisy/speaker_2/snr_10/any_00_take1.wav,ʉ n i
+data/recordings_noisy/speaker_2/snr_10/any_01_take1.wav,aɪ i
+data/recordings_noisy/speaker_2/snr_10/very_00_take1.wav,v ɛ ɹ i
+data/recordings_noisy/speaker_2/snr_10/parrot_00_take1.wav,th ɛ
+data/recordings_noisy/speaker_2/snr_10/parrot_02_take1.wav,ħ a ɹ
+data/recordings_noisy/speaker_2/snr_10/monkey_00_take1.wav,m aɪ t i
+data/recordings_noisy/speaker_2/snr_10/monkey_01_take1.wav,m aɪ k eː
+data/recordings_noisy/speaker_2/snr_10/tiger_00_take1.wav,h aɪ ɡ a
+data/recordings_noisy/speaker_2/snr_10/tiger_01_take1.wav,kh ɑ5 tɕ əɜ
+data/recordings_noisy/speaker_2/snr_10/apple_00_take1.wav,a p o n
+data/recordings_noisy/speaker_2/snr_10/apple_01_take1.wav,a p ɑ
+data/recordings_noisy/speaker_2/snr_10/pizza_00_take1.wav,k i t a m
+data/recordings_noisy/speaker_2/snr_10/pizza_01_take1.wav,ph i5 tɕ a
+data/recordings_noisy/speaker_2/snr_10/rabbit_00_take1.wav,p ɹ ɛ v
+data/recordings_noisy/speaker_2/snr_10/rabbit_01_take1.wav,a v ɛ
+data/recordings_noisy/speaker_2/snr_10/rabbit_02_take1.wav,ɹ a b ɪ
+data/recordings_noisy/speaker_2/snr_10/trouser_00_take1.wav,x a v a
+data/recordings_noisy/speaker_2/snr_10/trouser_01_take1.wav,t ɑ v a
+data/recordings_noisy/speaker_2/snr_10/trouser_02_take1.wav,h ɑ v a
+data/recordings_noisy/speaker_2/snr_10/laptop_00_take1.wav,l a k ɑ p
+data/recordings_noisy/speaker_2/snr_10/laptop_01_take1.wav,d a t t ɑ
+data/recordings_noisy/speaker_2/snr_10/laptop_02_take1.wav,l a p ʁ ɑ p
+data/recordings_noisy/speaker_2/snr_10/pencil_00_take1.wav,k iɛ5 n t əɜ ŋ
+data/recordings_noisy/speaker_2/snr_10/pencil_01_take1.wav,p e n ʃ ɑ
+data/recordings_noisy/speaker_2/snr_10/pencil_03_take1.wav,əɜ n s ou5
+data/recordings_noisy/speaker_2/snr_10/granny_01_take1.wav,v a m
+data/recordings_noisy/speaker_2/snr_10/granny_02_take1.wav,v ɑ ɲ i
+data/recordings_noisy/speaker_2/snr_10/earring_00_take1.wav,j ʉ ɹ ɪ ŋ
+data/recordings_noisy/speaker_2/snr_10/earring_01_take1.wav,j ʉ
+data/recordings_noisy/speaker_2/snr_10/english_00_take1.wav,i v i
+data/recordings_noisy/speaker_2/snr_10/english_01_take1.wav,e d i
+data/recordings_noisy/speaker_2/snr_10/english_02_take1.wav,e l i
+data/recordings_noisy/speaker_2/snr_10/difficult_01_take1.wav,t eː f ʌ k ɔ
+data/recordings_noisy/speaker_2/snr_10/difficult_02_take1.wav,i k o m
+data/recordings_noisy/speaker_2/snr_10/difficult_03_take1.wav,j e v ɐ k o k
+data/recordings_noisy/speaker_2/snr_10/celebrate_00_take1.wav,s ɛ l ᵻ b ɹ eɪ
+data/recordings_noisy/speaker_2/snr_10/celebrate_02_take1.wav,k ɑ v eɪ
+data/recordings_noisy/speaker_2/snr_10/kangaroo_00_take1.wav,x w a5 n t i.5
+data/recordings_noisy/speaker_2/snr_10/kangaroo_01_take1.wav,k w iɛ5 n l i.5
+data/recordings_noisy/speaker_2/snr_10/tomato_00_take1.wav,t ə v a t o
+data/recordings_noisy/speaker_2/snr_10/tomato_01_take1.wav,m a t ɑ
+data/recordings_noisy/speaker_2/snr_10/tomato_02_take1.wav,k m aː t ɑ
+data/recordings_noisy/speaker_2/snr_10/tomato_03_take1.wav,v a t ɑ
+data/recordings_noisy/speaker_2/snr_10/dinosaur_00_take1.wav,d aɪ n a s o
+data/recordings_noisy/speaker_2/snr_10/dinosaur_01_take1.wav,aɪ l ɐ t o
+data/recordings_noisy/speaker_2/snr_10/dinosaur_02_take1.wav,k aɪ n ɐ k o ɐ
+data/recordings_noisy/speaker_2/snr_10/potato_00_take1.wav,t ə t eː f oʊ
+data/recordings_noisy/speaker_2/snr_10/potato_01_take1.wav,f ei5 t əɜ
+data/recordings_noisy/speaker_2/snr_10/potato_02_take1.wav,x ɑ t eː
+data/recordings_noisy/speaker_2/snr_10/potato_03_take1.wav,k o k eɪ t
+data/recordings_noisy/speaker_2/snr_10/alphabet_01_take1.wav,ɐ l p e ɹ i
+data/recordings_noisy/speaker_2/snr_10/alphabet_02_take1.wav,a k b e
+data/recordings_noisy/speaker_2/snr_10/animal_02_take1.wav,a n m ʌ n
+data/recordings_noisy/speaker_2/snr_10/animal_03_take1.wav,a l uː
+data/recordings_noisy/speaker_2/snr_10/elephant_00_take1.wav,ɛ l ɪ f ə n
+data/recordings_noisy/speaker_2/snr_10/elephant_01_take1.wav,ɑ l k ʉ n
+data/recordings_noisy/speaker_2/snr_10/elephant_02_take1.wav,a l f ɛ n
+data/recordings_noisy/speaker_2/snr_10/elephant_03_take1.wav,t ʌ l i p ʌ n
+data/recordings_noisy/speaker_2/snr_10/banana_00_take1.wav,t ʌ l aː n a
+data/recordings_noisy/speaker_2/snr_10/banana_01_take1.wav,n aː n a
+data/recordings_noisy/speaker_2/snr_10/banana_02_take1.wav,m ə n aː n a
+data/recordings_noisy/speaker_2/snr_10/banana_03_take1.wav,p ʌ n eː n aː
+data/recordings_noisy/speaker_2/snr_10/butterfly_00_take1.wav,p ʌ ɹ ʌ p l aː
+data/recordings_noisy/speaker_2/snr_10/caterpillar_01_take1.wav,k a t f l aː
+data/recordings_noisy/speaker_2/snr_10/caterpillar_02_take1.wav,k a t t l aː m
+data/recordings_noisy/speaker_2/snr_10/watermelon_00_take1.wav,p o r t ʉ n ʌ l ʌ n
+data/recordings_noisy/speaker_2/snr_10/watermelon_01_take1.wav,p o m ʌ n ʌ n
+data/recordings_noisy/speaker_2/snr_10/watermelon_02_take1.wav,p ʌ n ʌ v ʌ l ʌ
+data/recordings_noisy/speaker_2/snr_10/helicopter_00_take1.wav,e l e k a t t a
+data/recordings_noisy/speaker_2/snr_10/helicopter_01_take1.wav,t a k a t a
+data/recordings_noisy/speaker_2/snr_10/helicopter_02_take1.wav,ɛ l ə p a t a
+data/recordings_noisy/speaker_2/snr_10/alligator_01_take1.wav,aʊ k eː k əɜ
+data/recordings_noisy/speaker_2/snr_10/television_00_take1.wav,k e l v e ʒ a
+data/recordings_noisy/speaker_2/snr_10/television_01_take1.wav,h ɑ l v ɪ r ə n
+data/recordings_noisy/speaker_2/snr_10/television_02_take1.wav,h aʊ v eː d ʉ n
+data/recordings_noisy/speaker_2/snr_10/television_03_take1.wav,n a l ə v e dʒ ɛ
+data/recordings_noisy/speaker_2/snr_10/avocado_00_take1.wav,a v ʌ k ɑ r o
+data/recordings_noisy/speaker_2/snr_10/avocado_01_take1.wav,ɑ r k a r o
+data/recordings_noisy/speaker_2/snr_10/macaroni_00_take1.wav,m a k ɹ o n i
+data/recordings_noisy/speaker_2/snr_10/macaroni_01_take1.wav,m ʌ k o n i
+data/recordings_noisy/speaker_3_shona/snr_10/cat_00_take1.wav,k ɛ t s
+data/recordings_noisy/speaker_3_shona/snr_10/cat_01_take1.wav,k ɛ
+data/recordings_noisy/speaker_3_shona/snr_10/cat_02_take1.wav,k a x k
+data/recordings_noisy/speaker_3_shona/snr_10/dog_00_take1.wav,d o ɡ
+data/recordings_noisy/speaker_3_shona/snr_10/dog_01_take1.wav,d o
+data/recordings_noisy/speaker_3_shona/snr_10/dog_02_take1.wav,k ɑ n k
+data/recordings_noisy/speaker_3_shona/snr_10/up_00_take1.wav,a p
+data/recordings_noisy/speaker_3_shona/snr_10/up_01_take1.wav,a
+data/recordings_noisy/speaker_3_shona/snr_10/up_02_take1.wav,k u f
+data/recordings_noisy/speaker_3_shona/snr_10/run_00_take1.wav,r a
+data/recordings_noisy/speaker_3_shona/snr_10/run_01_take1.wav,l aː n
+data/recordings_noisy/speaker_3_shona/snr_10/run_02_take1.wav,r aː
+data/recordings_noisy/speaker_3_shona/snr_10/tab_00_take1.wav,t ɛ b
+data/recordings_noisy/speaker_3_shona/snr_10/tab_01_take1.wav,k ɛ m
+data/recordings_noisy/speaker_3_shona/snr_10/tab_02_take1.wav,t eː
+data/recordings_noisy/speaker_3_shona/snr_10/sip_00_take1.wav,s i
+data/recordings_noisy/speaker_3_shona/snr_10/sip_01_take1.wav,tʃ i p
+data/recordings_noisy/speaker_3_shona/snr_10/sip_02_take1.wav,s i
+data/recordings_noisy/speaker_3_shona/snr_10/lit_00_take1.wav,i l i t
+data/recordings_noisy/speaker_3_shona/snr_10/lit_01_take1.wav,l i k k
+data/recordings_noisy/speaker_3_shona/snr_10/lit_02_take1.wav,l i t
+data/recordings_noisy/speaker_3_shona/snr_10/thin_00_take1.wav,t e l
+data/recordings_noisy/speaker_3_shona/snr_10/thin_01_take1.wav,tɕ i5 n
+data/recordings_noisy/speaker_3_shona/snr_10/bath_00_take1.wav,p ɑ
+data/recordings_noisy/speaker_3_shona/snr_10/bath_01_take1.wav,d ɛ k
+data/recordings_noisy/speaker_3_shona/snr_10/ear_00_take1.wav,k i
+data/recordings_noisy/speaker_3_shona/snr_10/ear_01_take1.wav,eː
+data/recordings_noisy/speaker_3_shona/snr_10/speech_00_take1.wav,s p i k
+data/recordings_noisy/speaker_3_shona/snr_10/speech_01_take1.wav,p i n k i
+data/recordings_noisy/speaker_3_shona/snr_10/speech_02_take1.wav,s i t
+data/recordings_noisy/speaker_3_shona/snr_10/plant_00_take1.wav,l ɑ d
+data/recordings_noisy/speaker_3_shona/snr_10/plant_02_take1.wav,l ɑ d
+data/recordings_noisy/speaker_3_shona/snr_10/make_00_take1.wav,m i k
+data/recordings_noisy/speaker_3_shona/snr_10/make_01_take1.wav,l eː
+data/recordings_noisy/speaker_3_shona/snr_10/leave_00_take1.wav,l i v
+data/recordings_noisy/speaker_3_shona/snr_10/leave_01_take1.wav,i l i
+data/recordings_noisy/speaker_3_shona/snr_10/leave_02_take1.wav,l ɪ v
+data/recordings_noisy/speaker_3_shona/snr_10/chief_00_take1.wav,tʃ i
+data/recordings_noisy/speaker_3_shona/snr_10/chief_01_take1.wav,tʃ i
+data/recordings_noisy/speaker_3_shona/snr_10/stuff_00_take1.wav,s t a
+data/recordings_noisy/speaker_3_shona/snr_10/stuff_01_take1.wav,t ɑ f
+data/recordings_noisy/speaker_3_shona/snr_10/stuff_02_take1.wav,s a f
+data/recordings_noisy/speaker_3_shona/snr_10/nice_00_take1.wav,l oɪ
+data/recordings_noisy/speaker_3_shona/snr_10/nice_01_take1.wav,n ɑ k
+data/recordings_noisy/speaker_3_shona/snr_10/nice_02_take1.wav,n aɪ
+data/recordings_noisy/speaker_3_shona/snr_10/any_00_take1.wav,i n
+data/recordings_noisy/speaker_3_shona/snr_10/any_01_take1.wav,e i
+data/recordings_noisy/speaker_3_shona/snr_10/very_00_take1.wav,p i
+data/recordings_noisy/speaker_3_shona/snr_10/very_01_take1.wav,v i v i n
+data/recordings_noisy/speaker_3_shona/snr_10/parrot_00_take1.wav,t ɛ ɹ i
+data/recordings_noisy/speaker_3_shona/snr_10/parrot_01_take1.wav,p ɛ r v o d
+data/recordings_noisy/speaker_3_shona/snr_10/parrot_02_take1.wav,p ɛ ɹ
+data/recordings_noisy/speaker_3_shona/snr_10/monkey_00_take1.wav,m a k i
+data/recordings_noisy/speaker_3_shona/snr_10/monkey_01_take1.wav,v o n k e
+data/recordings_noisy/speaker_3_shona/snr_10/tiger_00_take1.wav,t a ɡ ɑ
+data/recordings_noisy/speaker_3_shona/snr_10/tiger_01_take1.wav,k ɛ ɡ a
+data/recordings_noisy/speaker_3_shona/snr_10/apple_00_take1.wav,ɛ b o
+data/recordings_noisy/speaker_3_shona/snr_10/apple_01_take1.wav,ɛ p ʌ
+data/recordings_noisy/speaker_3_shona/snr_10/pizza_00_take1.wav,p i s ɑ
+data/recordings_noisy/speaker_3_shona/snr_10/pizza_01_take1.wav,p i tʃ a
+data/recordings_noisy/speaker_3_shona/snr_10/rabbit_00_take1.wav,a b i k
+data/recordings_noisy/speaker_3_shona/snr_10/rabbit_01_take1.wav,a b i
+data/recordings_noisy/speaker_3_shona/snr_10/rabbit_02_take1.wav,p ɹ e b p i t
+data/recordings_noisy/speaker_3_shona/snr_10/trouser_00_take1.wav,t aʊ ð ɑ
+data/recordings_noisy/speaker_3_shona/snr_10/trouser_01_take1.wav,t ɑ z ɑ n
+data/recordings_noisy/speaker_3_shona/snr_10/trouser_02_take1.wav,k ɑ z a
+data/recordings_noisy/speaker_3_shona/snr_10/laptop_00_take1.wav,d a p t a
+data/recordings_noisy/speaker_3_shona/snr_10/laptop_01_take1.wav,l a p i
+data/recordings_noisy/speaker_3_shona/snr_10/laptop_02_take1.wav,e p k o p
+data/recordings_noisy/speaker_3_shona/snr_10/pencil_00_take1.wav,iɛ5 n ts onɡ5
+data/recordings_noisy/speaker_3_shona/snr_10/pencil_01_take1.wav,k e l k o
+data/recordings_noisy/speaker_3_shona/snr_10/pencil_02_take1.wav,iɛ5 n s o
+data/recordings_noisy/speaker_3_shona/snr_10/pencil_03_take1.wav,k e n t o
+data/recordings_noisy/speaker_3_shona/snr_10/granny_00_take1.wav,k ʌ l i
+data/recordings_noisy/speaker_3_shona/snr_10/granny_01_take1.wav,k e n i
+data/recordings_noisy/speaker_3_shona/snr_10/granny_02_take1.wav,j e n i
+data/recordings_noisy/speaker_3_shona/snr_10/earring_00_take1.wav,i l i
+data/recordings_noisy/speaker_3_shona/snr_10/earring_01_take1.wav,i
+data/recordings_noisy/speaker_3_shona/snr_10/english_00_take1.wav,i l v i ʃ
+data/recordings_noisy/speaker_3_shona/snr_10/english_01_take1.wav,i ɡ ɪ
+data/recordings_noisy/speaker_3_shona/snr_10/english_02_take1.wav,e l l e t
+data/recordings_noisy/speaker_3_shona/snr_10/difficult_00_take1.wav,d ɪ f ɪ k əl t
+data/recordings_noisy/speaker_3_shona/snr_10/difficult_01_take1.wav,d i x ʉ k o
+data/recordings_noisy/speaker_3_shona/snr_10/difficult_02_take1.wav,d i f k o t
+data/recordings_noisy/speaker_3_shona/snr_10/difficult_03_take1.wav,k i x i k o
+data/recordings_noisy/speaker_3_shona/snr_10/celebrate_00_take1.wav,s ɛ l ɪ b ɹ eɪ t
+data/recordings_noisy/speaker_3_shona/snr_10/celebrate_01_take1.wav,s ʌ l ʉ b e t
+data/recordings_noisy/speaker_3_shona/snr_10/celebrate_02_take1.wav,s ɪ l b ɹ eɪ p
+data/recordings_noisy/speaker_3_shona/snr_10/kangaroo_00_take1.wav,k e n d i
+data/recordings_noisy/speaker_3_shona/snr_10/kangaroo_01_take1.wav,k e n d i
+data/recordings_noisy/speaker_3_shona/snr_10/tomato_00_take1.wav,t i.5 l ei5 f i.5
+data/recordings_noisy/speaker_3_shona/snr_10/tomato_01_take1.wav,l eɪ t ʉ
+data/recordings_noisy/speaker_3_shona/snr_10/tomato_02_take1.wav,h iː n eɪ t ɪ
+data/recordings_noisy/speaker_3_shona/snr_10/tomato_03_take1.wav,l ʉ l eɪ t ʉ
+data/recordings_noisy/speaker_3_shona/snr_10/dinosaur_00_take1.wav,d a l a s o
+data/recordings_noisy/speaker_3_shona/snr_10/dinosaur_01_take1.wav,n a l f uː
+data/recordings_noisy/speaker_3_shona/snr_10/dinosaur_02_take1.wav,t a l a f o
+data/recordings_noisy/speaker_3_shona/snr_10/potato_00_take1.wav,ð ə f eɪ ɾ əl
+data/recordings_noisy/speaker_3_shona/snr_10/potato_01_take1.wav,k eː t uː
+data/recordings_noisy/speaker_3_shona/snr_10/potato_02_take1.wav,x uo5 k ei5 p onɡ5
+data/recordings_noisy/speaker_3_shona/snr_10/potato_03_take1.wav,ə k eː t o
+data/recordings_noisy/speaker_3_shona/snr_10/alphabet_00_take1.wav,a l f ə b ɪ
+data/recordings_noisy/speaker_3_shona/snr_10/alphabet_01_take1.wav,aʊ f e d i
+data/recordings_noisy/speaker_3_shona/snr_10/alphabet_02_take1.wav,aʊ l f ɚ d eɪ
+data/recordings_noisy/speaker_3_shona/snr_10/animal_00_take1.wav,ʔ e l uː
+data/recordings_noisy/speaker_3_shona/snr_10/animal_01_take1.wav,e l l aɪ m ʉ
+data/recordings_noisy/speaker_3_shona/snr_10/animal_02_take1.wav,a l l iː
+data/recordings_noisy/speaker_3_shona/snr_10/animal_03_take1.wav,e l uː
+data/recordings_noisy/speaker_3_shona/snr_10/elephant_00_take1.wav,ɛ l ɪ f ɪ n
+data/recordings_noisy/speaker_3_shona/snr_10/elephant_01_take1.wav,e l f aɪ j
+data/recordings_noisy/speaker_3_shona/snr_10/elephant_02_take1.wav,ɛ l f ɪ n
+data/recordings_noisy/speaker_3_shona/snr_10/elephant_03_take1.wav,ʔ a l iː f a
+data/recordings_noisy/speaker_3_shona/snr_10/banana_00_take1.wav,p ʌ n aː n
+data/recordings_noisy/speaker_3_shona/snr_10/banana_02_take1.wav,m i n ʌ n
+data/recordings_noisy/speaker_3_shona/snr_10/banana_03_take1.wav,ɑ ɑ n n a
+data/recordings_noisy/speaker_3_shona/snr_10/butterfly_00_take1.wav,a t ʌ v aː
+data/recordings_noisy/speaker_3_shona/snr_10/butterfly_01_take1.wav,ɛ t ʉ f aɪ
+data/recordings_noisy/speaker_3_shona/snr_10/butterfly_02_take1.wav,ɑ t f j a
+data/recordings_noisy/speaker_3_shona/snr_10/caterpillar_00_take1.wav,k a t p i l a
+data/recordings_noisy/speaker_3_shona/snr_10/caterpillar_01_take1.wav,k ʌ k ʌ p i l ʌ
+data/recordings_noisy/speaker_3_shona/snr_10/caterpillar_02_take1.wav,k a t f i l a
+data/recordings_noisy/speaker_3_shona/snr_10/watermelon_00_take1.wav,w o t a n a l i n
+data/recordings_noisy/speaker_3_shona/snr_10/watermelon_01_take1.wav,w ʌ n n i l e n
+data/recordings_noisy/speaker_3_shona/snr_10/watermelon_02_take1.wav,k w ʌ l ʌ j i d i
+data/recordings_noisy/speaker_3_shona/snr_10/helicopter_00_take1.wav,l i k o o n
+data/recordings_noisy/speaker_3_shona/snr_10/helicopter_01_take1.wav,ɑ k o p t a
+data/recordings_noisy/speaker_3_shona/snr_10/helicopter_02_take1.wav,e l i k o t ɯ
+data/recordings_noisy/speaker_3_shona/snr_10/alligator_00_take1.wav,ʌ l i ɡ eː t ʌ
+data/recordings_noisy/speaker_3_shona/snr_10/alligator_01_take1.wav,aʊ l ɡ eː t ʌ m
+data/recordings_noisy/speaker_3_shona/snr_10/alligator_02_take1.wav,ɛ l i ɡ e k ʌ
+data/recordings_noisy/speaker_3_shona/snr_10/television_00_take1.wav,t e l e v i r ɪ
+data/recordings_noisy/speaker_3_shona/snr_10/television_01_take1.wav,t e l v i d i
+data/recordings_noisy/speaker_3_shona/snr_10/television_03_take1.wav,l ɛ l ə v e v i
+data/recordings_noisy/speaker_3_shona/snr_10/avocado_00_take1.wav,a v ə k a ɹ uː
+data/recordings_noisy/speaker_3_shona/snr_10/avocado_01_take1.wav,a v k e d o
+data/recordings_noisy/speaker_3_shona/snr_10/avocado_02_take1.wav,a v o k ɛ b o
+data/recordings_noisy/speaker_3_shona/snr_10/macaroni_00_take1.wav,ʌ k ʉ
+data/recordings_noisy/speaker_3_shona/snr_10/macaroni_01_take3.wav,v e k o l i
+data/recordings_noisy/speaker_4_zulu/snr_10/cat_00_take1.wav,k a t
+data/recordings_noisy/speaker_4_zulu/snr_10/cat_01_take1.wav,k ɛ
+data/recordings_noisy/speaker_4_zulu/snr_10/cat_02_take1.wav,k ɛ t
+data/recordings_noisy/speaker_4_zulu/snr_10/dog_00_take1.wav,d ɑ m
+data/recordings_noisy/speaker_4_zulu/snr_10/dog_01_take1.wav,d ɑ
+data/recordings_noisy/speaker_4_zulu/snr_10/dog_02_take1.wav,k ɑ d
+data/recordings_noisy/speaker_4_zulu/snr_10/up_00_take1.wav,a p
+data/recordings_noisy/speaker_4_zulu/snr_10/up_01_take1.wav,a
+data/recordings_noisy/speaker_4_zulu/snr_10/up_02_take1.wav,t u p
+data/recordings_noisy/speaker_4_zulu/snr_10/up_02_take2.wav,f i.5 p
+data/recordings_noisy/speaker_4_zulu/snr_10/run_00_take1.wav,ɹ a n
+data/recordings_noisy/speaker_4_zulu/snr_10/run_01_take1.wav,l a n
+data/recordings_noisy/speaker_4_zulu/snr_10/run_02_take1.wav,v a
+data/recordings_noisy/speaker_4_zulu/snr_10/tab_00_take1.wav,t ɛ b
+data/recordings_noisy/speaker_4_zulu/snr_10/tab_01_take1.wav,k ɛ m
+data/recordings_noisy/speaker_4_zulu/snr_10/tab_02_take1.wav,t ɛ
+data/recordings_noisy/speaker_4_zulu/snr_10/sip_00_take1.wav,s e p
+data/recordings_noisy/speaker_4_zulu/snr_10/sip_01_take1.wav,tʃ e b
+data/recordings_noisy/speaker_4_zulu/snr_10/sip_02_take1.wav,s i
+data/recordings_noisy/speaker_4_zulu/snr_10/lit_00_take1.wav,l e t
+data/recordings_noisy/speaker_4_zulu/snr_10/lit_01_take1.wav,l e k
+data/recordings_noisy/speaker_4_zulu/snr_10/lit_02_take1.wav,l i t
+data/recordings_noisy/speaker_4_zulu/snr_10/thin_00_take1.wav,t eː m
+data/recordings_noisy/speaker_4_zulu/snr_10/thin_01_take1.wav,tɕh iɛ5 n
+data/recordings_noisy/speaker_4_zulu/snr_10/bath_00_take1.wav,p ɑ t
+data/recordings_noisy/speaker_4_zulu/snr_10/bath_01_take1.wav,v a t
+data/recordings_noisy/speaker_4_zulu/snr_10/ear_00_take1.wav,i
+data/recordings_noisy/speaker_4_zulu/snr_10/ear_01_take1.wav,ɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/speech_00_take1.wav,s p iː tʃ
+data/recordings_noisy/speaker_4_zulu/snr_10/speech_01_take1.wav,p i t i
+data/recordings_noisy/speaker_4_zulu/snr_10/speech_02_take1.wav,s i tʃ
+data/recordings_noisy/speaker_4_zulu/snr_10/plant_00_take1.wav,p l ɑ n
+data/recordings_noisy/speaker_4_zulu/snr_10/plant_01_take1.wav,p ɑ n
+data/recordings_noisy/speaker_4_zulu/snr_10/plant_02_take1.wav,k l ɑ
+data/recordings_noisy/speaker_4_zulu/snr_10/make_00_take1.wav,m eɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/make_01_take1.wav,m eɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/leave_00_take1.wav,l i v
+data/recordings_noisy/speaker_4_zulu/snr_10/leave_01_take1.wav,l i ʌ l ʌ t
+data/recordings_noisy/speaker_4_zulu/snr_10/leave_02_take1.wav,l e v
+data/recordings_noisy/speaker_4_zulu/snr_10/leave_02_take2.wav,l i
+data/recordings_noisy/speaker_4_zulu/snr_10/chief_00_take1.wav,tʃ i
+data/recordings_noisy/speaker_4_zulu/snr_10/chief_01_take1.wav,tʃ i
+data/recordings_noisy/speaker_4_zulu/snr_10/stuff_00_take1.wav,s t a
+data/recordings_noisy/speaker_4_zulu/snr_10/stuff_01_take1.wav,t a f
+data/recordings_noisy/speaker_4_zulu/snr_10/stuff_02_take1.wav,s ɑ
+data/recordings_noisy/speaker_4_zulu/snr_10/nice_00_take1.wav,l aɪ s
+data/recordings_noisy/speaker_4_zulu/snr_10/nice_01_take1.wav,n aɪ t
+data/recordings_noisy/speaker_4_zulu/snr_10/nice_02_take1.wav,n aɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/any_00_take1.wav,ɛ n i
+data/recordings_noisy/speaker_4_zulu/snr_10/any_01_take1.wav,e n i
+data/recordings_noisy/speaker_4_zulu/snr_10/very_00_take1.wav,v eɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/very_01_take1.wav,v i l
+data/recordings_noisy/speaker_4_zulu/snr_10/parrot_00_take1.wav,t ɛ ɹ ɪ d
+data/recordings_noisy/speaker_4_zulu/snr_10/parrot_01_take1.wav,h ɛ r ɑ n
+data/recordings_noisy/speaker_4_zulu/snr_10/parrot_02_take1.wav,p ɛ r o
+data/recordings_noisy/speaker_4_zulu/snr_10/monkey_00_take1.wav,m ʌ n k i
+data/recordings_noisy/speaker_4_zulu/snr_10/monkey_01_take1.wav,m o n k i
+data/recordings_noisy/speaker_4_zulu/snr_10/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings_noisy/speaker_4_zulu/snr_10/tiger_01_take1.wav,t aɪ t ə n
+data/recordings_noisy/speaker_4_zulu/snr_10/apple_00_take1.wav,a p o
+data/recordings_noisy/speaker_4_zulu/snr_10/apple_01_take1.wav,a p i
+data/recordings_noisy/speaker_4_zulu/snr_10/pizza_00_take1.wav,p i t a
+data/recordings_noisy/speaker_4_zulu/snr_10/pizza_01_take1.wav,p ɪ tʃ a
+data/recordings_noisy/speaker_4_zulu/snr_10/rabbit_00_take1.wav,r a v e d
+data/recordings_noisy/speaker_4_zulu/snr_10/rabbit_01_take1.wav,r a d i
+data/recordings_noisy/speaker_4_zulu/snr_10/rabbit_02_take1.wav,r a p e
+data/recordings_noisy/speaker_4_zulu/snr_10/trouser_00_take1.wav,t ɑ z ə
+data/recordings_noisy/speaker_4_zulu/snr_10/trouser_01_take1.wav,t aʊ z ə n
+data/recordings_noisy/speaker_4_zulu/snr_10/trouser_02_take1.wav,k ɑ v ə
+data/recordings_noisy/speaker_4_zulu/snr_10/laptop_00_take1.wav,l a p t ɑ p
+data/recordings_noisy/speaker_4_zulu/snr_10/laptop_01_take1.wav,l a p t ɑ
+data/recordings_noisy/speaker_4_zulu/snr_10/laptop_02_take1.wav,l a p p ɑ p
+data/recordings_noisy/speaker_4_zulu/snr_10/pencil_00_take1.wav,h e n ts o
+data/recordings_noisy/speaker_4_zulu/snr_10/pencil_01_take1.wav,p e n ʃ o
+data/recordings_noisy/speaker_4_zulu/snr_10/pencil_02_take1.wav,m e n s o
+data/recordings_noisy/speaker_4_zulu/snr_10/pencil_03_take1.wav,p e m s ɪ n
+data/recordings_noisy/speaker_4_zulu/snr_10/granny_00_take1.wav,p r a ɲ i
+data/recordings_noisy/speaker_4_zulu/snr_10/granny_01_take1.wav,k ɛ n i
+data/recordings_noisy/speaker_4_zulu/snr_10/granny_02_take1.wav,n aː n i
+data/recordings_noisy/speaker_4_zulu/snr_10/earring_00_take1.wav,j iː ɹ ɪ ŋ
+data/recordings_noisy/speaker_4_zulu/snr_10/earring_01_take1.wav,p j e ɹ i
+data/recordings_noisy/speaker_4_zulu/snr_10/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings_noisy/speaker_4_zulu/snr_10/english_01_take1.wav,ɪ ŋ d ɪ ʃ
+data/recordings_noisy/speaker_4_zulu/snr_10/english_02_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings_noisy/speaker_4_zulu/snr_10/difficult_00_take1.wav,d ɛ f ɪ k oʊ
+data/recordings_noisy/speaker_4_zulu/snr_10/difficult_01_take1.wav,d ɪ f ɪ k oʊ
+data/recordings_noisy/speaker_4_zulu/snr_10/difficult_02_take1.wav,d ɪ f k ʊ
+data/recordings_noisy/speaker_4_zulu/snr_10/difficult_03_take1.wav,k e f i k o
+data/recordings_noisy/speaker_4_zulu/snr_10/celebrate_00_take1.wav,s ɛ l ɪ b ɹ eɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/celebrate_01_take1.wav,s ɛ l ʌ p aɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/celebrate_02_take1.wav,s ɛ l b ɹ eɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/kangaroo_00_take1.wav,k a n ɡ ʌ r i
+data/recordings_noisy/speaker_4_zulu/snr_10/kangaroo_01_take1.wav,k ɛ n ɡ r i
+data/recordings_noisy/speaker_4_zulu/snr_10/tomato_00_take1.wav,t ə m ɑː t ə
+data/recordings_noisy/speaker_4_zulu/snr_10/tomato_01_take1.wav,m aː t o
+data/recordings_noisy/speaker_4_zulu/snr_10/tomato_02_take1.wav,t i.5 m ɑ5 t əɜ n
+data/recordings_noisy/speaker_4_zulu/snr_10/tomato_03_take1.wav,uː m a t o
+data/recordings_noisy/speaker_4_zulu/snr_10/dinosaur_00_take1.wav,d a n eː s o
+data/recordings_noisy/speaker_4_zulu/snr_10/dinosaur_01_take1.wav,n a l eː s o a
+data/recordings_noisy/speaker_4_zulu/snr_10/dinosaur_02_take1.wav,d a n i s o
+data/recordings_noisy/speaker_4_zulu/snr_10/potato_00_take1.wav,ə t ɑː t ɚ
+data/recordings_noisy/speaker_4_zulu/snr_10/potato_01_take1.wav,th ɑ ts.h i.5
+data/recordings_noisy/speaker_4_zulu/snr_10/potato_02_take1.wav,x oː th aː t uː
+data/recordings_noisy/speaker_4_zulu/snr_10/potato_03_take1.wav,p u k a t ũ
+data/recordings_noisy/speaker_4_zulu/snr_10/alphabet_00_take1.wav,a l f ə b ɪ t
+data/recordings_noisy/speaker_4_zulu/snr_10/alphabet_01_take1.wav,ɑ l f e d e t
+data/recordings_noisy/speaker_4_zulu/snr_10/alphabet_02_take1.wav,aʊ l f ʉ d eɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/animal_00_take1.wav,æ n ɪ m əl
+data/recordings_noisy/speaker_4_zulu/snr_10/animal_01_take1.wav,e n e m a n
+data/recordings_noisy/speaker_4_zulu/snr_10/animal_02_take1.wav,h ɛ n i m a n
+data/recordings_noisy/speaker_4_zulu/snr_10/animal_03_take1.wav,ɛ n m ɑ n
+data/recordings_noisy/speaker_4_zulu/snr_10/elephant_00_take1.wav,ɛ l ɪ f ə n t
+data/recordings_noisy/speaker_4_zulu/snr_10/elephant_01_take1.wav,ɛ l p ə s
+data/recordings_noisy/speaker_4_zulu/snr_10/elephant_02_take1.wav,ɛ l f ʌ
+data/recordings_noisy/speaker_4_zulu/snr_10/elephant_03_take1.wav,ɛ l i f a n
+data/recordings_noisy/speaker_4_zulu/snr_10/banana_00_take1.wav,p a n a n
+data/recordings_noisy/speaker_4_zulu/snr_10/banana_01_take1.wav,l a n
+data/recordings_noisy/speaker_4_zulu/snr_10/banana_02_take1.wav,m a n a n a
+data/recordings_noisy/speaker_4_zulu/snr_10/banana_03_take1.wav,p ɑ n a n a
+data/recordings_noisy/speaker_4_zulu/snr_10/butterfly_00_take1.wav,v ɑ tʃ ə f l aɪ
+data/recordings_noisy/speaker_4_zulu/snr_10/butterfly_01_take1.wav,p a t i.5 f aː
+data/recordings_noisy/speaker_4_zulu/snr_10/butterfly_02_take1.wav,f ʌ t l aː
+data/recordings_noisy/speaker_4_zulu/snr_10/caterpillar_00_take1.wav,k ɛ t ə p ɛ l ɛ
+data/recordings_noisy/speaker_4_zulu/snr_10/caterpillar_01_take1.wav,k ɛ k ʉ f ɛ l ʌ n
+data/recordings_noisy/speaker_4_zulu/snr_10/caterpillar_02_take1.wav,k æ t p ɪ l ɚ
+data/recordings_noisy/speaker_4_zulu/snr_10/watermelon_00_take1.wav,v uː t ɪ m ɛ l ɪ n
+data/recordings_noisy/speaker_4_zulu/snr_10/watermelon_01_take1.wav,v o m e n ɛ n
+data/recordings_noisy/speaker_4_zulu/snr_10/watermelon_02_take1.wav,w ʌ n i m ɛ l ʌ n
+data/recordings_noisy/speaker_4_zulu/snr_10/helicopter_00_take1.wav,p ɛ l i k ɑ p t ɛ
+data/recordings_noisy/speaker_4_zulu/snr_10/helicopter_01_take1.wav,ɛ l k o p t a
+data/recordings_noisy/speaker_4_zulu/snr_10/helicopter_02_take1.wav,ɛ l i k ɔ t ɐ
+data/recordings_noisy/speaker_4_zulu/snr_10/alligator_00_take1.wav,æ l ᵻ ɡ eɪ t ɚ
+data/recordings_noisy/speaker_4_zulu/snr_10/alligator_01_take1.wav,a l ɡ i t o
+data/recordings_noisy/speaker_4_zulu/snr_10/alligator_02_take1.wav,ʌ l i k i k ʌ
+data/recordings_noisy/speaker_4_zulu/snr_10/television_00_take1.wav,t ɛ l ɛ v ɛ ʒ y
+data/recordings_noisy/speaker_4_zulu/snr_10/television_01_take1.wav,t ɛ l v ɨ v i
+data/recordings_noisy/speaker_4_zulu/snr_10/television_02_take1.wav,t ɛ l ɛ v i d i m
+data/recordings_noisy/speaker_4_zulu/snr_10/television_03_take1.wav,n ɛ n ɛ v ɛ dʒ i n
+data/recordings_noisy/speaker_4_zulu/snr_10/avocado_00_take1.wav,a b ʌ k ɑ d ə
+data/recordings_noisy/speaker_4_zulu/snr_10/avocado_01_take1.wav,a m k ɑ d ɯ
+data/recordings_noisy/speaker_4_zulu/snr_10/avocado_02_take1.wav,a v ɐ k ɑ d ʊ
+data/recordings_noisy/speaker_4_zulu/snr_10/macaroni_00_take1.wav,m æ k ɚ ɹ oʊ n i
+data/recordings_noisy/speaker_4_zulu/snr_10/macaroni_01_take1.wav,m ɛ k ɹ o n i
+data/recordings_noisy/jon/snr_10/cat_00_take1.wav,k a
+data/recordings_noisy/jon/snr_10/cat_01_take1.wav,k a
+data/recordings_noisy/jon/snr_10/dog_00_take1.wav,t ɑ ɡ
+data/recordings_noisy/jon/snr_10/dog_02_take1.wav,d ɑ ɡ
+data/recordings_noisy/georgian/snr_10/cat_00_take1.wav,k ɛ t
+data/recordings_noisy/georgian/snr_10/cat_01_take1.wav,k a
+data/recordings_noisy/georgian/snr_10/cat_02_take1.wav,k a k
+data/recordings_noisy/georgian/snr_10/dog_00_take1.wav,d ɑ
+data/recordings_noisy/georgian/snr_10/dog_01_take1.wav,t o
+data/recordings_noisy/georgian/snr_10/dog_02_take1.wav,k o
+data/recordings_noisy/georgian/snr_10/up_00_take1.wav,h ɑ
+data/recordings_noisy/georgian/snr_10/up_01_take1.wav,ɑ
+data/recordings_noisy/georgian/snr_10/up_02_take1.wav,u
+data/recordings_noisy/georgian/snr_10/run_00_take1.wav,ɹ ʌ n
+data/recordings_noisy/georgian/snr_10/run_01_take1.wav,l o r
+data/recordings_noisy/georgian/snr_10/run_02_take1.wav,r o
+data/recordings_noisy/georgian/snr_10/tab_00_take1.wav,t aː
+data/recordings_noisy/georgian/snr_10/tab_01_take1.wav,a
+data/recordings_noisy/georgian/snr_10/tab_02_take1.wav,t a
+data/recordings_noisy/georgian/snr_10/sip_00_take1.wav,s ø
+data/recordings_noisy/georgian/snr_10/sip_02_take1.wav,ʃ i
+data/recordings_noisy/georgian/snr_10/lit_00_take1.wav,l ɛ k
+data/recordings_noisy/georgian/snr_10/lit_01_take1.wav,l i k
+data/recordings_noisy/georgian/snr_10/lit_02_take1.wav,l iː k
+data/recordings_noisy/georgian/snr_10/thin_00_take1.wav,ʃ e n
+data/recordings_noisy/georgian/snr_10/thin_01_take1.wav,ʃ e n
+data/recordings_noisy/georgian/snr_10/bath_00_take1.wav,b o
+data/recordings_noisy/georgian/snr_10/bath_01_take1.wav,b ɑ t
+data/recordings_noisy/georgian/snr_10/ear_00_take1.wav,i r o
+data/recordings_noisy/georgian/snr_10/ear_01_take1.wav,k eː
+data/recordings_noisy/georgian/snr_10/speech_00_take1.wav,s p iː tʃ
+data/recordings_noisy/georgian/snr_10/speech_01_take1.wav,i tʃ
+data/recordings_noisy/georgian/snr_10/speech_02_take1.wav,s i t
+data/recordings_noisy/georgian/snr_10/plant_00_take1.wav,onɡ5
+data/recordings_noisy/georgian/snr_10/plant_01_take1.wav,k o
+data/recordings_noisy/georgian/snr_10/plant_02_take1.wav,l o d
+data/recordings_noisy/georgian/snr_10/make_00_take1.wav,m aɪ k
+data/recordings_noisy/georgian/snr_10/make_01_take1.wav,m aɪ
+data/recordings_noisy/georgian/snr_10/leave_00_take1.wav,l e ɲ i ʁ
+data/recordings_noisy/georgian/snr_10/leave_01_take1.wav,l i
+data/recordings_noisy/georgian/snr_10/leave_02_take1.wav,l i ʃ
+data/recordings_noisy/georgian/snr_10/chief_00_take1.wav,tʃ i
+data/recordings_noisy/georgian/snr_10/chief_01_take1.wav,tʃ i n
+data/recordings_noisy/georgian/snr_10/stuff_00_take1.wav,ʃ t o f
+data/recordings_noisy/georgian/snr_10/stuff_01_take1.wav,t o f
+data/recordings_noisy/georgian/snr_10/stuff_02_take1.wav,s o
+data/recordings_noisy/georgian/snr_10/nice_00_take1.wav,n o ʃ
+data/recordings_noisy/georgian/snr_10/nice_02_take1.wav,n ɑ
+data/recordings_noisy/georgian/snr_10/any_00_take1.wav,p i n i
+data/recordings_noisy/georgian/snr_10/any_01_take1.wav,e n i
+data/recordings_noisy/georgian/snr_10/very_00_take1.wav,v e ɹ i
+data/recordings_noisy/georgian/snr_10/very_01_take1.wav,v e ɹ i
+data/recordings_noisy/georgian/snr_10/parrot_00_take1.wav,t a l eː
+data/recordings_noisy/georgian/snr_10/parrot_01_take1.wav,d a r ɑ
+data/recordings_noisy/georgian/snr_10/parrot_02_take1.wav,a r o
+data/recordings_noisy/georgian/snr_10/monkey_00_take1.wav,b o ŋ k i
+data/recordings_noisy/georgian/snr_10/tiger_01_take1.wav,t aɪ ɡ ʌ
+data/recordings_noisy/georgian/snr_10/apple_00_take1.wav,a uː
+data/recordings_noisy/georgian/snr_10/apple_01_take1.wav,k a b a h
+data/recordings_noisy/georgian/snr_10/pizza_00_take1.wav,i ʒ a
+data/recordings_noisy/georgian/snr_10/pizza_01_take1.wav,p i tʃ a
+data/recordings_noisy/georgian/snr_10/rabbit_00_take1.wav,ɹ a v ɛ k
+data/recordings_noisy/georgian/snr_10/rabbit_01_take1.wav,ɹ ɛ v
+data/recordings_noisy/georgian/snr_10/rabbit_02_take1.wav,ɹ a b ɪ t
+data/recordings_noisy/georgian/snr_10/trouser_00_take2.wav,t ɹ a ʒ ə
+data/recordings_noisy/georgian/snr_10/trouser_01_take1.wav,t aʊ ʒ o
+data/recordings_noisy/georgian/snr_10/trouser_02_take1.wav,ɡ ɹ aʊ s ɚ
+data/recordings_noisy/georgian/snr_10/laptop_00_take1.wav,l ɛ t ɑ
+data/recordings_noisy/georgian/snr_10/laptop_01_take1.wav,l a t
+data/recordings_noisy/georgian/snr_10/laptop_02_take1.wav,l ɛ k o p
+data/recordings_noisy/georgian/snr_10/pencil_00_take1.wav,p i5 ŋ s oʊ
+data/recordings_noisy/georgian/snr_10/pencil_01_take1.wav,m i n ʃ o
+data/recordings_noisy/georgian/snr_10/pencil_02_take1.wav,m i n ɕ o
+data/recordings_noisy/georgian/snr_10/pencil_03_take1.wav,m eɪ s o
+data/recordings_noisy/georgian/snr_10/granny_00_take1.wav,i ɡ ɹ ʌ n
+data/recordings_noisy/georgian/snr_10/granny_01_take1.wav,ɡ a n i
+data/recordings_noisy/georgian/snr_10/granny_02_take1.wav,d a n iː
+data/recordings_noisy/georgian/snr_10/earring_00_take1.wav,iː ɹ ɪ ŋ
+data/recordings_noisy/georgian/snr_10/earring_01_take1.wav,j i ɹ i
+data/recordings_noisy/georgian/snr_10/english_00_take1.wav,ɪ ŋ l ɪ ʃ
+data/recordings_noisy/georgian/snr_10/english_01_take1.wav,ɪ ŋ n ɪ ʃ
+data/recordings_noisy/georgian/snr_10/english_02_take1.wav,i ŋ l i tʃ
+data/recordings_noisy/georgian/snr_10/difficult_00_take1.wav,d ɪ f ɪ k ʊ t
+data/recordings_noisy/georgian/snr_10/difficult_01_take1.wav,d e f i k o
+data/recordings_noisy/georgian/snr_10/difficult_02_take1.wav,ɡ eː s ɡ o t
+data/recordings_noisy/georgian/snr_10/difficult_03_take1.wav,i f i ŋ k o
+data/recordings_noisy/georgian/snr_10/celebrate_00_take1.wav,s i l ɐ b oɪ
+data/recordings_noisy/georgian/snr_10/celebrate_01_take1.wav,i l ə b ɛ
+data/recordings_noisy/georgian/snr_10/celebrate_02_take1.wav,s i b ɹ eɪ k
+data/recordings_noisy/georgian/snr_10/kangaroo_00_take1.wav,k æ ŋ ɡ ʉ r ʉ
+data/recordings_noisy/georgian/snr_10/kangaroo_01_take1.wav,k ɛ n r ʉ n
+data/recordings_noisy/georgian/snr_10/tomato_00_take1.wav,d ə m oʊ t ᵻ
+data/recordings_noisy/georgian/snr_10/tomato_01_take1.wav,m ɑ k ʌ m
+data/recordings_noisy/georgian/snr_10/tomato_02_take1.wav,m o t o
+data/recordings_noisy/georgian/snr_10/tomato_03_take1.wav,n ɐ̃ʊ̃ m ɑ t ʊ
+data/recordings_noisy/georgian/snr_10/dinosaur_00_take1.wav,t aɪ n ɨ ʒ oː
+data/recordings_noisy/georgian/snr_10/dinosaur_01_take1.wav,n ɑ n ɨ ʃ o
+data/recordings_noisy/georgian/snr_10/dinosaur_02_take1.wav,tʃ ɑ n o ʃ o
+data/recordings_noisy/georgian/snr_10/potato_00_take1.wav,p ʉ t t aɪ t o
+data/recordings_noisy/georgian/snr_10/potato_01_take1.wav,t ɛ k t o
+data/recordings_noisy/georgian/snr_10/potato_02_take1.wav,p o t aɪ t ʉ
+data/recordings_noisy/georgian/snr_10/potato_03_take1.wav,u k ɑ t t ɹ ʊ m
+data/recordings_noisy/georgian/snr_10/alphabet_00_take1.wav,ɐ̃ʊ̃ l s o b i
+data/recordings_noisy/georgian/snr_10/alphabet_01_take1.wav,ʊ f ɔ v ɨ
+data/recordings_noisy/georgian/snr_10/alphabet_02_take1.wav,o f o b eɪ
+data/recordings_noisy/georgian/snr_10/animal_00_take1.wav,ɐ n i m u
+data/recordings_noisy/georgian/snr_10/animal_01_take1.wav,ɐ ɲ e v u
+data/recordings_noisy/georgian/snr_10/animal_02_take1.wav,a n i m ɛ n
+data/recordings_noisy/georgian/snr_10/animal_03_take1.wav,p a n l uː
+data/recordings_noisy/georgian/snr_10/elephant_00_take1.wav,ɪ l ə f ə n
+data/recordings_noisy/georgian/snr_10/elephant_01_take1.wav,e l ʃ ɛ n t
+data/recordings_noisy/georgian/snr_10/elephant_02_take1.wav,ɪ l s ə n
+data/recordings_noisy/georgian/snr_10/elephant_03_take1.wav,e l iː s ə n
+data/recordings_noisy/georgian/snr_10/banana_00_take1.wav,v ʌ n o n o
+data/recordings_noisy/georgian/snr_10/banana_01_take1.wav,n o n u
+data/recordings_noisy/georgian/snr_10/banana_02_take1.wav,m o n o n u
+data/recordings_noisy/georgian/snr_10/banana_03_take1.wav,b ɑ ɔ n a
+data/recordings_noisy/georgian/snr_10/butterfly_00_take1.wav,v ʌ t ɪ s l aɪ
+data/recordings_noisy/georgian/snr_10/butterfly_01_take1.wav,b ɐ t ɐ f o
+data/recordings_noisy/georgian/snr_10/butterfly_02_take1.wav,b a t l o
+data/recordings_noisy/georgian/snr_10/caterpillar_00_take1.wav,k æ t ʌ p ʌ l ʉ ɹ
+data/recordings_noisy/georgian/snr_10/caterpillar_01_take1.wav,k a k ɹ ɔ p ɛ l ə
+data/recordings_noisy/georgian/snr_10/caterpillar_02_take1.wav,k ʌ t t ʌ l ʌ r
+data/recordings_noisy/georgian/snr_10/watermelon_00_take1.wav,u t ɐ m i ŋ ɐ
+data/recordings_noisy/georgian/snr_10/watermelon_01_take1.wav,m u m e l l ʌ m
+data/recordings_noisy/georgian/snr_10/watermelon_02_take1.wav,u n ɐ b i l ɐ
+data/recordings_noisy/georgian/snr_10/helicopter_00_take1.wav,h e l i k ɔ p t ə r
+data/recordings_noisy/georgian/snr_10/helicopter_01_take1.wav,n o k o k t ʉ
+data/recordings_noisy/georgian/snr_10/helicopter_02_take1.wav,e l i k o t ʊ
+data/recordings_noisy/georgian/snr_10/alligator_00_take1.wav,a l i ɡ aɪ k u r
+data/recordings_noisy/georgian/snr_10/alligator_01_take1.wav,ʌ l ɡ aɪ t u
+data/recordings_noisy/georgian/snr_10/alligator_02_take1.wav,ɛ l i ɡ ɛ k r ɐ
+data/recordings_noisy/georgian/snr_10/television_00_take1.wav,t ɪ l ə v i ʒ ə n
+data/recordings_noisy/georgian/snr_10/television_01_take1.wav,t o v i ʒ eɪ
+data/recordings_noisy/georgian/snr_10/television_02_take1.wav,t ɛ l v i ɟ ə
+data/recordings_noisy/georgian/snr_10/television_03_take1.wav,n ɛ l ə v i ʒ ɔ̃
+data/recordings_noisy/georgian/snr_10/avocado_00_take1.wav,o s u k o d ʊ
+data/recordings_noisy/georgian/snr_10/avocado_01_take1.wav,o k ɑ d uː
+data/recordings_noisy/georgian/snr_10/avocado_02_take1.wav,o v ɐ k ɔ ɡ ɹ ɐ
+data/recordings_noisy/georgian/snr_10/macaroni_00_take1.wav,v a k a r ɛ d i
+data/recordings_noisy/georgian/snr_10/macaroni_01_take1.wav,b o k r n i
+data/recordings_noisy/speaker_2833_afrikaans/snr_10/cat_00_take1.wav,k ɛ t
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/cat_00_take1.wav,k ɛ
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/cat_01_take1.wav,k ɛ
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/cat_02_take1.wav,tʃ e
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/dog_00_take1.wav,d ɑ ɡ
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/dog_01_take1.wav,d o
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/up_00_take1.wav,ɑ p
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/up_01_take1.wav,f a
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/up_02_take1.wav,u
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/run_00_take1.wav,r ʌ n
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/run_01_take1.wav,l a n
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/run_02_take1.wav,ɹ ɑ
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/tab_00_take1.wav,t ɛ r
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/tab_01_take1.wav,k ɛ
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/tab_02_take1.wav,t ɛ
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/sip_00_take1.wav,s a f
+data/recordings_noisy/speaker_37495_afrikaans/snr_10/sip_01_take1.wav,tʃ o

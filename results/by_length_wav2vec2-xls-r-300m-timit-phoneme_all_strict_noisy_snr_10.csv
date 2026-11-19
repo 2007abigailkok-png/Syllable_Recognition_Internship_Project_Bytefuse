@@ -1,0 +1,5 @@
+syllables,clips,catch_rate,false_alarm_rate_per_syllable,correct_words_passed
+1,432,0.993,0.851,0.149
+2,318,0.975,0.806,0.024
+3,338,0.952,0.848,0.0
+4,184,0.984,0.786,0.016
