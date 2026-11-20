@@ -27,37 +27,44 @@ The importance levels (low, medium and high) are based on the expected ages for 
 (The following figures and defintions were taken from <https://therapyworks.com/wp-content/uploads/2022/12/Phonological_Processes.pdf>)
 
 1. Syllable Structure:
-    - Cluster reduction: 'When a child simplifies a cluster of consonant sounds into a single sound or a more manageable combination of sounds.(e.g. “poon” for “spoon”, “tuck” for “truck”).' -> Medium
-    - Final Consonant Deletion: 'Deletion of a final consonant sound in a word (e.g. “cuh” for “cup”, “dah” for “dog”).' -> High
-    - Weak syllable Deletion: 'Deletion of a weak syllable in a word (e.g. “nana” for “banana”, “puter” for “computer”.' -> Medium
+- **Cluster reduction**: 'When a child simplifies a cluster of consonant sounds into a single sound or a more manageable combination of sounds.(e.g. “poon” for “spoon”, “tuck” for “truck”).'
+Medium importance
+- **Final Consonant Deletion**: 'Deletion of a final consonant sound in a word (e.g. “cuh” for “cup”, “dah” for “dog”).'
+High importance
+- **Weak syllable Deletion**: 'Deletion of a weak syllable in a word (e.g. “nana” for “banana”, “puter” for “computer”.'
+Medium importance
 
 
-2. Assimilation
-  When children change the sounds in words so that they are more similar to each other
+2. Assimilation:
+When children change the sounds in words so that they are more similar to each other
 
-    - Velar Assimilation: When a consonant sounds like another sound in the word (e.g. 'guck' for 'duck') -> High
-    - Nasal Assimilation: Whem a non-nasal sound changes to a nasal sound dure to a nasal sound in the word (e.g. 'nanny' for 'candy') -> High
-    - Coalescence is when two phonemes are substituted with a different phoneme that still has similar features (e.g. “foon” for “spoon”). -> Low
+- **Velar Assimilation**: When a consonant sounds like another sound in the word (e.g. 'guck' for 'duck')
+High importance
+- **Nasal Assimilation**: When a non-nasal sound changes to a nasal sound dure to a nasal sound in the word (e.g. 'nanny' for 'candy')
+High importance
+- **Coalescence**: When two phonemes are substituted with a different phoneme that still has similar features (e.g. “foon” for “spoon”).
+Low importance
 
 
-3. Substitution
-    When one sound is substituted for another
+3. Substitution:
+When one sound is substituted for another
 
-    - Backing: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”). -> High
-      (Side note -> Backing is meant to resolve by age four , but is nevertheless considered atypical and a big 'red flag', so has been classified as high inmportance)
-    - Fronting: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”). -> Medium
-    - Gliding is the substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”). -> Low
-    - Stopping : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”). -> Medium
-    - Vowelization: Substitution of a vowel sound for a liquid (l, r) sound (e.g. “bay-uh” for “bear”). -> Low
-    - Affrication: Substitution of an affricate (ch, j) sound for an nonaffricate sound (e.g. “choe” for “shoe”). -> High
-    - Deaffrication: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”) -> Medium
-    - Alveolarization is the substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”) -> Medium
-    - Depalatalization is the substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”) -> Medium
-    - Labialization is the substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth). -> Medium
+- **Backing**: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”). -> High
+(Note: Backing is meant to resolve by age four , but is nevertheless considered atypical and a big 'red flag', so has been classified as high inmportance)
+- **Fronting**: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”). -> Medium
+- **Gliding**: Substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”). -> Low
+- **Stopping** : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”). -> Medium
+- **Vowelization**: Substitution of a vowel sound for a liquid (l, r) sound (e.g. “bay-uh” for “bear”). -> Low
+- **Affrication**: Substitution of an affricate (ch, j) sound for an nonaffricate sound (e.g. “choe” for “shoe”). -> High
+- **Deaffrication**: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”) -> Medium
+- **Alveolarization**: Substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”) -> Medium
+- **Depalatalization**: Substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”) -> Medium
+- **Labialization**: Substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth). -> Medium
 
 4. Reading-specific errors (not part of speech-therapy publication)
-    - Vowel errors: Over or under-pronouncing vowels (e.g.  'schwa') -> Medium
-    - Voicing errors: (also a speech deveopment process) (e.g. d <-> t, b <-> p) -> Medium
+- **Vowel errors**: Over or under-pronouncing vowels (e.g.  'schwa') -> Medium
+- **Voicing errors**: (also a speech deveopment process) (e.g. d <-> t, b <-> p) -> Medium
+
 **Terms used below**
 
 - **Catch rate**: of the syllables that really were wrong, the share the checker flagged.
@@ -70,39 +77,39 @@ The importance levels (low, medium and high) are based on the expected ages for 
 - **Noisy**: the recording had Gaussian noise added at a set signal-to-noise ratio (SNR). A lower SNR means more noise. Every noise level found in `results/` is picked up automatically, so adding a new `..._noisy_snr_<dB>.csv` file and re-rendering is all it takes to include it.
 
 ### Model Overview
-1) Wave2Vec 2.0
-  - Developed by Meta AI
-  - Self-supervised development, then fine-tuned
-  - Architecture:
-  -> Feature encoder ==> Convert audio into numerical representation. Uses Convolutional Neural Network (CNN)
-  -> Context network/ Transformer ==> Look at features in relation to each other
-  -> Quantisation module ==> Convert features into discrete representations to act as learning targets
-  -> Classification layer ==> Make predictions
-  -> CTC decoding (Connectionist Temporal Classification) ==> Combine frame-by-frame phoneme predictions into final prediction
-*Sub-models*
-- wave2vec2-xlsr-53-espeak ==> Trained on multilingual data
-- wav2vec2-lv-60-espeak ==> Pre-trained on English data
-- vitouphy/wav2vec2-xls-r-300m-timit-phoneme ==> English only, on TIMT dataset
-- mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme ==> Fine-tuned on speech from non-native English speakers
+1) **Wave2Vec 2.0**
+- Developed by Meta AI
+- Self-supervised development, then fine-tuned
+- Architecture:
+    * Feature encoder ==> Convert audio into numerical representation. Uses Convolutional Neural Network (CNN)
+    * Context network/ Transformer ==> Look at features in relation to each other
+    * Quantisation module ==> Convert features into discrete representations to act as learning targets
+    * Classification layer ==> Make predictions
+    * CTC decoding (Connectionist Temporal Classification) ==> Combine frame-by-frame phoneme predictions into final prediction
+*Sub-models:*
+- **wave2vec2-xlsr-53-espeak**: Trained on multilingual data
+- **wav2vec2-lv-60-espeak**: Pre-trained on English data
+- **vitouphy/wav2vec2-xls-r-300m-timit-phoneme**: Fine-tuned using English TIMT dataset
+- **mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme**: Fine-tuned on speech from non-native English speakers
 
-  2) Whisper
-  -> Developed by OpenAI
-  -> Primary purpose is speech-to-text
-  -> Automatic Speech recognition model
-  -> Uses large-scale weak supervison
-  -> Architecture:
-    - Encoder ==> Cerates numerical representations to capture information about speech
-    - Decoder ==> Use encoder information to generate sequence of tokens
-    - Outputs words
+2) **Whisper**
+- Developed by OpenAI
+- Primary purpose is speech-to-text
+- Automatic Speech recognition model
+- Uses large-scale weak supervison
+- Architecture:
+    * Encoder: Cerates numerical representations to capture information about speech
+    * Decoder: Use encoder information to generate sequence of tokens
+    * Outputs words
 
-3) Allosaurus
--> Researchers from Carnegie Mellon University
--> Recognise speech sounds across languages. Therecfore, output PHONES.
-- `supervised
--> Architecture:
-- Language-independent encoder ==> Extract info from audio without immediately commiting to the phoneme system of a particular language
-- Universal phone predictor ==> Predicts phones likely from shared inventory of speech sounds
-- Language-dependent allophone layer ==> Maps universal phone predictions into phoneme categories associated with particular language
+3) **Allosaurus**
+- Researchers from Carnegie Mellon University
+- Recognise speech sounds across languages. Therecfore, output PHONES.
+- Supervised training
+- Architecture:
+    * Language-independent encoder ==> Extract info from audio without immediately commiting to the phoneme system of a particular language
+    * Universal phone predictor ==> Predicts phones likely from shared inventory of speech sounds
+    * Language-dependent allophone layer ==> Maps universal phone predictions into phoneme categories associated with particular language
 
 ## Setup
 
@@ -123,6 +130,7 @@ import numpy as np
 from IPython.display import Image, Markdown, display
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import PercentFormatter
+from collections import Counter
 
 RESULTS = Path("../results")  # Quarto runs with report/ as the working directory
 PROJECT = Path("..").resolve()
@@ -131,7 +139,7 @@ FIG_DIR = Path("figures")
 FIG_DIR.mkdir(exist_ok=True)
 MANIFEST = FIG_DIR / "manifest.json"
 LV60 = "wav2vec2-lv-60-espeak-cv-ft"
-PLOT_VERSION = "3"  # bump when the plotting code changes, to force a rebuild
+PLOT_VERSION = "4"  # bump when the plotting code changes, to force a rebuild
 
 # Reference palette, light mode. Slots 1-3 are validated for all-pairs use.
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
@@ -412,6 +420,8 @@ def build_model_plot(model):
     fig.savefig(FIG_DIR / model_fig_name(model), bbox_inches="tight")
     plt.close(fig)
 
+    build_false_alarm_plot(model)
+
 
 def comparable_rows(model, levels):
     """Rows per level for one model, limited to speakers present at every level that has a file,
@@ -462,6 +472,71 @@ def build_noise_plot():
 def error_by_length(rows, n):
     rs = [r for r in rows if int(r["n_syllables"]) == n]
     return score(rs)["syllable_error"] if rs else None
+
+def false_alarms(rows):
+    """
+    Count phoneme changes on correctly-pronounced words.
+    """
+
+    changes = Counter()
+
+    for r in rows:
+        if r['kind'] != 'correct' or not r['differences']:
+            continue
+
+        for d in r['differences'].split(" | "):
+            change = d.split(" ", 1)[1].split(" [")[0]
+            changes[change] += 1
+
+    return changes
+
+def build_false_alarm_plot(model):
+    """
+    Plot the 8 most frequent false-alarm phoneme changes for one model, comparing lenient and strict vowels.'
+    """
+
+    files = model_files(model)
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+    for ax, strict in zip(axes, [False, True]):
+
+        # Find all files for the model and vowel setting
+        relevant = [i for i in files if i['strict'] == strict]
+
+        # Combine false-alarm changes across the relevant files
+
+        changes = Counter()
+
+        for info in relevant:
+            file_changes = false_alarms(info['rows'])
+            changes.update(file_changes)
+
+        # Select the 8 most frequent changes
+        top = changes.most_common(8)
+
+        if not top:
+            ax.text(0.5, 0.5, "No false alarms found",
+                    ha='center', va='center',
+                    transform=ax.transAxes)
+            ax.set_title("Strict vowels" if strict else "Lenient vowels")
+            continue
+
+        labels = [change for change, count in top]
+        counts = [count for change, count in top]
+
+        bars = ax.barh(labels, counts)
+        ax.invert_yaxis()
+        ax.bar_label(bars, padding=3)
+
+        ax.set_title("Strict vowels" if strict else "Lenient vowels")
+        ax.set_xlabel('Number of false alarms')
+        ax.set_ylabel('Phoneme change (expected → heard)')
+
+    fig.suptitle(f'Most frequent false alarms: {model}', x=0.01, ha='left')
+    fig.tight_layout()
+
+    save(fig, f'false_alarms_{slug(model)}.png')
 
 def build_plots():
     # 1. Accuracy by model: no noise, lenient vowels, all sources
@@ -577,6 +652,8 @@ if SNRS:
     OUTPUTS.append("noise_levels.png")
 OUTPUTS += [model_fig_name(m) for m in ALL_MODELS]
 
+OUTPUTS += [f'false_alarms_{slug(m)}.png' for m in ALL_MODELS]
+
 DATA_FILES = sorted(RESULTS.glob("checks_*.csv"))
 current = fingerprint(DATA_FILES)
 previous = json.loads(MANIFEST.read_text())["fingerprint"] if MANIFEST.exists() else None
@@ -589,6 +666,113 @@ if stale:
     print("Data changed or plots missing: plots regenerated.")
 else:
     print("Data unchanged since the last render: reusing saved plots.")
+```
+
+## Phoneme Evaluation
+
+```{python}
+#| label: phoneme-error-comparison
+
+def phoneme_errors(rows):
+    """Count phoneme changes on incorrectly pronounced words."""
+    errors = Counter()
+
+    for r in rows:
+        # Ignore correctly pronounced words and rows without differences
+        if r["kind"] == "correct" or not r["differences"]:
+            continue
+
+        for d in r["differences"].split(" | "):
+            change = d.split(" ", 1)[1].split(" [")[0]
+            errors[change] += 1
+
+    return errors
+
+
+# Exclude Whisper and oracle models
+error_models = [
+    m for m in MODELS
+    if "whisper" not in m.lower() and "oracle" not in m.lower()
+]
+
+
+# Count errors for each model using the same evaluation condition
+model_errors = {}
+
+for m in error_models:
+    info = find(m, source="all", strict=False, snr=None)
+
+    if info is not None:
+        model_errors[m] = phoneme_errors(info["rows"])
+
+
+# Combine errors across all models
+overall_errors = Counter()
+
+for errors in model_errors.values():
+    overall_errors.update(errors)
+
+
+# Select the most common error for each model first
+selected_errors = []
+
+for m, errors in model_errors.items():
+    if errors:
+        most_common = errors.most_common(1)[0][0]
+
+        if most_common not in selected_errors:
+            selected_errors.append(most_common)
+
+
+# Fill the remaining places with the most common errors overall
+N_ERRORS = max(10, len(error_models))
+
+for error, count in overall_errors.most_common():
+    if len(selected_errors) >= N_ERRORS:
+        break
+
+    if error not in selected_errors:
+        selected_errors.append(error)
+
+
+# Build the matrix: rows = models, columns = phoneme errors
+matrix = np.array([
+    [model_errors[m].get(error, 0) for error in selected_errors]
+    for m in model_errors
+])
+
+
+# Plot the heatmap
+fig, ax = plt.subplots(
+    figsize=(max(10, len(selected_errors) * 1.1),
+             max(4, len(model_errors) * 0.65))
+)
+
+im = ax.imshow(matrix, aspect="auto", cmap=CMAP)
+
+ax.set_xticks(range(len(selected_errors)), selected_errors,
+              rotation=45, ha="right")
+ax.set_yticks(range(len(model_errors)), list(model_errors.keys()))
+
+ax.set_xlabel("Phoneme change (expected → heard)")
+ax.set_ylabel("Model")
+ax.set_title("Most common phoneme errors by model", loc="left")
+
+# Add the actual counts to each cell
+for i in range(matrix.shape[0]):
+    for j in range(matrix.shape[1]):
+        value = matrix[i, j]
+
+        ax.text(
+            j, i, str(value),
+            ha="center", va="center",
+            color="white" if value > matrix.max() * 0.55 else INK
+        )
+
+cbar = fig.colorbar(im, ax=ax)
+cbar.set_label("Number of phoneme errors")
+
+save(fig, "phoneme-errors-by-model.png")
 ```
 
 # Overall comparisons
@@ -715,140 +899,151 @@ for m in ALL_MODELS:
     print(f"{len(files)} results file{'s' if len(files) != 1 else ''}: "
           + ", ".join(f"`{i['path'].name}`" for i in files) + "\n")
     print(f"![]({(FIG_DIR / model_fig_name(m)).as_posix()})\n")
+
+    # Display the model's false-alarm graph
+    print(f'![]({(FIG_DIR / f"false-alarms_{slug(m)}.png").as_posix()})\n')
+
     print(table_for(files) + "\n")
 ```
 
 # Investigative Questions
 
-## The imapact of multilingual training on Model Performance
+## The imapact of pre-training language diversity and fine-tuning data on model performance
 For this investigative question, the Wave2Vec family was inspected.
-* wave2vec2-xlsr-53-espeak: Trained on multilingual data
-* wav2vec2-lv-60-espeak: Pre-trained on English data
-* vitouphy/wav2vec2-xls-r-300m-timit-phoneme: English only, on TIMT dataset
-* mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme: Fine-tuned on speech from non-native English speakers
-* mrrubino_cont_pre: pre-training continued on unlabelled NCHLT data, and new CTC head created from labelled NCHLT data
+
+* **wave2vec2-xlsr-53-espeak**: Pre-trained on multilingual data from 53 languages. Fine-tuned using multilingual Common Voice data. Outputs phonemes.
+* **wav2vec2-lv-60-espeak**: Pre-trained on English data (Librivox), fine-tuned on multilingual Common Voice data. Outputs phonemes.
+* **vitouphy/wav2vec2-xls-r-300m-timit-phoneme**: Pre-trained on multilingual unlabelled speech from 128 languages. Fine-tuned using English-only data from DARPA TIMIT dataset. Outputs phonemes.
+* **mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme**: Fine-tuned on speech from non-native English speakers using L2-Arctic dataset.
+* **mrrubino_cont_pre**: Xlsr-53 as base model. Pre-training continued on unlabelled NCHLT data, and new CTC head created from labelled NCHLT data
+(Note: The above mrrubino_cont_pre model is referred to as the XLSR-53 L2-ARCTIC + NCHLT model in the below graphs).
+
+Interestingly, of the baseline models, the wav2vec2-lv-60-espeak had the highest overall accuracy (60.4%), followed by the mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (59.5%).
+The wave2vec2-xlsr-53-espeak model achieved a 57% accuracy, followed by the vitouphy/wav2vec2-xls-r-300m-timit-phoneme model with 54% accuracy.
+Furthermore, the wav2vec2-lv-60-espeak model also had the lowest false alarm rate (53.6%) of all the baseline models, followed by mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme, wave2vec2-xlsr-53-espeak and vitouphy/wav2vec2-xls-r-300m-timit-phoneme.
+This was unexpected, as multilingual models are generally expected to outperform monolingual ones. According to the article, 'Automated phonetic transcription for varieties of English: wav2vec 2.0 fine-tuned on the Buckeye Corpus', Partrige et. al (2025).tates 'Conneau et al. (2021) found that a single wav2vec 2.0 model pre-trained on audio from 53 languages, XLSR-532, outperformed monolingual pre-trained wav2vec 2.0 models when fine-tuned for phone recognition on data in 10 languages, even when the monolingual pre-training language matched the target language.'
+Here, the wav2vec2-lv-60-espeak model pre-trained on English only outperformed the wave2vec2-xlsr-53-espeak model (pre-trained on 53 languages), although they had identical fine-tuning data.
+The wav2vec2-lv-60-espeak model also outperformed the mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme, although this result is inconclusive, as they were fine-tuned with different datasets.
+
+A possible contribution to the unexpected performance of wave2vec2-xlsr-53-espeak my be explained in the papaer, 'MAGIC DUST FOR CROSS-LINGUAL ADAPTATION OF MONOLINGUAL WAV2VEC-2.0', by Sameer Khurana, Antoine Laurent, and James Glass.
+In it, they state: 'In this work we show that xlsr’s ASR performance is quite poor if there is a domain mismatch between the target language speech and the speech data used to Pre-Train xlsr.' Afrikaans, isiXhosa, Shona and many other prominent South African languages were not included in the pre-training dataset of wav2vec2-large-xlsr-53-l2-arctic-phoneme. This may lead to a domain mismatch between the target language speech (South African English) and the speech data used to pre-train xlsr.
+
+Also interesting to note is that, when comparing the error types made by the different Wav2Vec2 models, the proportion and number of insertion errors increased significantly from the wave2vec2-xlsr-53-espeak (260, 8.1149%) to the mrrubino_cont_pre (309, 13.5884%) and mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (506, 15,0955%) models.
+This may suggest that, as the models are trained more specifically on non-native or South African English accents, they learn to predict certain accent-specific patterns and apply them to predictions, thereby inserting more additional syllables.
+
+The below graph also shows the vast improvement of model performance when the model is pre-trained on accented data. The mrrubino_cont_pre model achieved an accuracy of 74.5% on the test data, significantly outperforming all other models. It also had a significantly lower syllable false alarm rate (32.3%), although its' catch rate of 94% is lower than that of the other models (all at least 97.0%).
+The improvement following continued pre-training of the model and subsequent fine-tuning on NCHLT data agrees with the the results of Audrey Mbogho and Michelle Katz in their paper, 'The Impact of Accents on Automatic Recognition of South African English Speech: A Preliminary Investigation'.
+In their investigation, they trained Hidden Markov Models in two ways- on the accents of native English speakers and on the accents of speakers from 5 South African Accent groups (Afrikaans, African, Cape Coloured, English, Indian).
+They stated: 'We found that recognition rates of accented test utterances improved when using the accented model versus the English model.'
+Although their approach differs from the methodology employed in this experiment, both findings suggest that adapting acoustic mdoels to the characteristics of their target speech domain can improve recognition performance.
+Further investigation into the method of pre-training models on South African accents will be discussed under 'The Impact of Continued Pre-Training and Fine-Tuning Models'.
+
 
 ```{python}
-#| output: false
-filtered_models = [model for model in MODELS if model not in ['allosaurus-eng', 'oracle', 'whisper-base']]
-accuracy_scores = []
-false_alarm_scores = []
-catch_rate_scores = []
+#| label: multilingual-comparison
+#| include: false
+focus = [m for m in MODELS if m not in ['allosaurus-eng', 'oracle', 'whisper-base']]
+# Short names for the axes; full file names stay in the tables
+SHORT = {
+    'wav2vec2-xlsr-53-espeak-cv-ft': 'XLSR-53 espeak',
+    'wav2vec2-lv-60-espeak-cv-ft': 'LV-60 espeak',
+    'wav2vec2-xls-r-300m-timit-phoneme': 'XLS-R 300m TIMIT',
+    'wav2vec2-large-xlsr-53-l2-arctic-phoneme': 'XLSR-53 L2-ARCTIC',
+    'mrrubino_cont_pre': 'XLSR-53 L2-ARCTIC + NCHLT',
+}
+# Best accuracy at the top; every panel uses this same row order
+order = sorted(focus, key=lambda m: -CONDITION_SCORES[m][0]['accuracy'])
+row_labels = [SHORT.get(m, m) for m in order]
 
-for model in filtered_models:
-    accuracy_scores.append(CONDITION_SCORES[model][0]['accuracy'])
-    false_alarm_scores.append(CONDITION_SCORES[model][0]['false_alarm'])
-    catch_rate_scores.append(CONDITION_SCORES[model][0]['catch'])
-
-y = list(range(len(filtered_models)))
-
-fig = plt.figure(figsize=(14, 14))
-gs = fig.add_gridspec(
-    2, 2,
-    height_ratios=[0.9, 1.2],
-    hspace=0.65,
-    wspace=0.7
-)
-
+fig = plt.figure(figsize=(14, 13))
+gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.15], hspace=0.35, wspace=0.45)
 ax1 = fig.add_subplot(gs[0, :])
 ax2 = fig.add_subplot(gs[1, 0])
 ax3 = fig.add_subplot(gs[1, 1])
 
+# Panel A: overall performance
+hbars(ax1, row_labels, [
+    ("Catch rate", [CONDITION_SCORES[m][0]['catch'] for m in order]),
+    ("False alarm rate", [CONDITION_SCORES[m][0]['false_alarm'] for m in order]),
+    ("Overall accuracy", [CONDITION_SCORES[m][0]['accuracy'] for m in order]),
+], [BLUE, ORANGE, AQUA], xlabel="Share of syllables", legend=True)
+ax1.set_title("A. Model performance (lenient vowels, no noise, all speakers)", loc="left")
 
-ax1.set_yticks(y)
-ax1.set_yticklabels(filtered_models)
-ax1.tick_params(axis='y', length=0, labelsize=8)
-ax1.tick_params(axis='y', labelsize=9)
-ax2.tick_params(axis='x', labelsize=8)
-ax2.tick_params(axis='y', labelsize=7)
-ax3.tick_params(axis='x', labelsize=8)
-ax3.tick_params(axis='y', labelsize=7)
-
-bar_height = 0.25
-accuracy_y = [(pos + bar_height) for pos in y]
-false_alarm_y = y
-catch_rate_y = [(pos - bar_height) for pos in y]
-
-accuracy_bars = ax1.barh(accuracy_y, accuracy_scores, height=bar_height, label='Overall accuracy', color = BLUE)
-false_alarm_bars = ax1.barh(false_alarm_y, false_alarm_scores, height=bar_height, label='False alarm rate', color = ORANGE)
-catch_rate_bars = ax1.barh(catch_rate_y, catch_rate_scores, height=bar_height, label='Catch rate', color = AQUA)
-
-ax1.xaxis.set_major_formatter(PercentFormatter(1))
-ax1.bar_label(accuracy_bars, fmt='{:.1%}', padding=3, fontsize=8)
-ax1.bar_label(false_alarm_bars, fmt="{:.1%}", padding=3, fontsize=8)
-ax1.bar_label(catch_rate_bars, fmt="{:.1%}", padding=3, fontsize=8)
-
-ax1.set_title('Model Performance Comparison', loc='left')
-ax1.set_xlabel('Score')
-
-ax1.legend(loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=3, fontsize=9)
-
-k = 0
+# Panel B: syllable error rate by word length (wrong flags + misses)
 lengths = [1, 2, 3, 4]
 length_labels = [f"{n} syllable{'s' if n > 1 else ''}" for n in lengths]
+len_values = [[error_by_length(CONDITION_ROWS[m][0], n) for n in lengths] for m in order]
+im2 = heatmap(ax2, len_values, row_labels, length_labels, "B. Syllable error rate by word length")
+fig.colorbar(im2, ax=ax2, fraction=0.046, pad=0.03,
+             label="Wrong flags + misses (share of syllables)")
 
-values = [
+# Panel C: catch rate by error type
+mistakes = {m: [r for r in CONDITION_ROWS[m][0] if r['kind'] == 'mistake'] for m in order}
+types = sorted({t for m in order for r in mistakes[m] for t in as_set(r['true_error_types'])})
+type_labels = [t.replace('_', ' ').capitalize() for t in types]
 
-    [
-        None if CONDITION_ROWS[model][k] is None else error_by_length(CONDITION_ROWS[model][k], n) for n in lengths
-    ]
-    for model in filtered_models
-]
-
-im = heatmap(ax2, values, filtered_models, length_labels, 'Lenient, all speakers')
-fig.colorbar(im, ax=ax2, label='Syllable error rate (wrong flags + misses)')
-
-mistakes = {
-    model: [
-            [r for r in rs if r['kind'] == 'mistake'] if rs else None
-            for rs in CONDITION_ROWS[model]
-    ]
-    for model in filtered_models
-}
-
-types = sorted({
-    t
-    for model in filtered_models
-    for k in (0,2)
-    if mistakes[model][k]
-    for r in mistakes[model][k]
-    for t in as_set(r['true_error_types'])
-})
-
-type_labels = [t.replace('_', " ").capitalize() for t in types]
-
-def catch_by_types(rows, t):
+def catch_by_type(rows, t):
     rs = [r for r in rows if t in as_set(r['true_error_types'])]
     return score(rs)['catch'] if rs else None
 
-k = 0
-
-type_values = [
-    [
-    None if CONDITION_ROWS[model][k] is None else catch_by_types(CONDITION_ROWS[model][k], t)
-    for t in types
-    ]
-    for model in filtered_models
-]
-
-im = heatmap(ax3, type_values, filtered_models, type_labels, 'Lenient, all speakers')
-fig.colorbar(im, ax=ax3, label='Catch rate (wrong syllables flagged)')
+type_values = [[catch_by_type(CONDITION_ROWS[m][0], t) for t in types] for m in order]
+im3 = heatmap(ax3, type_values, row_labels, type_labels, "C. Catch rate by error type")
+ax3.tick_params(axis='y', labelleft=False)  # rows match panel B
+fig.colorbar(im3, ax=ax3, fraction=0.046, pad=0.03,
+             label="Catch rate (wrong syllables flagged)")
 
 save(fig, 'multilingual_comparison.png')
-
 ```
 ```{python}
 display(Image(FIG_DIR / 'multilingual_comparison.png'))
 ```
 
+Each bar below sums the errors that each Wav2Vec2 model made across all recordings in its lenient, no-noise, all-speakers file. A substitution replaces an expected sound with another sound, a deletion drops an expected sound, and an insertion adds a sound that was not expected.
+
+```{python}
+#| label: fig-error-counts
+#| echo: false
+kinds = [("substitutions", "Substitution", BLUE), ("deletions", "Deletion", ORANGE),
+         ("insertions", "Insertion", AQUA)]
+n_recordings = len(CONDITION_ROWS[order[0]][0])
+totals = {k: [sum(int(r[k] or 0) for r in CONDITION_ROWS[m][0]) for m in order]
+          for k, _, _ in kinds}
+grand = np.sum([totals[k] for k, _, _ in kinds], axis=0)
+
+fig, ax = plt.subplots(figsize=(10, 0.8 * len(order) + 2.2))
+y = np.arange(len(order))
+left = np.zeros(len(order))
+for key, name, color in kinds:
+    vals = np.array(totals[key], dtype=float)
+    bars = ax.barh(y, vals, left=left, height=0.6, color=color, label=name)
+    ax.bar_label(bars, labels=[f"{int(v):,}" for v in vals], label_type="center", fontsize=9,
+                 color="white" if color == BLUE else INK)
+    left += vals
+for yi, tot in zip(y, grand):
+    ax.annotate(f"{int(tot):,} total", (tot, yi), xytext=(6, 0), textcoords="offset points",
+                va="center", fontsize=9, color=INK_2)
+ax.set_yticks(y, row_labels)
+ax.invert_yaxis()
+ax.set_xlim(0, grand.max() * 1.2)
+ax.set_xlabel(f"Errors (summed over {n_recordings:,} recordings)")
+ax.set_title("Errors by type for each Wav2Vec2 model (lenient vowels, no noise, all speakers)",
+             loc="left")
+ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.14))
+save(fig, "multilingual_error_counts.png")
+display(Image(FIG_DIR / "multilingual_error_counts.png"))
+```
+
 **Lenient vowels, no noise added**
 
 
-## The impact of fine-tuning a model
+## The Impact of Continued Pre-Training and Fine-Tuning Models
 
 ## Impact of word length on model Performance
 
 ## Model performance variance accross certain phonemes
+```{python}
+display(Image(filename=str(FIG_DIR / "phoneme-errors-by-model.png")))
+```
 
 ## Impact of noise on model performance
 
@@ -875,10 +1070,10 @@ A website was built using gradio. Speakers were asked to read versions of 49 dis
 ### Synthetic Data
 Four AI Voices were asked to read the 141 different words. Some of the spellings were adjusted to force the AI voices to say the words correctly.
 The four available AI voices:
-    - "Tessa": "South African English"
-    - "Daniel": "British English"
-    - "Karen": "Australian English"
-    - "Samantha": "American English"
+    * "Tessa": "South African English"
+    * "Daniel": "British English"
+    * "Karen": "Australian English"
+    * "Samantha": "American English"
 
 ### NCHLT Data
 The publicly available dataset, the NCHLT Speech Corpus, was used to test the false positive rate of models. It 'contains wide-band speech from approximately (South African) 200 speakers' in English.
@@ -897,7 +1092,7 @@ Noise was added to human and synthetic data using a Guassian Distrobution. Noise
 
 # Limitations on Experimental Procedure
 ## Limited human data
-Limited human data was used in this experiment.
+Limited human data was used in this experiment. Some speakers (e.g. jon, 4 recordings) have very incomplete recordings and were only used to increase the size of the dataset.
 
 ## Use of Synthetic Data
 - Originally, only the actual sample of the AI speaking was taken, with the recording clipped at the end. However, this resulted in a very high positive rate, so silence padding was added at the end
@@ -912,3 +1107,27 @@ Limited human data was used in this experiment.
 
 
 # What I learned from this project
+
+# Recommendations
+## Further data collection
+### AST English Speech Corpus
+This dataset was developed through a collaboration with Stellenbosch University and other institutions, and includes recordings in five South African English accent groups. This may be useful in assessing model performance by accent.
+
+# References
+MAGIC DUST FOR CROSS-LINGUAL ADAPTATION OF MONOLINGUAL WAV2VEC-2.0
+Sameer Khurana, Antoine Laurent, James Glass
+MIT Computer Science and Artificial Intelligence Laboratory, Cambridge, MA, USA
+LIUM - Le Mans University, France
+
+Automated phonetic transcription for varieties of English: wav2vec 2.0 fine-tuned on the Buckeye Corpus
+Virginia Partridge, Joe Pater, Parth Bhangla, Ali Nirheche & Brandon Prickett
+University of Massachusetts Amherst
+
+Unsupervised Cross-lingual Representation Learning for Speech Recognition
+Alexis Conneau, Alexei Baevski, Ronan Collobert, Abdelrahman Mohamed, Michael Auli
+Facebook AI, USA
+
+The Impact of Accents on Automatic Recognition of South African English Speech: A PreliminaryInvestigation
+Audrey Mbogho, Michelle Katz
+Department of Computer Science
+University of Cape Town
