@@ -1,0 +1,81 @@
+
+Data in this directory was based upon a version of the Oxford Advanced Learners'
+Dictionary for Festival using sources from:
+	ftp://ftp.cstr.ed.ac.uk/pub/festival/1.3.0/
+
+The following copyright therefore applies:
+
+---------------------------------------------------------------------
+
+This directory contains a British English Lexicon and letter to sound
+rules derived from the Oxford Advanced Learners' Dictionary of Current
+English.  OALD is restricted to non-commercial use only therefore we
+have restrict this derived lexion to the same restrictions.  Contact
+OALD about permission for comemrcial use, although individual files
+in this distribution developed by CSTR have a more liberal licence.
+
+                Centre for Speech Technology Research                  
+                     University of Edinburgh, UK                       
+                      Copyright (c) 1996,1997,1998
+                        All Rights Reserved.                           
+                                                                       
+  Permission to use, copy, modify, distribute this software and its    
+  documentation for research, educational and individual use only, is  
+  hereby granted without fee, subject to the following conditions:     
+   1. The code must retain the above copyright notice, this list of    
+      conditions and the following disclaimer.                         
+   2. Any modifications must be clearly marked as such.                
+   3. Original authors' names are not deleted.                         
+  This software may not be used for commercial purposes without        
+  specific prior written permission from the authors.                  
+                                                                       
+  THE UNIVERSITY OF EDINBURGH AND THE CONTRIBUTORS TO THIS WORK        
+  DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING      
+  ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT   
+  SHALL THE UNIVERSITY OF EDINBURGH NOR THE CONTRIBUTORS BE LIABLE     
+  FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN   
+  AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,          
+  ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF       
+  THIS SOFTWARE.                                                       
+
+
+---------------------------------------------------------------------
+
+The following changes were made to the original dictionary:
+a) The dictionary was reformatted and rewritten using the Lwazi phoneme
+set.
+b) Various rule-based changes were made to convert the dictionary from
+British to South African English, as described in: 
+L. Loots, M.Davel, E.Barnard and T.Niesler, "Comparing manually-developed
+and data-driven rules for P2P learning", In Proceedings of the 20th
+annual symposium of the Pattern Recognition Society of South Africa
+(PRASA), Stellenbosch, South Africa, Nov 2009
+
+In addition, new statistics were calculated and new rules extracted using
+the Default&Refine algorithm, as described in: 
+M.Davel and E.Barnard, "Pronunciation Prediction with Default&Refine",
+Computer Speech and Language, Vol 22, pp 374-393, Oct 2008"
+
+These changes (referred to below as 'the work') were made by the Meraka
+Institute, CSIR, South Africa and are licensed under the Attribution 2.5
+South Africa license, available at http://creativecommons.org/licenses/by/2.5/za/
+
+Under this license you are free:
+
+- to Share - to copy, distribute and transmit the work
+- to Remix - to adapt the work
+
+You may do so under the following conditions:
+
+- The content must be attributed to: The Department of Arts and Culture of
+ the Government of the Republic of South Africa; and the Meraka Institute, 
+CSIR, South Africa, http://www.meraka.org.za/hlt 
+- For any reuse or distribution, you must make clear to others the license
+ terms of this work. The best way to do this is with a link to this web
+page - http://creativecommons.org/licenses/by/2.5/za/  
+- Any of the above conditions can be waived if you get permission from the 
+copyright holder. 
+- Nothing in this license impairs or restricts the author's moral rights.
+
+---------------------------------------------------------------------

@@ -4,11 +4,18 @@ find the differences, say which syllables are wrong, and name the error types.
     heard ─► 1. CLEAN ─► 2. LINE UP ─► 3. NAME ─► wrong syllables + error types
     correct ┘
 
+Which pronunciations count as "correct" is chosen with `dictionary`:
+    "both"  : CMU (American) OR Lwazi (South African) is accepted  [default]
+    "cmu"   : only CMU pronunciations are accepted
+    "lwazi" : only Lwazi pronunciations are accepted
+The heard sounds are compared with every accepted pronunciation and the CLOSEST one wins.
+
 Usage from other code:
     from src.checker import check
-    result = check("banana", ["n", "æ", "n", "ə"])
+    result = check("banana", ["n", "æ", "n", "ə"], dictionary="lwazi")
     result.wrong_syllables   # [1]
     result.error_types       # {"weak_syllable_deletion"}
+    result.matching_sources  # which dictionary(ies) the closest pronunciation came from
 
 Run directly to print the cleaning rules and a few worked examples:
     uv run python -m src.checker
@@ -17,7 +24,10 @@ Run directly to print the cleaning rules and a few worked examples:
 import re
 from dataclasses import dataclass, field
 
-from src.phonemes import word_syllables
+from src.lwazi import lwazi_syllables
+from src.phonemes import all_word_syllables
+
+DICTIONARIES = ("both", "cmu", "lwazi")
 
 # =====================================================================
 # 1. CLEANING (applied to BOTH the correct and the heard sounds)
@@ -205,6 +215,32 @@ def name_deletion(i: int, expected: list[str]) -> list[str]:
 
 
 # =====================================================================
+# 4. WHICH PRONUNCIATIONS ARE ACCEPTED
+# =====================================================================
+
+def accepted_pronunciations(word: str, dictionary: str = "both") -> list[tuple[str, list]]:
+    """All accepted pronunciations of `word` as (source, syllables) pairs.
+    In "both" mode a word missing from one dictionary is still checked against the other;
+    it is only an error if no accepted dictionary knows the word."""
+    if dictionary not in DICTIONARIES:
+        raise ValueError(f"dictionary must be one of {DICTIONARIES}, not {dictionary!r}")
+    accepted, problems = [], []
+    if dictionary in ("both", "cmu"):
+        try:
+            accepted += [("cmu", syl) for syl in all_word_syllables(word)]
+        except KeyError as e:
+            problems.append(str(e))
+    if dictionary in ("both", "lwazi"):
+        try:
+            accepted += [("lwazi", syl) for syl in lwazi_syllables(word)]
+        except KeyError as e:
+            problems.append(str(e))
+    if not accepted:
+        raise KeyError("; ".join(problems))
+    return accepted
+
+
+# =====================================================================
 # Putting it together
 # =====================================================================
 
@@ -224,9 +260,11 @@ class Difference:
 
 @dataclass
 class CheckResult:
-    expected: list[str]                     # cleaned correct sounds
+    expected: list[str]                     # cleaned correct sounds (of the closest accepted pronunciation)
     heard: list[str]                        # cleaned heard sounds
     differences: list[Difference] = field(default_factory=list)
+    source: str = ""                        # dictionary of the closest pronunciation: "cmu" or "lwazi"
+    matching_sources: list[str] = field(default_factory=list)  # every dictionary that is equally close
 
     @property
     def wrong_syllables(self) -> list[int]:
@@ -237,14 +275,9 @@ class CheckResult:
         return {t for d in self.differences for t in d.error_types}
 
 
-def check(word: str, heard_tokens: list[str], strict: bool = False) -> CheckResult:
-    """Compare the heard sounds with the correct sounds of `word`.
-
-    strict=False: vowels differing only by accent count as the same (default).
-    strict=True:  every vowel symbol must match exactly.
-    """
+def _compare(syllables: list, heard_tokens: list[str], strict: bool) -> CheckResult:
+    """Compare the heard sounds with ONE pronunciation (a list of syllables)."""
     # --- 1. clean both sides ---
-    syllables = word_syllables(word)
     exp_raw, exp_syl = [], []
     for k, syl in enumerate(syllables, start=1):
         for p in syl.ipa:
@@ -292,6 +325,32 @@ def check(word: str, heard_tokens: list[str], strict: bool = False) -> CheckResu
     return result
 
 
+def _score(r: CheckResult) -> tuple[int, int]:
+    """Lower is closer: fewest differences, then fewest wrong syllables."""
+    return (len(r.differences), len(r.wrong_syllables))
+
+
+def check(word: str, heard_tokens: list[str], strict: bool = False,
+          dictionary: str = "both") -> CheckResult:
+    """Compare the heard sounds with the accepted pronunciations of `word`.
+
+    strict=False: vowels differing only by accent count as the same (default).
+    strict=True:  every vowel symbol must match exactly.
+    dictionary:   "both" (CMU or Lwazi accepted), "cmu" (CMU only), "lwazi" (Lwazi only).
+
+    The result describes the CLOSEST accepted pronunciation; `source` says which
+    dictionary it came from and `matching_sources` lists every dictionary that is
+    equally close (e.g. both, when the speaker matched a pronunciation they share).
+    """
+    results = [(src, _compare(syls, heard_tokens, strict))
+               for src, syls in accepted_pronunciations(word, dictionary)]
+    best_score = min(_score(r) for _, r in results)
+    best = next(r for _, r in results if _score(r) == best_score)
+    best.source = next(src for src, r in results if r is best)
+    best.matching_sources = list(dict.fromkeys(src for src, r in results if _score(r) == best_score))
+    return best
+
+
 def main() -> None:
     print("CLEANING RULES (applied to both sides)")
     print("  remove: tone digits (a5→a), length ː, aspiration ʰ, glottal stop ʔ")
@@ -302,7 +361,7 @@ def main() -> None:
     for name, members in VOWEL_GROUPS.items():
         print(f"  {name:>3}: {', '.join(members)}")
 
-    print("\nWORKED EXAMPLES")
+    print("\nWORKED EXAMPLES (CMU only vs Lwazi only vs both)")
     examples = [
         ("banana", "n æ n ə"),            # weak syllable deletion
         ("dog", "ɡ ɔ ɡ"),                 # backing + velar assimilation
@@ -312,9 +371,15 @@ def main() -> None:
         ("parrot", "p ɛ ɹ ɑ t"),          # vowel error (schwa said as a full vowel)
     ]
     for word, heard in examples:
-        r = check(word, heard.split())
-        diffs = "; ".join(str(d) for d in r.differences) or "no differences ✓"
-        print(f"  {word:<8} heard [{heard}]\n           → {diffs}")
+        print(f"  {word:<8} heard [{heard}]")
+        for mode in DICTIONARIES:
+            try:
+                r = check(word, heard.split(), dictionary=mode)
+            except KeyError as e:
+                print(f"    {mode:<6} → {e}")
+                continue
+            diffs = "; ".join(str(d) for d in r.differences) or "no differences ✓"
+            print(f"    {mode:<6} → {diffs}   (closest: {'/'.join(r.matching_sources)})")
 
 
 if __name__ == "__main__":

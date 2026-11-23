@@ -20,7 +20,7 @@ import soundfile as sf
 
 # Project directories
 RECORDINGS_DIR = Path("data/recordings")
-OUTPUT_DIR = Path("data/recordings_noisy")
+OUTPUT_DIR = Path("data/recordings_noisy/gaussian")
 
 # Noise conditions (signal-to-noise ratio in dB)
 SNR_LEVELS = [20, 10, 5]

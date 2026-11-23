@@ -7,6 +7,8 @@ and compare the checker's verdicts with the true labels.
     uv run python -m src.evaluate --source tts         # synthetic recordings only
     uv run python -m src.evaluate --strict             # strict vowel matching
     uv run python -m src.evaluate --oracle             # no model: test the checker itself
+    uv run python -m src.evaluate --dictionary lwazi   # accept only Lwazi (South African) pronunciations
+    uv run python -m src.evaluate --dictionary both    # accept CMU or Lwazi pronunciations
 
 Model outputs are cached in results/transcriptions/, so re-scoring is fast.
 Use --refresh to re-run the model (e.g. after changing audio processing).
@@ -160,6 +162,9 @@ def main() -> None:
     parser.add_argument("--refresh", action="store_true", help="re-run the model, ignoring the cache")
     parser.add_argument('--noisy', action='store_true', help='evaluate the noisy recordings.')
     parser.add_argument('--snr', choices=['5', '10', '20', 'all'], default= None, help='snr level for noisy recordings.')
+    parser.add_argument("--dictionary", choices=["cmu", "lwazi", "both"], default="cmu",
+                        help="which pronunciations count as correct (default: cmu)")
+
     args = parser.parse_args()
 
     if args.snr is not None and not args.noisy:
@@ -265,10 +270,14 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
         print('No recordings to evaluate.')
         return
 
-    results = []
+    results, missing = [], set()
     for r in rows:
         heard = heard_for[r["file"]]
-        c = check(r["word"], heard.split(), strict=args.strict)
+        try:
+            c = check(r["word"], heard.split(), strict=args.strict, dictionary=args.dictionary)
+        except KeyError:
+            missing.add(r["word"])      # word not in the chosen dictionary
+            continue
         results.append({
             "source": r["source"], "speaker": r["speaker"], "plan_id": r["plan_id"],
             "word": r["word"], "kind": r["kind"], "n_syllables": len(word_syllables(r["word"])),
@@ -277,15 +286,26 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
             "pred_wrong_syllables": ";".join(map(str, c.wrong_syllables)),
             "pred_error_types": ";".join(sorted(c.error_types)),
             "differences": " | ".join(str(d) for d in c.differences),
+            "matched_source": c.source,
             "phonemes": len(c.expected),
             "substitutions": sum(d.kind == "sub" for d in c.differences),
             "deletions": sum(d.kind == "del" for d in c.differences),
             "insertions": sum(d.kind == "ins" for d in c.differences),
         })
 
-    tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"
-    if args.noisy:
-        tag += f'_noisy_snr_{snr_level}'
+        if missing:
+            n_skipped = sum(r["word"] in missing for r in rows)
+            print(f"\nSkipped {n_skipped} recordings whose word is not in the "
+                    f"{args.dictionary} dictionary: {', '.join(sorted(missing))}")
+        if not results:
+            print("No recordings left to evaluate.")
+            return
+
+        tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"
+        if args.dictionary != "cmu":
+            tag += f"_{args.dictionary}"          # e.g. ..._lwazi  (cmu names stay unchanged)
+        if args.noisy:
+            tag += f'_noisy_snr_{snr_level}'
 
     RESULTS_DIR.mkdir(exist_ok=True)
     with (RESULTS_DIR / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:

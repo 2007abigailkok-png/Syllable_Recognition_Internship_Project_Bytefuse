@@ -1031,3 +1031,348 @@ for i in range(2):
 fig.colorbar(image, ax = ax, label='Value Intensity')
 
 plt.show()
+
+----------------------------
+NOISE FILTERS: AN OVERVIEW
+----------------------------
+
+Four main types of filters:
+- Low-pass filter
+- High-pass filter
+- Band-pass filter (keeps the middle bits)
+- Band-stop filter (notch filter) (filters the middle)
+
+How the filter works:
+- Butterworth (what I am planning to implement) -> The frequencies we want to keep are preserved as evenly as possible
+
+
+1. First: turn your observations into measurable findings
+Suppose you've noticed that models frequently drop /t/, /ɛ/ or /l/.
+
+Rather than simply reporting that these are the most frequently omitted phonemes, calculate an error rate for each phoneme.
+
+For example (hypothetical data):
+Phoneme	Expected occurrences	Deletions	Deletion rate
+/t/	500	120	24%
+/ɛ/	300	60	20%
+/l/	400	52	13%
+/m/	450	18	4%
+
+The distinction is important:
+- Raw deletion count: How many times did the model omit a phoneme?
+- Deletion rate: What proportion of opportunities to recognise that phoneme resulted in an omission?
+If /t/ occurs twice as often as /m/, it isn't particularly surprising that it has more errors. The deletion rate gives you a fairer comparison.
+
+I'd also separate three types of errors:
+- Deletion: The phoneme disappears.
+- Substitution: The model produces a different phoneme.
+- Insertion: The model produces an additional phoneme.
+This gives you a phoneme-level error profile for every model.
+2. Investigate WHY particular phonemes are difficult
+This is where things get interesting.
+
+You can start developing hypotheses about the patterns you're observing.
+
+For example:
+Observation	Possible explanation to investigate
+/t/ frequently deleted	Weak or unreleased final /t/, or difficulty detecting short stop closures
+/ɛ/ frequently deleted	Short vowel duration, reduced vowel articulation or alignment difficulties
+/l/ frequently deleted	Difficulty detecting the acoustic characteristics of /l/ in certain contexts
+Final consonants frequently deleted	Reduced articulation or weak acoustic cues at word endings
+Phonemes in consonant clusters deleted	Difficulty separating closely timed articulatory events
+
+These are hypotheses, not conclusions. You'd need to examine the actual recordings to establish whether they explain your results.
+
+In particular, I'd investigate whether the errors depend on:
+
+Position in the word
+- Initial phonemes
+- Medial phonemes
+- Final phonemes
+Phonetic context
+- Phonemes surrounded by vowels
+- Phonemes in consonant clusters
+- Phonemes at syllable boundaries
+Phoneme characteristics
+- Vowels versus consonants
+- Voiced versus voiceless consonants
+- Stops versus fricatives versus approximants
+You might discover that a model doesn't actually struggle with /t/ generally. It struggles with /t/ at the end of a word, for example.
+
+That is a considerably more useful finding.
+3. Compare the models against one another
+This is particularly important because you're testing multiple models.
+
+Imagine you have three models:
+- Wav2Vec2
+- Model B
+- Model C
+You could produce a heatmap showing their deletion rates across phonemes.
+Example: phoneme deletion rates
+Hypothetical data comparing three speech-recognition models.
+
+
+This could help answer some very useful questions:
+1. Does one model consistently outperform the others?
+2. Do all models struggle with the same phonemes?
+3. Does one model have particular weaknesses that the others don't?
+4. Are some phonemes consistently difficult regardless of model architecture?
+The last question is especially interesting. If three very different models all struggle with /t/, that might indicate something about the acoustic properties of the phoneme or the speech data, rather than a limitation unique to one model.
+
+You could also calculate the overall deletion, substitution and insertion rates for each model.
+4. Connect the findings to your actual application
+Remember what your project is ultimately trying to achieve:
+
+Detecting syllable-level pronunciation errors in children's speech.
+
+This changes how you should interpret the results.
+
+For example, suppose a child correctly pronounces a word containing three syllables, but the model consistently drops the /t/ phoneme.
+
+Your system might incorrectly flag that child as having made a pronunciation error.
+
+That is a false alarm.
+
+Conversely, suppose a child genuinely mispronounces a phoneme, but the model already struggles to recognise that phoneme in ordinary speech. Your system might fail to detect the child's error.
+
+That is a missed detection.
+
+This means your phoneme-level analysis can help explain the results of your larger evaluation:
+- Which pronunciation errors are particularly difficult for the system to detect?
+- Which phonemes generate disproportionate false alarms?
+- Are there particular syllable structures that make detection unreliable?
+- Are some models more suitable for children's speech than others?
+This is arguably the most important connection to make in your report. You're not just evaluating speech recognition for its own sake. You're evaluating whether its weaknesses undermine the reliability of your pronunciation-assessment system.
+5. What I'd actually include in your report
+I'd structure this as a small subsection within your model evaluation.
+Suggested report structure
+
+5.1 Overall model performance
+- Overall accuracy / phoneme error rate.
+- Deletion, substitution and insertion rates.
+- Comparison between models.
+
+5.2 Phoneme-specific error analysis
+- Most frequently misrecognised phonemes.
+- Deletion rates normalised by phoneme frequency.
+- Comparison of error types across phonemes.
+
+5.3 Phonetic context analysis
+- Initial, medial and final positions.
+- Consonant clusters and syllable boundaries.
+- Vowel and consonant distinctions.
+
+5.4 Implications for pronunciation assessment
+- Potential false alarms.
+- Potential missed detections.
+- Which model weaknesses matter most for the intended application.
+
+6. One thing I would be particularly careful about
+There are a few potential confounding factors in your analysis:
+1. Phoneme frequency: A phoneme appearing frequently will naturally have more opportunities for errors.
+2. Word frequency: Some phonemes may occur predominantly in particularly difficult words.
+3. Speaker differences: Some children may articulate certain sounds differently from others.
+4. Language and accent: Your dataset's language variety and pronunciation patterns could affect recognition.
+5. Reference transcription quality: An incorrect reference label can make a correct model prediction appear erroneous.
+Also, be careful not to interpret every phoneme deletion as a model weakness. Some apparent deletions could reflect ambiguity in the reference transcription or phoneme alignment.
+
+
+
+---------------------------------------------------
+Structure of an Automatic Speech Recognition Model
+---------------------------------------------------
+
+1) Raw audio waveform
+2) CNN (Convolutional Neural Network) Feature Encoder
+-> Extracts acoustic features and reduces the time resolution
+3) Transformer Encoder
+-> Uses self-attention to contextualise the acoustic features
+4) CTC (Connectionist Temporal Classification) Head (Linear Projection)
+-> Converts each contextual representation into scores for possible output tokens
+5) CTC Decoding
+-> Converts frame-by-frame predictions into a phoneme sequence
+
+One bug from that edit: balanced_sample returns names, but I unpacked them as pairs. Fixing that now.
+
+⏺ Update(src/experiments.py)
+Added 2 lines, removed 2 lines
+    assert all(i < vocab_size for _, ids in train_ex for i in
+ids), "label id outside the model outputs"
+    # Validation: speaker-balanced, deterministic, identical f
+or every experiment (same splits, same vocab)
+    val_by_spk = items_by_speaker(set(splits["val"]))
+    val_names = [name for name, _ in balanced_sample(
+        {s: [name for name, _ in items] for s, items in val_by
+_spk.items()}, args.val_max)]
+    val_names = balanced_sample(
+        {s: [name for name, _ in items] for s, items in val_by
+_spk.items()}, args.val_max)
+    val_ex = balanced_sample(
+        {s: labelled(items, vocab) for s, items in val_by_spk.
+items()}, args.val_max)
+    val_ctc_names = [name for name, _ in val_ex]
+
+⏺ Update(src/experiments.py)
+Removed 1 line
+
+    splits = get_splits()
+    train_items = items_for(set(splits["train"]))
+    val_items = items_for(set(splits["val"]))
+    assert not set(splits["train"]) & set(splits["val"]) and n
+ot set(splits["test"]) & set(splits["train"] + splits["val"])
+
+    # One label vocabulary for every experiment: the mrrubino
+tokenizer, with the base's own features
+
+Now the lightweight tests. First, the SSL initialisation report and vocabulary checks for both starting models, plus the deterministic validation sample.
+
+  Ran 1 shell command
+
+The SSL report, vocabulary and sampler checks all pass. Next, the checkpoint-config check on the smoke outputs, a forced-failure run to confirm metrics survive, and an evaluation load test.
+
+  Ran 1 shell command
+
+The forced-failure run saved the SSL validation history before crashing. Last check: the evaluation path loads a new checkpoint and produces output.
+
+  Ran 1 shell command
+
+Everything requested is implemented and the lightweight tests pass. No full training was launched.
+
+Changes in src/experiments.py
+- Validation sampling: speaker-balanced and deterministic. A round-robin over the 10 validation speakers gives 6–7 recordings each for 64 total. The same recordings are used in every experiment. CTC validation draws only from labelled recordings.
+- SSL initialisation: every new component is now initialised explicitly and reported. The new load_ssl() helper also returns the report, which is logged in metrics.json.
+- Saved progress: metrics are written after every SSL and CTC evaluation, and again with status set to complete or failed: <error> if a run crashes.
+
+1. SSL initialisation (both starting checkpoints, identical)
+- Retained from the checkpoint: all 422 CNN, feature-projection, Transformer and masked_spec_embed tensors.
+- New, randomly initialised (7 tensors): quantizer.codevectors, quantizer.weight_proj.weight and .bias, project_q.weight and .bias, project_hid.weight and .bias.
+- Discarded: the checkpoint's lm_head (unused in SSL).
+- How the new components are set: weight_proj uses a small normal init (std 0.05), codevectors uses a uniform init, and the two projection layers use standard Linear init, re-applied explicitly. All values are finite.
+- Not equivalent to a full SSL checkpoint: the projection and quantizer layers start from scratch, so SSL is adapting an encoder that was already CTC fine-tuned. The mrrubino and LV-60 checkpoints both fall in this category.
+
+2. Vocabulary
+- The shared tokenizer has 42 entries. The 40 symbols with ids 0–39 are the outputs, and ids 40 and 41 are added tokens that are never predicted.
+- Both models' CTC heads are 40-dimensional, with pad_token_id (blank) = 33.
+- The LV-60 checkpoint's own config says 392 outputs and pad 0. The experiment overrides both, and the saved outputs for all eight smoke checkpoints show 40 and 33.
+
+3. Evaluation
+- exp_* keys appear in src.evaluate --help, so the command accepts them.
+- I loaded exp_lv60_cpt_full through the registry, using the smoke checkpoint, and it transcribed two NCHLT recordings to IPA symbols.
+- I did not run the full src.evaluate command because it would scan all 200 recordings and write cache and results files. Its real checkpoints will exist only after training.
+
+4. Reproducibility
+- A forced failure (--ctc-steps 0, which triggers a ZeroDivisionError) still left metrics.json with the full SSL history, the validation sample names and status: failed.
+
+Tests run
+- Split disjointness and sampler determinism: pass.
+- SSL initialisation report for both models: pass.
+- Vocabulary and pad consistency: pass.
+- Smoke runs for all eight conditions: pass (from the earlier run).
+- Forced-failure save: pass.
+- Registry loading and transcription: pass.
+
+Notes
+- The SSL validation loss is in the hundreds (about 300–900 at two steps). That is the reference's contrastive-loss scale and is still uncompared.
+- Each SSL interval checkpoint is about 1.2 GB.
+
+✻ Worked for 1m 34s · done 17:05
+
+❯ Thanks. Before I launch training, please do one final verification:
+
+  1. Inspect the actual items_by_speaker() implementation. In the displayed update, out.append() appears inside a dictionary-based function, which would cause an error.
+  2. Verify that the quantizer.codevectors initialisation range is appropriate for the Hugging Face Wav2Vec2 implementation.
+  3. Run fresh lightweight smoke tests for all eight configurations against the final code, including the updated validation sampling and checkpoint-saving logic.
+  4. Confirm that all eight experiments can be started independently and that their output paths do not overwrite existing results.
+
+  Please report any remaining limitations. No full training.
+
+  Ran 1 shell command
+
+Two findings so far. items_by_speaker is correct as written: it builds a dict, and the out.append in the update was a misreading. The codevector range is wrong: HF initialises codevectors with uniform_(-1, 1), and I had narrowed it to ±0.056. I'll restore HF's range, which also matches the reference script. I'll also tighten the overwrite check, which currently only guards final/.
+
+⏺ Update(src/experiments.py)
+Added 1 line, removed 2 lines
+        # the new SSL components, each initialised on purpose
+(not left to whatever HF did)
+        model.quantizer.weight_proj.weight.normal_(mean=0.0, s
+td=args.quantizer_init_std)  # small: keeps softmax soft
+        model.quantizer.weight_proj.bias.zero_()
+        model.quantizer.codevectors.uniform_(-1.0 / model.conf
+ig.num_codevectors_per_group ** 0.5,
+                                             1.0 / model.confi
+g.num_codevectors_per_group ** 0.5)
+        model.quantizer.codevectors.uniform_(-1.0, 1.0)  # sam
+e range as HF's _init_weights (init.uniform_)
+        for lin in (model.project_hid, model.project_q):  # st
+andard Linear init, re-applied explicitly
+            lin.reset_parameters()
+    encoder_keys = [k for k in model.state_dict() if k.startsw
+ith("wav2vec2.")]
+
+⏺ Update(src/experiments.py)
+Added 2 lines, removed 2 lines
+        raise ValueError(f"Choose --model from {list(BASE_MODE
+LS)} and --condition from {list(CONDITIONS)}")
+    use_cpt, mode = CONDITIONS[args.condition]
+    out_dir = args.out_root / f"{args.model}__{args.condition}
+"
+    if (out_dir / "final" / "config.json").exists():
+        raise FileExistsError(f"{out_dir / 'final'} already ex
+ists; move it or use --out-root")
+    if out_dir.exists() and any(out_dir.iterdir()):  # any ear
+lier output (even a failed run) is protected
+        raise FileExistsError(f"{out_dir} already has output;
+move it or use --out-root")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+
+Now the fresh smoke run of all eight configurations against the final code, into a new /tmp directory, plus a repeat run to confirm the overwrite guard.
+
+  Ran 1 shell command
+
+The eight-configuration smoke run is going in the background. I'll report when it completes.
+
+✻ Worked for 16s · done 17:07
+
+⏺ Background command "Run all eight smoke tests on final code and test overwrite guard" completed (exit code 0)
+
+  Ran 1 shell command
+
+All eight configurations pass the smoke test on the final code. Nothing was overwritten, and no full training was run.
+
+1. items_by_speaker(): the function is correct. It builds a dict keyed by speaker and never calls out.append. The out.append I saw in the update was a misreading, not a defect.
+
+2. quantizer.codevectors range: this was wrong and is now fixed. HF initialises codevectors with uniform_(-1, 1), and I had narrowed it to ±0.056 without justification. It is now uniform_(-1, 1), the same range as the HF default and the reference script.
+
+3. Smoke tests (final code, 2 steps each, batch 2, validation 8 recordings):
+- All eight runs exited 0 with status: complete.
+- CPT runs logged 4 evaluations (2 SSL, 2 CTC). Base runs logged 2 (CTC only).
+- Every run wrote metrics.json, with the best-step fields populated.
+
+4. Independence and overwrite protection:
+- Each experiment has its own output directory, models/experiments/<model>__<condition>/ (or /tmp/... in the tests), and can be launched alone.
+- The overwrite guard was tightened: a run now refuses to start if its output directory has any content, including from a failed run. Before, it only checked for final/.
+- A repeat run of lv60 cpt_head was refused with FileExistsError.
+- models/experiments/ does not exist yet, so no real results or checkpoints have been created.
+
+Remaining limitations
+- Shared splits file: data/experiment_splits.json already exists. If parallel launches ever run before it exists, they could race to create it. Launch one experiment first, or create the file beforehand, before starting in parallel.
+- Disk and memory: each SSL interval checkpoint is about 1.2 GB. Each CTC run keeps a best-state copy in RAM, roughly 1.2 GB.
+- Loss scale: SSL validation loss is in the hundreds, which matches the reference's contrastive loss. It has not been compared to anything yet.
+- Timing: I have no timing for real-length runs. The defaults are 1000 SSL and 1500 CTC steps, which will be slow on CPU.
+- Head-only dropout: in head-only conditions the frozen encoder still runs in training mode, so its dropout remains active.
+- LV-60 starting point: LV-60 is already CTC fine-tuned, as reported earlier. Its SSL stage is therefore a re-adaptation rather than a true pretraining start.
+I'll start with the validation sampler and the SSL initialisation, since they change the code. Then I'll run the lightweight checks.
+
+⏺ Update(src/experiments.py)
+Added 22 lines, removed 5 lines
+    return splits
+
+
+def items_for(speakers: set[str]) -> list[tuple[str, str]]:
+    """(zip entry name, transcript) for every recording of the
+ given training-transcript speakers."""
+    out = []
+def items_by_speaker(speakers: set[str]) -> dict[str, list[tup
+le[str, str]]]:

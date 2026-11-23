@@ -113,6 +113,8 @@ When one sound is substituted for another
 
 ## Setup
 
+## Imports
+
 The plots are regenerated only when a results file (or this plotting code) has changed since the last render. Saved plots live in `report/figures/`, and `report/figures/manifest.json` stores a fingerprint of the data they came from.
 
 ```{python}
@@ -155,7 +157,7 @@ plt.rcParams.update({
 })
 ```
 
-## Scan of result files
+### Scan of result files
 
 Each file name encodes its condition: `checks_<model>_<source>[_strict][_noisy_snr_<dB>].csv`. The scan sorts every file into one of four groups: noisy or no noise, crossed with lenient or strict vowels.
 
@@ -206,7 +208,7 @@ for label, test in CATEGORIES:
 display(Markdown("\n".join(lines)))
 ```
 
-## Scoring
+### Scoring
 
 Scores follow `score()` and `evaluate_one()` in `src/evaluate.py`. Syllable scores count each syllable once. The phoneme counts are recomputed here with the project's checker, so every file gets PER even if it was written before those columns existed.
 
@@ -309,7 +311,7 @@ CONDITION_ROWS = {m: condition_rows(m) for m in MODELS}
 CONDITION_SCORES = {m: [score(rs) for rs in CONDITION_ROWS[m]] for m in MODELS}
 ```
 
-## Plotting helpers and regeneration
+### Plotting helpers and regeneration
 
 ```{python}
 #| label: plot-functions
@@ -668,7 +670,7 @@ else:
     print("Data unchanged since the last render: reusing saved plots.")
 ```
 
-## Phoneme Evaluation
+### Phoneme Evaluation
 
 ```{python}
 #| label: phoneme-error-comparison
@@ -678,7 +680,6 @@ def phoneme_errors(rows):
     errors = Counter()
 
     for r in rows:
-        # Ignore correctly pronounced words and rows without differences
         if r["kind"] == "correct" or not r["differences"]:
             continue
 
@@ -696,35 +697,48 @@ error_models = [
 ]
 
 
-# Count errors for each model using the same evaluation condition
-model_errors = {}
+# Run both evaluation conditions
+conditions = {
+    "Lenient": False,
+    "Strict": True
+}
 
-for m in error_models:
-    info = find(m, source="all", strict=False, snr=None)
+all_model_errors = {}
 
-    if info is not None:
-        model_errors[m] = phoneme_errors(info["rows"])
+for condition, strict in conditions.items():
+
+    model_errors = {}
+
+    for m in error_models:
+        info = find(m, source="all", strict=strict, snr=None)
+
+        if info is not None:
+            model_errors[m] = phoneme_errors(info["rows"])
+
+    all_model_errors[condition] = model_errors
 
 
-# Combine errors across all models
+# Select phoneme errors across BOTH conditions
 overall_errors = Counter()
 
-for errors in model_errors.values():
-    overall_errors.update(errors)
+for condition_errors in all_model_errors.values():
+    for errors in condition_errors.values():
+        overall_errors.update(errors)
 
 
 # Select the most common error for each model first
 selected_errors = []
 
-for m, errors in model_errors.items():
-    if errors:
-        most_common = errors.most_common(1)[0][0]
+for condition_errors in all_model_errors.values():
+    for m, errors in condition_errors.items():
+        if errors:
+            most_common = errors.most_common(1)[0][0]
 
-        if most_common not in selected_errors:
-            selected_errors.append(most_common)
+            if most_common not in selected_errors:
+                selected_errors.append(most_common)
 
 
-# Fill the remaining places with the most common errors overall
+# Fill remaining places with most common errors overall
 N_ERRORS = max(10, len(error_models))
 
 for error, count in overall_errors.most_common():
@@ -735,44 +749,377 @@ for error, count in overall_errors.most_common():
         selected_errors.append(error)
 
 
-# Build the matrix: rows = models, columns = phoneme errors
-matrix = np.array([
-    [model_errors[m].get(error, 0) for error in selected_errors]
-    for m in model_errors
+# Generate one heatmap per condition
+for condition, model_errors in all_model_errors.items():
+
+    matrix = np.array([
+        [model_errors[m].get(error, 0) for error in selected_errors]
+        for m in model_errors
+    ])
+
+    fig, ax = plt.subplots(
+        figsize=(max(10, len(selected_errors) * 1.1),
+                 max(4, len(model_errors) * 0.65))
+    )
+
+    im = ax.imshow(matrix, aspect="auto", cmap=CMAP)
+
+    ax.set_xticks(
+        range(len(selected_errors)),
+        selected_errors,
+        rotation=45,
+        ha="right"
+    )
+
+    ax.set_yticks(range(len(model_errors)), list(model_errors.keys()))
+
+    ax.set_xlabel("Phoneme change (expected → heard)")
+    ax.set_ylabel("Model")
+    ax.set_title(
+        f"Most common phoneme errors by model – {condition}",
+        loc="left"
+    )
+
+    # Add actual counts to each cell
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            value = matrix[i, j]
+
+            ax.text(
+                j, i, str(value),
+                ha="center",
+                va="center",
+                color="white" if value > matrix.max() * 0.55 else INK
+            )
+
+    cbar = fig.colorbar(im, ax=ax)
+    cbar.set_label("Number of phoneme errors")
+
+    save(fig, f"phoneme-errors-by-model-{condition.lower()}.png")
+
+
+# Calculate difference: strict - lenient
+
+lenient_errors = all_model_errors["Lenient"]
+strict_errors = all_model_errors["Strict"]
+
+# Ensure consistent model ordering
+models = [
+    m for m in error_models
+    if m in lenient_errors and m in strict_errors
+]
+
+difference_matrix = np.array([
+    [
+        strict_errors[m].get(error, 0)
+        - lenient_errors[m].get(error, 0)
+        for error in selected_errors
+    ]
+    for m in models
 ])
 
 
-# Plot the heatmap
+# Plot diverging heatmap
 fig, ax = plt.subplots(
     figsize=(max(10, len(selected_errors) * 1.1),
-             max(4, len(model_errors) * 0.65))
+             max(4, len(models) * 0.65))
 )
 
-im = ax.imshow(matrix, aspect="auto", cmap=CMAP)
+# Symmetrical colour scale centred on zero
+limit = max(1, np.abs(difference_matrix).max())
 
-ax.set_xticks(range(len(selected_errors)), selected_errors,
-              rotation=45, ha="right")
-ax.set_yticks(range(len(model_errors)), list(model_errors.keys()))
+im = ax.imshow(
+    difference_matrix,
+    aspect="auto",
+    cmap="RdBu_r",
+    vmin=-limit,
+    vmax=limit
+)
+
+ax.set_xticks(
+    range(len(selected_errors)),
+    selected_errors,
+    rotation=45,
+    ha="right"
+)
+
+ax.set_yticks(range(len(models)), models)
 
 ax.set_xlabel("Phoneme change (expected → heard)")
 ax.set_ylabel("Model")
-ax.set_title("Most common phoneme errors by model", loc="left")
 
-# Add the actual counts to each cell
-for i in range(matrix.shape[0]):
-    for j in range(matrix.shape[1]):
-        value = matrix[i, j]
+ax.set_title(
+    "Difference in phoneme errors (Lenient − Strict)",
+    loc="left"
+)
+
+# Add numerical differences
+for i in range(difference_matrix.shape[0]):
+    for j in range(difference_matrix.shape[1]):
+        value = difference_matrix[i, j]
 
         ax.text(
-            j, i, str(value),
-            ha="center", va="center",
-            color="white" if value > matrix.max() * 0.55 else INK
+            j, i, f"{value:+d}",
+            ha="center",
+            va="center",
+            color="white" if abs(value) > limit * 0.55 else INK
         )
 
 cbar = fig.colorbar(im, ax=ax)
-cbar.set_label("Number of phoneme errors")
+cbar.set_label("Change in number of errors")
 
-save(fig, "phoneme-errors-by-model.png")
+save(fig, "phoneme-errors-difference.png")
+
+
+# Normalise phoneme errors by ALL errors made by each model
+
+for condition, model_errors in all_model_errors.items():
+
+    models = list(model_errors.keys())
+
+    # Numerator: counts for the selected phoneme changes
+    matrix = np.array([
+        [
+            model_errors[m].get(error, 0)
+            for error in selected_errors
+        ]
+        for m in models
+    ], dtype=float)
+
+    # Denominator: ALL phoneme errors, including those not in selected_errors
+    totals = np.array([
+        sum(model_errors[m].values())
+        for m in models
+    ], dtype=float).reshape(-1, 1)
+
+    # Convert to percentages
+    normalised_matrix = np.divide(
+        matrix,
+        totals,
+        out=np.zeros_like(matrix),
+        where=totals != 0
+    ) * 100
+
+    fig, ax = plt.subplots(
+        figsize=(
+            max(10, len(selected_errors) * 1.1),
+            max(4, len(models) * 0.65)
+        )
+    )
+
+    im = ax.imshow(
+        normalised_matrix,
+        aspect="auto",
+        cmap="Blues",
+        vmin=0,
+        vmax=100
+    )
+
+    ax.set_xticks(
+        range(len(selected_errors)),
+        selected_errors,
+        rotation=45,
+        ha="right"
+    )
+    ax.set_yticks(range(len(models)), models)
+
+    ax.set_xlabel("Phoneme change (expected → heard)")
+    ax.set_ylabel("Model")
+    ax.set_title(
+        f"Phoneme error distribution ({condition})",
+        loc="left"
+    )
+
+    # Display percentages in each cell
+    for i in range(normalised_matrix.shape[0]):
+        for j in range(normalised_matrix.shape[1]):
+            value = normalised_matrix[i, j]
+
+            ax.text(
+                j, i, f"{value:.1f}%",
+                ha="center",
+                va="center",
+                color="white" if value > 55 else INK
+            )
+
+    cbar = fig.colorbar(im, ax=ax)
+    cbar.set_label("Share of ALL phoneme errors (%)")
+
+    save(fig, f"phoneme-errors-normalised-{condition.lower()}.png")
+```
+
+```{python}
+#| label: phoneme-error-types-by-model
+
+# Use the filtered model list from the Phoneme Evaluation section.
+# This excludes both Whisper and oracle.
+type_models = error_models
+
+# The three types of phoneme recognition errors
+kinds = [
+    ("substitutions", "Substitutions", BLUE),
+    ("deletions", "Deletions", ORANGE),
+    ("insertions", "Insertions", AQUA)
+]
+
+type_counts = []
+
+# Collect error counts for every model
+for m in type_models:
+
+    info = find(m, source="all", strict=False, snr=None)
+
+    if info is None:
+        continue
+
+    rows = info["rows"]
+
+    counts = {
+        key: sum(int(r.get(key) or 0) for r in rows)
+        for key, _, _ in kinds
+    }
+
+    type_counts.append(counts)
+
+
+# Build a matrix: rows = models, columns = error types
+count_matrix = np.array([
+    [counts[key] for key, _, _ in kinds]
+    for counts in type_counts
+], dtype=float)
+
+# Total phoneme errors per model
+totals = count_matrix.sum(axis=1, keepdims=True)
+
+# Calculate the percentage of each error type
+percentage_matrix = np.divide(
+    count_matrix,
+    totals,
+    out=np.zeros_like(count_matrix),
+    where=totals != 0
+) * 100
+
+
+# Create two side-by-side plots
+fig, axes = plt.subplots(
+    1, 2,
+    figsize=(16, max(4, 0.65 * len(type_models) + 2))
+)
+
+y = np.arange(len(type_models))
+
+
+# LEFT: Absolute error counts
+left = np.zeros(len(type_models))
+
+for j, (key, name, color) in enumerate(kinds):
+
+    values = count_matrix[:, j]
+
+    bars = axes[0].barh(
+        y,
+        values,
+        left=left,
+        height=0.65,
+        color=color,
+        label=name
+    )
+
+    for i, (bar, value) in enumerate(zip(bars, values)):
+        if value > 0:
+            axes[0].text(
+                left[i] + value / 2,
+                bar.get_y() + bar.get_height() / 2,
+                f"{int(value):,}",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="white" if color == BLUE else INK
+            )
+
+    left += values
+
+
+# Add total error counts at the end of each bar
+for i, total in enumerate(totals.flatten()):
+    axes[0].annotate(
+        f"{int(total):,}",
+        (total, i),
+        xytext=(5, 0),
+        textcoords="offset points",
+        va="center",
+        fontsize=8,
+        color=INK_2
+    )
+
+axes[0].set_yticks(y, labels=type_models)
+axes[0].set_ylabel("Model")
+axes[0].invert_yaxis()
+axes[0].set_xlabel("Number of phoneme errors")
+axes[0].set_title("Absolute error counts", loc="left")
+
+
+# RIGHT: Percentage breakdown
+left = np.zeros(len(type_models))
+
+for j, (key, name, color) in enumerate(kinds):
+
+    values = percentage_matrix[:, j]
+
+    bars = axes[1].barh(
+        y,
+        values,
+        left=left,
+        height=0.65,
+        color=color,
+        label=name
+    )
+
+    for i, (bar, value) in enumerate(zip(bars, values)):
+        if value >= 5:
+            axes[1].text(
+                left[i] + value / 2,
+                bar.get_y() + bar.get_height() / 2,
+                f"{value:.1f}%",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="white" if color == BLUE else INK
+            )
+
+    left += values
+
+
+axes[1].set_yticks(y, labels=type_models)
+axes[1].set_ylabel("Model")
+axes[1].invert_yaxis()
+axes[1].set_xlim(0, 100)
+axes[1].set_xlabel("Share of all phoneme errors")
+axes[1].set_title("Error-type distribution", loc="left")
+
+
+# Shared legend and title
+handles, labels = axes[0].get_legend_handles_labels()
+
+fig.legend(
+    handles,
+    labels,
+    frameon=False,
+    ncol=3,
+    loc="lower center",
+    bbox_to_anchor=(0.5, -0.02)
+)
+
+fig.suptitle(
+    "Phoneme recognition errors by model "
+    "(lenient vowels, no noise, all speakers)",
+    x=0.02,
+    ha="left"
+)
+
+fig.tight_layout(rect=(0, 0.06, 1, 0.94))
+
+save(fig, "phoneme-error-types-by-model.png")
 ```
 
 # Overall comparisons
@@ -836,35 +1183,6 @@ Each cell is the share of syllables with a wrong flag or a miss, grouped by how 
 ```{python}
 #| label: fig-word-length
 display(Image(FIG_DIR / "errors_by_word_length.png"))
-```
-
-# Noise levels
-
-## Which models have which noise levels
-
-A tick means a lenient-vowel results file exists for that model at that noise level. Models with at least one noise level appear in the plot below; the more levels a model has, the more informative its line.
-
-```{python}
-#| label: noise-coverage
-header = ["No noise"] + [f"{s} dB" for s in NOISE_LEVELS]
-lines = ["| Model | " + " | ".join(header) + " |",
-         "|---|" + "---|" * len(header)]
-for m in ALL_MODELS:
-    cells = ["✓" if find(m, snr=lvl) else "–" for lvl in [None] + [str(s) for s in NOISE_LEVELS]]
-    lines.append(f"| {m} | " + " | ".join(cells) + " |")
-display(Markdown("\n".join(lines)))
-```
-
-## Effect of noise level
-
-Catch rate, false alarm rate and overall accuracy as the recording gets noisier, left to right. The axis always shows 20, 10 and 5 dB. Within each panel, every point is scored on the speakers that appear in all of that model's files, so the points are comparable. A gap in a line means that noise level has no file for that model.
-
-```{python}
-#| label: fig-noise-levels
-if SNRS:
-    display(Image(FIG_DIR / "noise_levels.png"))
-else:
-    display(Markdown("*No noisy results files found yet.*"))
 ```
 
 # Results for each model
@@ -1000,56 +1318,129 @@ display(Image(FIG_DIR / 'multilingual_comparison.png'))
 
 Each bar below sums the errors that each Wav2Vec2 model made across all recordings in its lenient, no-noise, all-speakers file. A substitution replaces an expected sound with another sound, a deletion drops an expected sound, and an insertion adds a sound that was not expected.
 
-```{python}
-#| label: fig-error-counts
-#| echo: false
-kinds = [("substitutions", "Substitution", BLUE), ("deletions", "Deletion", ORANGE),
-         ("insertions", "Insertion", AQUA)]
-n_recordings = len(CONDITION_ROWS[order[0]][0])
-totals = {k: [sum(int(r[k] or 0) for r in CONDITION_ROWS[m][0]) for m in order]
-          for k, _, _ in kinds}
-grand = np.sum([totals[k] for k, _, _ in kinds], axis=0)
-
-fig, ax = plt.subplots(figsize=(10, 0.8 * len(order) + 2.2))
-y = np.arange(len(order))
-left = np.zeros(len(order))
-for key, name, color in kinds:
-    vals = np.array(totals[key], dtype=float)
-    bars = ax.barh(y, vals, left=left, height=0.6, color=color, label=name)
-    ax.bar_label(bars, labels=[f"{int(v):,}" for v in vals], label_type="center", fontsize=9,
-                 color="white" if color == BLUE else INK)
-    left += vals
-for yi, tot in zip(y, grand):
-    ax.annotate(f"{int(tot):,} total", (tot, yi), xytext=(6, 0), textcoords="offset points",
-                va="center", fontsize=9, color=INK_2)
-ax.set_yticks(y, row_labels)
-ax.invert_yaxis()
-ax.set_xlim(0, grand.max() * 1.2)
-ax.set_xlabel(f"Errors (summed over {n_recordings:,} recordings)")
-ax.set_title("Errors by type for each Wav2Vec2 model (lenient vowels, no noise, all speakers)",
-             loc="left")
-ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.14))
-save(fig, "multilingual_error_counts.png")
-display(Image(FIG_DIR / "multilingual_error_counts.png"))
-```
-
-**Lenient vowels, no noise added**
-
-
 ## The Impact of Continued Pre-Training and Fine-Tuning Models
 
 ## Impact of word length on model Performance
 
 ## Model performance variance accross certain phonemes
+Have a look at position of errer, surronds of error, some models more suited ot children's speech, potential false alarms/ missed detections
+
+
+### Phoneme error counts
+
 ```{python}
-display(Image(filename=str(FIG_DIR / "phoneme-errors-by-model.png")))
+display(Image(filename=str(FIG_DIR / "phoneme-errors-by-model-lenient.png")))
+display(Image(filename=str(FIG_DIR / "phoneme-errors-by-model-strict.png")))
+
+display(Image(FIG_DIR / "phoneme-errors-normalised-lenient.png"))
+display(Image(FIG_DIR / "phoneme-errors-normalised-strict.png"))
+
+display(Image(FIG_DIR / "phoneme-errors-difference.png"))
+
+display(Image(FIG_DIR / "phoneme-error-types-by-model.png"))
 ```
 
 ## Impact of noise on model performance
+## Which models have which noise levels
+
+A tick means a lenient-vowel results file exists for that model at that noise level. Models with at least one noise level appear in the plot below; the more levels a model has, the more informative its line.
+
+```{python}
+#| label: noise-coverage
+header = ["No noise"] + [f"{s} dB" for s in NOISE_LEVELS]
+lines = ["| Model | " + " | ".join(header) + " |",
+         "|---|" + "---|" * len(header)]
+for m in ALL_MODELS:
+    cells = ["✓" if find(m, snr=lvl) else "–" for lvl in [None] + [str(s) for s in NOISE_LEVELS]]
+    lines.append(f"| {m} | " + " | ".join(cells) + " |")
+display(Markdown("\n".join(lines)))
+```
+
+## Effect of noise level
+
+Catch rate, false alarm rate and overall accuracy as the recording gets noisier, left to right. The axis always shows 20, 10 and 5 dB. Within each panel, every point is scored on the speakers that appear in all of that model's files, so the points are comparable. A gap in a line means that noise level has no file for that model.
+
+```{python}
+#| label: fig-noise-levels
+if SNRS:
+    display(Image(FIG_DIR / "noise_levels.png"))
+else:
+    display(Markdown("*No noisy results files found yet.*"))
+```
+
 
 ## Model performance on synthetic vs human speech
 
 ## Impact of using different dictionaries on model performance
+
+The plots below depict four dictionary conditions:
+- Strict CMU dictionary
+- Lenient CMU dictionary
+- Both (any pronounciaion in either the CMU or Lwanzi Dictionary is allowed)
+- Lwanzi dictionary
+
+```{python}
+#| label: dictionary-comparison
+# File suffix written by the checker for each dictionary: none = CMU, _lwazi = Lwazi, _both = both
+DICT_FILE = re.compile(r"^checks_(?P<model>.+?)_all(?P<suffix>_lwazi|_both|_strict)?\.csv$")
+DICT_BY_SUFFIX = {None: "CMU (lenient)", "_lwazi": "Lwazi", "_both": "Both", "_strict": "CMU (strict)"}
+DICT_NAMES = ["CMU (lenient)", "Lwazi", "Both", "CMU (strict)"]
+DICT_COLORS = [BLUE, ORANGE, AQUA, INK]
+
+
+def load_dictionary_rows(path):
+    """Rows of a results file, with the phoneme and error counts as numbers for score()."""
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["phonemes"] = int(r["phonemes"])
+        r["errors"] = sum(int(r[k] or 0) for k in ("substitutions", "deletions", "insertions"))
+    return rows
+
+
+# model -> {dictionary name -> all-speaker rows, lenient vowels, no noise}
+DICT_ROWS = {}
+for p in sorted(RESULTS.glob("checks_*_all*.csv")):
+    m = DICT_FILE.match(p.name)
+    if m is None:
+        continue
+
+    # Oracle results do not contain phoneme error counts
+    if m["model"].lower() == "oracle":
+        continue
+
+    DICT_ROWS.setdefault(m["model"], {})[DICT_BY_SUFFIX[m["suffix"]]] = load_dictionary_rows(p)
+
+DICT_MODELS = sorted(DICT_ROWS)
+DICT_SCORES = {m: {d: score(DICT_ROWS[m][d]) if d in DICT_ROWS[m] else None for d in DICT_NAMES}
+               for m in DICT_MODELS}
+
+
+def dictionary_plot(key, title, xlabel, fname, fmt="{:.0%}", percent=True, xmax=1.12):
+    """Grouped bars: one group per model, one bar per dictionary, for one metric."""
+    series = [(d, [None if DICT_SCORES[m][d] is None else DICT_SCORES[m][d][key]
+                   for m in DICT_MODELS]) for d in DICT_NAMES]
+    fig, ax = plt.subplots(figsize=(9, 0.8 * len(DICT_MODELS) + 2))
+    hbars(ax, DICT_MODELS, series, DICT_COLORS, fmt=fmt, percent=percent,
+          xmax=xmax, xlabel=xlabel)
+    ax.set_title(title, loc="left")
+    save(fig, fname)
+    display(Image(FIG_DIR / fname))
+
+dictionary_plot("f1", "F1 score by model and dictionary (all speakers, no noise)",
+                "F1 score (1.00 is perfect)", "dictionary_f1.png",
+                fmt="{:.2f}", percent=False)
+dictionary_plot("precision", "Precision by model and dictionary (all speakers, no noise)",
+                "Share of flagged syllables that were really wrong", "dictionary_precision.png")
+dictionary_plot("accuracy", "Accuracy by model and dictionary (all speakers, no noise, lenient vowels)",
+                "Share of syllables judged correctly", "dictionary_accuracy.png")
+dictionary_plot("false_alarm", "False alarm rate by model and dictionary (all speakers, no noise)",
+                "Share of correct syllables wrongly flagged (lower is better)", "dictionary_false_alarm.png")
+per_values = [s["per"] for d in DICT_SCORES.values() for s in d.values() if s and s["per"] is not None]
+dictionary_plot("per", "Phoneme error rate by model and dictionary (all speakers, no noise)",
+                "Phoneme error rate (lower is better)", "dictionary_per.png",
+                xmax=max(per_values + [1.0]) * 1.15)
+```
 
 
 # Notes on Experimental Procedure
@@ -1079,8 +1470,21 @@ The four available AI voices:
 The publicly available dataset, the NCHLT Speech Corpus, was used to test the false positive rate of models. It 'contains wide-band speech from approximately (South African) 200 speakers' in English.
 
 ### Noisy Data
-Noise was added to human and synthetic data using a Guassian Distrobution. Noise was added at 5, 10, and 20 SNR.
+Noise was first added to human and synthetic data using a Guassian Distrobution. Noise was added at 5, 10, and 20 SNR.
 
+To expand on the noise experiment, eight sound files were downloaded form freesound.org.
+- 48307__greg-baumont__paris_porte_maillot_traffic (Traffic)
+- 451110__kyles__street-medium-traffic-dense-loud-horns-echo-mopeds-activity-casablanca-morocco-ms (Traffic)
+- 115386__adamlhumphreys__groupofcollegestudentsinclassroom (Classroom)
+- 253761__caculo__very-noisy-kids-in-classroom (Classroom)
+- 506622__digestcontent__children-talking-and-playing (Conversation)
+- 876329__smkoski02__people_talking_event_2 (Conversation)
+- 160431__philipecp__people-talking-while-waiting-the-bus (Conversation)
+- 656083__leo153__water_running (Environment)
+
+Speaker_1's recordings were mixed with random segments these sound files (constant seed)
+
+To investigate the impact of filtering the sound, Speaker's clean and noisy recordings were run through a Butterworth band-pass filter.
 
 ## Training of mrrubino model on NCHLT data
 - mrrubino model (mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme) used
@@ -1089,6 +1493,45 @@ Noise was added to human and synthetic data using a Guassian Distrobution. Noise
 - Self-supervised training : Shuffled batches of unlabelled NCHLT data and AdamW algorithm used for continued pretraining (feature projection and transformer encoder)
 - Supervised training (audio and transcripts) used to write new CTC head (as well as fine-tune feature projection and transformer encoder)
 - The correct pronounciation of the word in the transcript was taken from the CMUdict
+
+## Further Training of Models
+Splits and checkpoint selection
+- Test: the existing 20 speakers in data/nchlt_sample.csv. They are used only for evaluation.
+- Validation: 10 speakers, sampled with seed 42 from the remaining training transcript speakers.
+- Train: the other 172 speakers. There are 56,933 labelled and 62,897 unlabelled training recordings. Validation and test speakers are excluded from both SSL and CTC.
+- SSL: validation loss every --eval-every steps (default 200), on up to --val-max (default 64) validation recordings with fixed masks. Every interval checkpoint is saved, and the lowest-loss one feeds CTC.
+- CTC: validation CTC loss on the same schedule. The lowest-loss state is kept in memory and saved to final/.
+
+Compatibility checks and fixes
+- Shared vocabulary: both models use the mrrubino tokenizer (40 outputs, [PAD]=33), so label ids are identical.
+- LV-60 CTC head: the cached checkpoint has 392 outputs, so its head is discarded on load and re-initialised to 40. Its encoder loads completely.
+- LV-60 SSL components: project_hid, project_q and the quantizer are randomly initialised; the CTC lm_head is unused. This matches the mrrubino checkpoint, so the two starting points are comparable. The LV-60 checkpoint is already CTC fine-tuned, and I should report that alongside results.
+- Mrrubino head bug, fixed: the 40-symbol mrrubino head matches its checkpoint, so it loaded the original L2-ARCTIC head, which breaks the fresh-head requirement. run_ctc now re-initialises lm_head for every condition.
+
+Tests performed
+- Splits: 20 test, 10 validation, 172 train speakers. The sets are disjoint.
+- Freezing: in head-only conditions only lm_head is trainable. In full fine-tuning the encoder, projection and masked_spec_embed are trainable, and the CNN is frozen.
+- Smoke run: --ssl-steps 2 --ctc-steps 2 --eval-every 1 --val-max 4 --batch-size 2 for all 8 conditions, writing to /tmp/exp_smoke. Every run completed, and the final/ configs and metrics.json were written.
+
+Caveats
+- The SSL validation loss is around 394 at 2 steps. That is the reference's contrastive-loss scale and is not yet compared to anything, so the SSL curve should be checked during the real run.
+- Each cpt_* run saves about 1.2 GB per evaluation interval. With the defaults that is 5 checkpoints per run, or about 6 GB for the four CPT runs.
+- I haven't run the test-speaker evaluation. The sample has 20 speakers, so it is a small test set.
+
+
+
+
+## Dictionary Uses
+- There are multiple South African English dictionaries available online.
+- The Lwazi English Pronounciation Dictionary is used in this investigation
+- It was developed by the CSIR Merake Institure, financed buy the Department of Arts and Culture.
+- It operates under the Creative Commons Attribution 2.5 South Africa License
+
+### Why Lwazi?
+Even thought the Lwazi English Pronounciation Dictionary contains less words (± 65,000) and does not map vowel stress explicitly, it is nonetheless based on South African pronounciation.
+The CMU Dictionary, in comparison, maps stress explictly and contains over 134,000 entries.
+
+Another South African English option is the Dictionary of South African English (DSAE), but it has a far smaller vocabulary size (± 4700 words)
 
 # Limitations on Experimental Procedure
 ## Limited human data
@@ -1099,6 +1542,9 @@ Limited human data was used in this experiment. Some speakers (e.g. jon, 4 recor
 - Of the 564 AI smaples, 45 random samples were chosen and checked for correctness.
 - 98% of the samples matched their expected correct (or incorrect pronounciation). The incorrect sample was respelled, regenerated for all four voices and rechecked.
 - Accuracy after this change ('el ee fant' was respelled 'elleefant'), 45/ 45 accuracy was reached.
+
+## Lack of Stressed Vowels in the English Pronounciation Dictionary
+The Lwazi English Pronounciation Dictionary does not show vowels stress. Therefore, when deciding on the appropriate pronounciation of a word using the English Pronounciation Dictionary, the CMU pronounciation of the word was used to decide whether the vowel was stressed. If the word did not occur in the CMU dictionary, the default setting of deciding that only the 'schwa' vowel is unstressed, and all the rest are stressed, was used.
 
 # Further Recommendations
 ## More data collection with human data
@@ -1131,3 +1577,7 @@ The Impact of Accents on Automatic Recognition of South African English Speech: 
 Audrey Mbogho, Michelle Katz
 Department of Computer Science
 University of Cape Town
+
+M Davel and O Martirosian
+"Pronunciation dictionary development in resource-scarce environments"
+In Proceedings of Interspeech, Brighton, UK, September 2009

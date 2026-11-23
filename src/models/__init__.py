@@ -59,6 +59,19 @@ MODELS = {
 }
 
 
+# The 8 controlled experiments from src/experiments.py: key exp_<model>_<condition>
+def _experiment(model: str, condition: str):
+    def load():
+        from .experiment_phoneme import ExperimentPhoneme
+        return ExperimentPhoneme(model, condition)
+    return load
+
+
+for _model in ("mrrubino", "lv60"):
+    for _cond in ("base_head", "base_full", "cpt_head", "cpt_full"):
+        MODELS[f"exp_{_model}_{_cond}"] = (f"exp-{_model}-{_cond.replace('_', '-')}", _experiment(_model, _cond))
+
+
 def load_model(key: str) -> PhonemeModel:
     if key not in MODELS:
         raise KeyError(f"Unknown model {key!r}. Choose from: {', '.join(MODELS)}")

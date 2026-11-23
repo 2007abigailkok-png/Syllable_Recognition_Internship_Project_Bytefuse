@@ -109,6 +109,9 @@ def syllabify(phones: list[str]) -> list[Syllable]:
         for s, e in zip(starts, ends)
     ]
 
+def all_word_syllables(word: str) -> list[list[Syllable]]:
+    """Every dictionary pronunciation of `word`, each split into syllables."""
+    return [syllabify(p) for p in pronunciations(word)]
 
 def word_syllables(word: str) -> list[Syllable]:
     """Correct syllables for `word`, using its first (most common) dictionary pronunciation."""

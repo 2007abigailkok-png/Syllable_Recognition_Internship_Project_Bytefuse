@@ -1,7 +1,7 @@
 
 """Run src.analyse on every checks_*.csv file in results/.
 
-uv run python analyse_all.py
+uv run python src.analyse_all.py
 """
 
 import subprocess
