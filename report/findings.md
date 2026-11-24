@@ -1183,196 +1183,42 @@ Structure of an Automatic Speech Recognition Model
 ---------------------------------------------------
 
 1) Raw audio waveform
+ACOUSTIC ENCODER is 2, and 3
 2) CNN (Convolutional Neural Network) Feature Encoder
 -> Extracts acoustic features and reduces the time resolution
+(Feature Projection -> The CNN produces feature vectors. The feature projection transforms these dimensions into the dimensions expected by the transformer)
 3) Transformer Encoder
 -> Uses self-attention to contextualise the acoustic features
 4) CTC (Connectionist Temporal Classification) Head (Linear Projection)
 -> Converts each contextual representation into scores for possible output tokens
+NOT another neural network layer
 5) CTC Decoding
 -> Converts frame-by-frame predictions into a phoneme sequence
 
-One bug from that edit: balanced_sample returns names, but I unpacked them as pairs. Fixing that now.
+---------------------------------------------------
+Pre-training and Fine-tuning things
+---------------------------------------------------
+-> Neural network: A mathematical function with adjustable parameters
+|-> When training a neural network, we want to minimise prediction error, called loss function
 
-⏺ Update(src/experiments.py)
-Added 2 lines, removed 2 lines
-    assert all(i < vocab_size for _, ids in train_ex for i in
-ids), "label id outside the model outputs"
-    # Validation: speaker-balanced, deterministic, identical f
-or every experiment (same splits, same vocab)
-    val_by_spk = items_by_speaker(set(splits["val"]))
-    val_names = [name for name, _ in balanced_sample(
-        {s: [name for name, _ in items] for s, items in val_by
-_spk.items()}, args.val_max)]
-    val_names = balanced_sample(
-        {s: [name for name, _ in items] for s, items in val_by
-_spk.items()}, args.val_max)
-    val_ex = balanced_sample(
-        {s: labelled(items, vocab) for s, items in val_by_spk.
-items()}, args.val_max)
-    val_ctc_names = [name for name, _ in val_ex]
-
-⏺ Update(src/experiments.py)
-Removed 1 line
-
-    splits = get_splits()
-    train_items = items_for(set(splits["train"]))
-    val_items = items_for(set(splits["val"]))
-    assert not set(splits["train"]) & set(splits["val"]) and n
-ot set(splits["test"]) & set(splits["train"] + splits["val"])
-
-    # One label vocabulary for every experiment: the mrrubino
-tokenizer, with the base's own features
-
-Now the lightweight tests. First, the SSL initialisation report and vocabulary checks for both starting models, plus the deterministic validation sample.
-
-  Ran 1 shell command
-
-The SSL report, vocabulary and sampler checks all pass. Next, the checkpoint-config check on the smoke outputs, a forced-failure run to confirm metrics survive, and an evaluation load test.
-
-  Ran 1 shell command
-
-The forced-failure run saved the SSL validation history before crashing. Last check: the evaluation path loads a new checkpoint and produces output.
-
-  Ran 1 shell command
-
-Everything requested is implemented and the lightweight tests pass. No full training was launched.
-
-Changes in src/experiments.py
-- Validation sampling: speaker-balanced and deterministic. A round-robin over the 10 validation speakers gives 6–7 recordings each for 64 total. The same recordings are used in every experiment. CTC validation draws only from labelled recordings.
-- SSL initialisation: every new component is now initialised explicitly and reported. The new load_ssl() helper also returns the report, which is logged in metrics.json.
-- Saved progress: metrics are written after every SSL and CTC evaluation, and again with status set to complete or failed: <error> if a run crashes.
-
-1. SSL initialisation (both starting checkpoints, identical)
-- Retained from the checkpoint: all 422 CNN, feature-projection, Transformer and masked_spec_embed tensors.
-- New, randomly initialised (7 tensors): quantizer.codevectors, quantizer.weight_proj.weight and .bias, project_q.weight and .bias, project_hid.weight and .bias.
-- Discarded: the checkpoint's lm_head (unused in SSL).
-- How the new components are set: weight_proj uses a small normal init (std 0.05), codevectors uses a uniform init, and the two projection layers use standard Linear init, re-applied explicitly. All values are finite.
-- Not equivalent to a full SSL checkpoint: the projection and quantizer layers start from scratch, so SSL is adapting an encoder that was already CTC fine-tuned. The mrrubino and LV-60 checkpoints both fall in this category.
-
-2. Vocabulary
-- The shared tokenizer has 42 entries. The 40 symbols with ids 0–39 are the outputs, and ids 40 and 41 are added tokens that are never predicted.
-- Both models' CTC heads are 40-dimensional, with pad_token_id (blank) = 33.
-- The LV-60 checkpoint's own config says 392 outputs and pad 0. The experiment overrides both, and the saved outputs for all eight smoke checkpoints show 40 and 33.
-
-3. Evaluation
-- exp_* keys appear in src.evaluate --help, so the command accepts them.
-- I loaded exp_lv60_cpt_full through the registry, using the smoke checkpoint, and it transcribed two NCHLT recordings to IPA symbols.
-- I did not run the full src.evaluate command because it would scan all 200 recordings and write cache and results files. Its real checkpoints will exist only after training.
-
-4. Reproducibility
-- A forced failure (--ctc-steps 0, which triggers a ZeroDivisionError) still left metrics.json with the full SSL history, the validation sample names and status: failed.
-
-Tests run
-- Split disjointness and sampler determinism: pass.
-- SSL initialisation report for both models: pass.
-- Vocabulary and pad consistency: pass.
-- Smoke runs for all eight conditions: pass (from the earlier run).
-- Forced-failure save: pass.
-- Registry loading and transcription: pass.
-
-Notes
-- The SSL validation loss is in the hundreds (about 300–900 at two steps). That is the reference's contrastive-loss scale and is still uncompared.
-- Each SSL interval checkpoint is about 1.2 GB.
-
-✻ Worked for 1m 34s · done 17:05
-
-❯ Thanks. Before I launch training, please do one final verification:
-
-  1. Inspect the actual items_by_speaker() implementation. In the displayed update, out.append() appears inside a dictionary-based function, which would cause an error.
-  2. Verify that the quantizer.codevectors initialisation range is appropriate for the Hugging Face Wav2Vec2 implementation.
-  3. Run fresh lightweight smoke tests for all eight configurations against the final code, including the updated validation sampling and checkpoint-saving logic.
-  4. Confirm that all eight experiments can be started independently and that their output paths do not overwrite existing results.
-
-  Please report any remaining limitations. No full training.
-
-  Ran 1 shell command
-
-Two findings so far. items_by_speaker is correct as written: it builds a dict, and the out.append in the update was a misreading. The codevector range is wrong: HF initialises codevectors with uniform_(-1, 1), and I had narrowed it to ±0.056. I'll restore HF's range, which also matches the reference script. I'll also tighten the overwrite check, which currently only guards final/.
-
-⏺ Update(src/experiments.py)
-Added 1 line, removed 2 lines
-        # the new SSL components, each initialised on purpose
-(not left to whatever HF did)
-        model.quantizer.weight_proj.weight.normal_(mean=0.0, s
-td=args.quantizer_init_std)  # small: keeps softmax soft
-        model.quantizer.weight_proj.bias.zero_()
-        model.quantizer.codevectors.uniform_(-1.0 / model.conf
-ig.num_codevectors_per_group ** 0.5,
-                                             1.0 / model.confi
-g.num_codevectors_per_group ** 0.5)
-        model.quantizer.codevectors.uniform_(-1.0, 1.0)  # sam
-e range as HF's _init_weights (init.uniform_)
-        for lin in (model.project_hid, model.project_q):  # st
-andard Linear init, re-applied explicitly
-            lin.reset_parameters()
-    encoder_keys = [k for k in model.state_dict() if k.startsw
-ith("wav2vec2.")]
-
-⏺ Update(src/experiments.py)
-Added 2 lines, removed 2 lines
-        raise ValueError(f"Choose --model from {list(BASE_MODE
-LS)} and --condition from {list(CONDITIONS)}")
-    use_cpt, mode = CONDITIONS[args.condition]
-    out_dir = args.out_root / f"{args.model}__{args.condition}
-"
-    if (out_dir / "final" / "config.json").exists():
-        raise FileExistsError(f"{out_dir / 'final'} already ex
-ists; move it or use --out-root")
-    if out_dir.exists() and any(out_dir.iterdir()):  # any ear
-lier output (even a failed run) is protected
-        raise FileExistsError(f"{out_dir} already has output;
-move it or use --out-root")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
-
-Now the fresh smoke run of all eight configurations against the final code, into a new /tmp directory, plus a repeat run to confirm the overwrite guard.
-
-  Ran 1 shell command
-
-The eight-configuration smoke run is going in the background. I'll report when it completes.
-
-✻ Worked for 16s · done 17:07
-
-⏺ Background command "Run all eight smoke tests on final code and test overwrite guard" completed (exit code 0)
-
-  Ran 1 shell command
-
-All eight configurations pass the smoke test on the final code. Nothing was overwritten, and no full training was run.
-
-1. items_by_speaker(): the function is correct. It builds a dict keyed by speaker and never calls out.append. The out.append I saw in the update was a misreading, not a defect.
-
-2. quantizer.codevectors range: this was wrong and is now fixed. HF initialises codevectors with uniform_(-1, 1), and I had narrowed it to ±0.056 without justification. It is now uniform_(-1, 1), the same range as the HF default and the reference script.
-
-3. Smoke tests (final code, 2 steps each, batch 2, validation 8 recordings):
-- All eight runs exited 0 with status: complete.
-- CPT runs logged 4 evaluations (2 SSL, 2 CTC). Base runs logged 2 (CTC only).
-- Every run wrote metrics.json, with the best-step fields populated.
-
-4. Independence and overwrite protection:
-- Each experiment has its own output directory, models/experiments/<model>__<condition>/ (or /tmp/... in the tests), and can be launched alone.
-- The overwrite guard was tightened: a run now refuses to start if its output directory has any content, including from a failed run. Before, it only checked for final/.
-- A repeat run of lv60 cpt_head was refused with FileExistsError.
-- models/experiments/ does not exist yet, so no real results or checkpoints have been created.
-
-Remaining limitations
-- Shared splits file: data/experiment_splits.json already exists. If parallel launches ever run before it exists, they could race to create it. Launch one experiment first, or create the file beforehand, before starting in parallel.
-- Disk and memory: each SSL interval checkpoint is about 1.2 GB. Each CTC run keeps a best-state copy in RAM, roughly 1.2 GB.
-- Loss scale: SSL validation loss is in the hundreds, which matches the reference's contrastive loss. It has not been compared to anything yet.
-- Timing: I have no timing for real-length runs. The defaults are 1000 SSL and 1500 CTC steps, which will be slow on CPU.
-- Head-only dropout: in head-only conditions the frozen encoder still runs in training mode, so its dropout remains active.
-- LV-60 starting point: LV-60 is already CTC fine-tuned, as reported earlier. Its SSL stage is therefore a re-adaptation rather than a true pretraining start.
-I'll start with the validation sampler and the SSL initialisation, since they change the code. Then I'll run the lightweight checks.
-
-⏺ Update(src/experiments.py)
-Added 22 lines, removed 5 lines
-    return splits
+What exactly am I doing with my 8 model experiments?
+-> Two starting points: A: mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme
+                        B: facebook/wav2vec2-lv-60-espeak-cv-ft
+-> Investigate: Does continued self-supervised pre-training improve performance
+-> Does fine-tuning the entire acoustic encoder improve performance compared with only training the output head
+(CPT => Continued pre-training)
+-> SSL: The CNN extracts acoustic features. Some representations are masked. The Transformer processes the contextual information. The model tries to identify the correct representaions corresponding to the masked positions. A loss is calculated. The model's parameters are updated to reduce that loss.
+-> Supervised CTC fine-tuning: labelled NCHLT recordings. CTC compares the predictions against the correct phoneme sequences, accounting for all possible alignments between audio frames and phonemes. It calculates a loss, and the network learns to produce better phoneme predictions. Transformer can be updated too.
+Therefore, four conditions per model:
+1) base_head -> No continued pre-training of transformer, no training of transformer during fine-tuning, only CTC head trained
+2) base_full -> No continued pre-training of transformer, training of transformer during fine-tuning, CTC head trained
+3) cpt_head -> Pre-training of transformer, no training of transformer during fine-tuing, CTC head trained
+4) cpt_full -> Pre-training of transformer, training of transformer during fine-tuning, CTC head trained
 
 
-def items_for(speakers: set[str]) -> list[tuple[str, str]]:
-    """(zip entry name, transcript) for every recording of the
- given training-transcript speakers."""
-    out = []
-def items_by_speaker(speakers: set[str]) -> dict[str, list[tup
-le[str, str]]]:
+
+Decisions to check
+
+- speaker_1 is treated as you. The data has no other label for your recordings, and the report already uses speaker_1 as the single consistent speaker. If that's wrong, change HUMAN_SPEAKER in the setup code.
+- Lenient vowels are used for the human/synthetic comparison, the report's default. You didn't specify.
+- Unlabelled noisy files are treated as Gaussian. I'm assuming the 21 …_all_noisy_snr_N.csv files are Gaussian runs from before the label was added. Please confirm. Because of this fix, the existing noise-level plot, coverage table and noise-category Gaussian bars now show data they didn't before. Re-running evaluate.py would give the files the labelled names the code expects.

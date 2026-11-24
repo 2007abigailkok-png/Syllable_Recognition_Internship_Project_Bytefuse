@@ -1,3 +1,4 @@
+
 """Score a model: run it on the labelled recordings, check each result,
 and compare the checker's verdicts with the true labels.
 
@@ -9,6 +10,20 @@ and compare the checker's verdicts with the true labels.
     uv run python -m src.evaluate --oracle             # no model: test the checker itself
     uv run python -m src.evaluate --dictionary lwazi   # accept only Lwazi (South African) pronunciations
     uv run python -m src.evaluate --dictionary both    # accept CMU or Lwazi pronunciations
+
+NOISY RECORDINGS
+    uv run python -m src.evaluate --noisy                            # real + gaussian, all SNRs
+    uv run python -m src.evaluate --noisy --noise-type real          # every real background noise file
+    uv run python -m src.evaluate --noisy --noise-type real --noise-name traffic   # only noise files whose name contains "traffic"
+    uv run python -m src.evaluate --noisy --noise-type gaussian --snr 10
+
+Each real noise file (one per file in data/background_noise) is scored as its own
+condition, and gaussian noise is one more condition. A summary table of every
+condition is printed at the end.
+
+Expected folders:
+    real:      data/recordings_noisy/real/<speaker>/<noise file name>/snr_<level>/<recording>.wav
+    gaussian:  data/recordings_noisy/guassian/<speaker>/snr_<level>/<recording>.wav
 
 Model outputs are cached in results/transcriptions/, so re-scoring is fast.
 Use --refresh to re-run the model (e.g. after changing audio processing).
@@ -38,8 +53,24 @@ from src.phonemes import word_syllables
 RESULTS_DIR = Path("results")
 CACHE_DIR = RESULTS_DIR / "transcriptions"
 
+NOISY_DIR = Path("data/recordings_noisy")
+
+NOISE_FOLDERS = {"real": "real", "gaussian": "gaussian"}
+
 
 # ---------- running the model (with a cache) ----------
+
+_loaded = {"key": None, "model": None}
+
+
+def get_model(model_key: str):
+    """Load a model once and reuse it (only one model is kept in memory at a time)."""
+    if _loaded["key"] != model_key:
+        _loaded["model"] = None          # free the previous model first
+        _loaded["model"] = load_model(model_key)
+        _loaded["key"] = model_key
+    return _loaded["model"]
+
 
 def get_transcriptions(rows: list[dict], model_key: str, refresh: bool, cache_suffix='') -> dict[str, str]:
     """file path -> heard sounds (space-separated). Only runs the model on new files."""
@@ -54,7 +85,7 @@ def get_transcriptions(rows: list[dict], model_key: str, refresh: bool, cache_su
     todo = [r["file"] for r in rows if r["file"] not in cache]
     if todo:
         print(f"Running model on {len(todo)} new recordings (cached: {len(cache)})...")
-        model = load_model(model_key)
+        model = get_model(model_key)
         for k, path in enumerate(todo, start=1):
             if not Path(path).is_file():
                 print(f' Skipping missing recording: {path}')
@@ -63,7 +94,7 @@ def get_transcriptions(rows: list[dict], model_key: str, refresh: bool, cache_su
             try:
                 audio = load_audio(path)
                 cache[path] = " ".join(model.transcribe(audio))
-            except(OSError, RuntimeError) as e:
+            except (OSError, RuntimeError) as e:
                 print(f'Skipping unreadable recording: {path} ({e})')
 
             if k % 50 == 0:
@@ -152,6 +183,96 @@ def report(results: list[dict], title: str) -> list[dict]:
     return table
 
 
+# ---------- noisy recordings ----------
+
+def short_label(stem: str) -> str:
+    """Readable condition name for a noise file, e.g. '48307__greg-baumont__paris_porte_maillot_traffic'
+    -> 'real_48307_paris_porte_maillot_traff'. Keeps the freesound id so labels stay unique."""
+    parts = stem.split("__")
+    if len(parts) >= 3:
+        return f"real_{parts[0]}_{parts[-1][:24]}"
+    return f"real_{stem[:32]}"
+
+
+def noise_conditions(noise_type: str, name_filter: str | None = None) -> list[dict]:
+    """The noise conditions to evaluate: one per real noise file found on disk, plus gaussian."""
+    conditions = []
+
+    if noise_type in ("real", "all"):
+        real_dir = NOISY_DIR / NOISE_FOLDERS["real"]
+        stems = sorted({d.name for d in real_dir.glob("*/*") if d.is_dir()}) if real_dir.is_dir() else []
+        for stem in stems:
+            if name_filter and name_filter.lower() not in stem.lower():
+                continue
+            conditions.append({"label": short_label(stem), "type": "real", "stem": stem})
+
+    # --noise-name picks real noise files, so it leaves gaussian out
+    if noise_type in ("gaussian", "all") and not name_filter:
+        conditions.append({"label": "gaussian", "type": "gaussian", "stem": None})
+
+    return conditions
+
+
+def noisy_path(speaker: str, filename: Path, condition: dict, snr_level: str) -> Path:
+    if condition["type"] == "real":
+        return NOISY_DIR / NOISE_FOLDERS["real"] / speaker / condition["stem"] / f"snr_{snr_level}" / filename
+    return NOISY_DIR / NOISE_FOLDERS["gaussian"] / speaker / f"snr_{snr_level}" / filename
+
+
+def make_noisy_rows(original_rows: list[dict], condition: dict, snr_level: str) -> list[dict]:
+    """Point each human/tts row at its noisy copy for this noise condition and SNR level."""
+    noisy_rows = []
+    example = None
+
+    for r in original_rows:
+        if r["source"] not in ("human", "tts"):
+            continue
+
+        relative_path = Path(r["file"]).relative_to("data/recordings")
+        speaker = relative_path.parts[0]
+        filename = Path(*relative_path.parts[1:])
+
+        path = noisy_path(speaker, filename, condition, snr_level)
+        example = example or path
+
+        if path.is_file():
+            new_row = r.copy()
+            new_row["file"] = str(path)
+            noisy_rows.append(new_row)
+
+    print(f"  {condition['label']} @ {snr_level} dB: {len(noisy_rows)} matching recordings")
+    if not noisy_rows and example:
+        print(f"    (looked for e.g. {example})")
+    return noisy_rows
+
+
+def print_summary(summary: list[dict], args) -> None:
+    """One line per (model, noise condition, SNR), then save it as a CSV."""
+    print(f"\n{'=' * 70}\nNOISY EVALUATION SUMMARY\n{'=' * 70}")
+    print(f"{'Model':<14}{'Noise':<40}{'SNR':>4}{'n':>6}  {'Catch':>5}  {'FalseAl':>7}  {'F1':>5}  {'PER':>5}")
+    for s in summary:
+        f1 = "  n/a" if s["f1"] is None else f"{s['f1']:5.2f}"
+        print(f"{s['model']:<14}{s['noise']:<40}{s['snr']:>4}{s['recordings']:>6}  "
+              f"{pct(s['catch_rate'])}  {pct(s['false_alarm_rate']):>7}  {f1}  {pct(s['phoneme_error_rate'])}")
+
+    tag = f"{args.model}_{args.noise_type}_{args.source}"
+    if args.noise_name:
+        tag += f"_{args.noise_name}"
+    if args.strict:
+        tag += "_strict"
+    if args.dictionary != "cmu":
+        tag += f"_{args.dictionary}"
+    RESULTS_DIR.mkdir(exist_ok=True)
+    path = RESULTS_DIR / f"summary_noisy_{tag}.csv"
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=summary[0].keys())
+        writer.writeheader()
+        writer.writerows(summary)
+    print(f"\nSaved {path}")
+
+
+# ---------- main ----------
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", choices=["tts", "human", "nchlt", "all"], default="all")
@@ -160,24 +281,26 @@ def main() -> None:
     parser.add_argument("--strict", action="store_true", help="strict vowel matching")
     parser.add_argument("--oracle", action="store_true", help="use the planned sounds instead of a model")
     parser.add_argument("--refresh", action="store_true", help="re-run the model, ignoring the cache")
-    parser.add_argument('--noisy', action='store_true', help='evaluate the noisy recordings.')
-    parser.add_argument('--snr', choices=['5', '10', '20', 'all'], default= None, help='snr level for noisy recordings.')
+    parser.add_argument("--noisy", action="store_true", help="evaluate the noisy recordings.")
+    parser.add_argument("--snr", choices=["5", "10", "20", "all"], default=None,
+                        help="snr level for noisy recordings.")
+    parser.add_argument("--noise-type", choices=[*NOISE_FOLDERS, "all"], default="all",
+                        help="which kind of noisy recordings to evaluate (only with --noisy; default: all)")
+    parser.add_argument("--noise-name", default=None,
+                        help="only real noise files whose name contains this text (only with --noisy)")
     parser.add_argument("--dictionary", choices=["cmu", "lwazi", "both"], default="cmu",
                         help="which pronunciations count as correct (default: cmu)")
 
     args = parser.parse_args()
 
     if args.snr is not None and not args.noisy:
-        raise ValueError('Cannot evaluate SNR for non-noisy recordings.')
-
-    if args.noisy:
-        if args.snr == 'all' or args.snr is None:
-            snr = ['5', '10', '20']
-        else:
-            snr = [args.snr]
-    else:
-        snr = [None]
-
+        raise ValueError("Cannot evaluate SNR for non-noisy recordings.")
+    if (args.noise_type != "all" or args.noise_name) and not args.noisy:
+        raise ValueError("--noise-type and --noise-name only apply together with --noisy.")
+    if args.noise_name and args.noise_type == "gaussian":
+        raise ValueError("--noise-name selects real noise files; it cannot be used with --noise-type gaussian.")
+    if args.oracle and args.noisy:
+        raise ValueError("Oracle evaluation does not use noisy recordings.")
 
     original_rows = [
         r for r in read_labels()
@@ -188,87 +311,77 @@ def main() -> None:
         print("No recordings found for that source.")
         return
 
-    if args.oracle and args.noisy:
-        raise ValueError('Oracle evaluation does not use noisy recordings.')
-
-    elif args.oracle:
+    if args.oracle:
         heard_for = {r["file"]: r["said_ipa"].replace("|", " ") for r in original_rows}
         evaluate_one(original_rows, heard_for, "oracle", args)
         return
 
+    # Work out what to evaluate: a list of (noise label, snr level, rows).
+    jobs = []
+    if args.noisy:
+        snr = ["5", "10", "20"] if args.snr in (None, "all") else [args.snr]
+        conditions = noise_conditions(args.noise_type, args.noise_name)
+        if not conditions:
+            print("No noise conditions found. Check data/recordings_noisy/ and your --noise-type / --noise-name.")
+            return
 
-    for snr_level in snr:
+        print(f"\nLooking for noisy recordings ({len(conditions)} noise conditions x {len(snr)} SNR levels):")
+        for condition in conditions:
+            for snr_level in snr:
+                rows = make_noisy_rows(original_rows, condition, snr_level)
+                if rows:
+                    jobs.append((condition["label"], snr_level, rows))
+    else:
+        jobs.append((None, None, original_rows))
 
-        if args.noisy:
-            rows = make_noisy_rows(original_rows, snr_level)
-            print(f"\nEvaluating SNR {snr_level} dB")
-        else:
-            rows = original_rows
+    if not jobs:
+        print("\nNo recordings found to evaluate.")
+        return
 
-        if not rows:
-            print(f"No recordings found for SNR {snr_level}")
-            continue
+    summary = []
+    for key in (MODELS if args.model == "all" else [args.model]):
+        for label, snr_level, rows in jobs:
 
-        print(f"Evaluating {len(rows)} recordings")
+            if args.noisy:
+                print(f"\nEvaluating {MODELS[key][0]} on {label}, SNR {snr_level} dB ({len(rows)} recordings)")
+            else:
+                print(f"Evaluating {len(rows)} recordings")
 
-        for key in (MODELS if args.model == "all" else [args.model]):
-
-            cache_suffix = (f'_noisy_snr_{snr_level}' if args.noisy else '')
+            cache_suffix = f"_noisy_{label}_snr_{snr_level}" if args.noisy else ""
             try:
                 heard_for = get_transcriptions(rows, key, args.refresh, cache_suffix)
             except FileNotFoundError as e:
                 if args.model != "all":
                     raise
                 print(f"Skipping {key}: {e}")   # e.g. mrrubino_cont before it has been trained
-                continue
+                break                           # no point retrying this model for the other conditions
 
-           # Only evaluate recordings for which we have a transcription.
-            valid_rows = [r for r in rows if r['file'] in heard_for]
+            # Only evaluate recordings for which we have a transcription.
+            valid_rows = [r for r in rows if r["file"] in heard_for]
 
             if not valid_rows:
-                print('No recordings have usable transcriptions.')
+                print("No recordings have usable transcriptions.")
                 continue
 
             skipped = len(rows) - len(valid_rows)
             if skipped:
-                print(f'Skipped {skipped} recordings without transcriptions.')
+                print(f"Skipped {skipped} recordings without transcriptions.")
 
-            evaluate_one(valid_rows, heard_for, MODELS[key][0], args, snr_level)
+            overall = evaluate_one(valid_rows, heard_for, MODELS[key][0], args, snr_level, label)
+            if args.noisy and overall:
+                summary.append({"model": MODELS[key][0], "noise": label, "snr": snr_level, **overall})
+
+    if summary:
+        print_summary(summary, args)
 
 
-def make_noisy_rows(original_rows, snr_level):
-    noisy_rows = []
-
-
-    for r in original_rows:
-        if r["source"] != "human" and r['source'] != 'tts':
-            continue
-
-        relative_path = Path(r["file"]).relative_to("data/recordings")
-
-        speaker = relative_path.parts[0]
-        filename = Path(*relative_path.parts[1:])
-
-        noisy_path = (
-            Path("data/recordings_noisy")
-            / speaker
-            / f"snr_{snr_level}"
-            / filename
-        )
-
-        if noisy_path.is_file():
-            new_row = r.copy()
-            new_row["file"] = str(noisy_path)
-            noisy_rows.append(new_row)
-
-    print("\nMatching recordings:", len(noisy_rows))
-    return noisy_rows
-
-def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, snr_level=None) -> None:
-    """Check every recording against what the model heard, print and save the scores."""
+def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
+                 snr_level=None, noise_label=None) -> dict | None:
+    """Check every recording against what the model heard, print and save the scores.
+    Returns the overall scores (or None if nothing could be evaluated)."""
     if not rows:
-        print('No recordings to evaluate.')
-        return
+        print("No recordings to evaluate.")
+        return None
 
     results, missing = [], set()
     for r in rows:
@@ -293,19 +406,19 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
             "insertions": sum(d.kind == "ins" for d in c.differences),
         })
 
-        if missing:
-            n_skipped = sum(r["word"] in missing for r in rows)
-            print(f"\nSkipped {n_skipped} recordings whose word is not in the "
-                    f"{args.dictionary} dictionary: {', '.join(sorted(missing))}")
-        if not results:
-            print("No recordings left to evaluate.")
-            return
+    if missing:
+        n_skipped = sum(r["word"] in missing for r in rows)
+        print(f"\nSkipped {n_skipped} recordings whose word is not in the "
+              f"{args.dictionary} dictionary: {', '.join(sorted(missing))}")
+    if not results:
+        print("No recordings left to evaluate.")
+        return None
 
-        tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"
-        if args.dictionary != "cmu":
-            tag += f"_{args.dictionary}"          # e.g. ..._lwazi  (cmu names stay unchanged)
-        if args.noisy:
-            tag += f'_noisy_snr_{snr_level}'
+    tag = f"{name}_{args.source}{'_strict' if args.strict else ''}"
+    if args.dictionary != "cmu":
+        tag += f"_{args.dictionary}"          # e.g. ..._lwazi  (cmu names stay unchanged)
+    if args.noisy:
+        tag += f"_noisy_{noise_label}_snr_{snr_level}"
 
     RESULTS_DIR.mkdir(exist_ok=True)
     with (RESULTS_DIR / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
@@ -314,9 +427,8 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
         writer.writerows(results)
 
     title = f"{name} · source={args.source} · vowels={'strict' if args.strict else 'lenient'}"
-
     if args.noisy:
-        title += f" · SNR={snr_level} dB"
+        title += f" · {noise_label} · SNR={snr_level} dB"
 
     table = report(results, title)
 
@@ -327,6 +439,8 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args, s
             writer.writeheader()
             writer.writerows(table)
         print(f"Saved results/by_error_type_{tag}.csv")
+
+    return score(results)
 
 
 if __name__ == "__main__":

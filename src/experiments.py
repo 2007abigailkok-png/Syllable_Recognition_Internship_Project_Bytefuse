@@ -26,6 +26,7 @@ state with the lowest validation CTC loss in memory and saves only that.
 
 Run one experiment (the reference script is imported, not changed):
     uv run python -m src.experiments --model lv60 --condition cpt_full
+    caffeinate -i uv run python -m src.experiments --model mrrubino --condition base_full
 Outputs: models/experiments/<model>__<condition>/{ssl/step_N, final/, metrics.json}
 Evaluate on the test speakers:  uv run python -m src.evaluate --source nchlt --model exp_lv60_cpt_full
 """
