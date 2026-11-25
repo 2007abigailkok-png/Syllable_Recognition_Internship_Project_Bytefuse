@@ -1222,3 +1222,111 @@ Decisions to check
 - speaker_1 is treated as you. The data has no other label for your recordings, and the report already uses speaker_1 as the single consistent speaker. If that's wrong, change HUMAN_SPEAKER in the setup code.
 - Lenient vowels are used for the human/synthetic comparison, the report's default. You didn't specify.
 - Unlabelled noisy files are treated as Gaussian. I'm assuming the 21 …_all_noisy_snr_N.csv files are Gaussian runs from before the label was added. Please confirm. Because of this fix, the existing noise-level plot, coverage table and noise-category Gaussian bars now show data they didn't before. Re-running evaluate.py would give the files the labelled names the code expects.
+
+
+To do:
+- Impact on Word length???
+- Null head???
+
+Sample sizes (clean, per model): 1,506 recordings across 33 speakers. Per syllable count, about 504 (1 syllable), 418 (2), 374 (3) and 210 (4+) recordings, with 1,565 to 2,500 expected phones per level, depending on the model.
+
+Findings (clean recordings)
+- Overall PER falls with syllable count. The PER slope is negative for 13 of 14 models, with CIs excluding zero for most. The likely cause is the 1-syllable level: it has few phones, and insertions weigh heavily. For allosaurus, PER at 1 syllable is 105%, against 66% at 4+ syllables. This is a denominator effect, not a demonstration that longer words are easier.
+- Consonant error rates fall with length. The consonant slope is negative for every model, typically −5 to −9 points per syllable (CIs exclude zero). Whisper is the exception: its consonant slope is −0.8 (CI −3.7 to +1.2).
+- Vowel error rates do not rise with length. Most vowel slopes are not significant. Three models show a significant decline (lv60 full and head, −2.0 to −2.2 points per syllable). wav2vec2-xls-r-300m-timit shows a significant rise (+5.9, CI +3.9 to +7.5). Its vowel-minus-consonant difference is the largest of the clean models.
+- Vowel-minus-consonant difference is positive for every model except the degenerate one (see below). Because consonant rates fall faster, vowels are relatively less disadvantaged in longer words. This is the opposite of the hypothesis, and it is driven by the consonant decline rather than by a vowel increase.
+- Curvature of PER is positive for most models, reflecting the high 1-syllable PER and the dip at 2–3 syllables.
+
+Limitations
+- exp-lv60-cpt-head is degenerate: every expected phone is an error at every level (slopes exactly 0). Its cache likely contains empty or broken transcriptions. This needs checking before use.
+- Noisy conditions are not comparable to clean. Noisy caches cover only the 1,306 human and TTS recordings (nchlt recordings have no noisy copies), so the sample differs from the 1,506 clean recordings. A like-for-like comparison would restrict the clean run to the same recordings.
+- Skipped entries: 53,569. I have not yet broken these down by cause (missing label, unmapped noisy path or dictionary miss).
+- Word-level dependence is not modelled. Words repeat across speakers, so the bootstrap accounts for speaker clustering only. CIs may be somewhat too narrow.
+- Syllable count is a proxy for length. Phone count per word differs within each syllable level, and I did not adjust for it.
+- Vowel classification uses the first character of each symbol. This is consistent with the checker, but it has not been checked against a phone inventory.
+
+
+Results are now reported separately for each model and condition. Each model gets its own printed summary, its own plot, and a row in results/boundary_errors_summary.csv. The default run covers clean recordings only, since the noisy caches are added with --all-conditions.
+
+Mantel-Haenszel risk ratio (near / elsewhere) by model, clean recordings
+
+┌──────────────────────────────────────────┬──────┬──────────────┐
+│                  Model                   │  RR  │    95% CI    │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ whisper-base                             │ 1.02 │ [0.97, 1.07] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ exp-lv60-base-full                       │ 1.05 │ [0.96, 1.15] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ wav2vec2-xls-r-300m-timit-phoneme        │ 0.90 │ [0.84, 0.95] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ exp-mrrubino-base-full                   │ 0.92 │ [0.83, 1.01] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ mrrubino_cont_pre                        │ 0.91 │ [0.83, 1.00] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ exp-lv60-base-head                       │ 0.91 │ [0.85, 0.98] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ exp-mrrubino-cpt-full                    │ 0.89 │ [0.80, 0.98] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ allosaurus-eng                           │ 0.87 │ [0.84, 0.91] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ exp-mrrubino-base-head                   │ 0.81 │ [0.76, 0.88] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ wav2vec2-xlsr-53-espeak-cv-ft            │ 0.81 │ [0.76, 0.87] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ wav2vec2-lv-60-espeak-cv-ft              │ 0.82 │ [0.76, 0.87] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ wav2vec2-large-xlsr-53-l2-arctic-phoneme │ 0.80 │ [0.75, 0.86] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ exp-mrrubino-cpt-head                    │ 0.79 │ [0.76, 0.82] │
+├──────────────────────────────────────────┼──────┼──────────────┤
+│ exp-lv60-cpt-head                        │ 1.00 │ [1.00, 1.00] │
+└──────────────────────────────────────────┴──────┴──────────────┘
+
+Most models show a ratio at or below 1, so errors do not cluster near boundaries. Whisper and the full-fine-tune lv60 model are close to 1, with intervals that include 1.
+
+Caveats
+- exp-lv60-cpt-head is degenerate. Every phone counts as an error (100% near and elsewhere), so the ratio of 1.00 carries no information. I suspect its cached transcriptions are empty or broken, but I haven't checked. Look at its cache file before using it.
+- Error rates vary a lot by model. Near-boundary error rates run from about 20% (mrrubino and lv60 full fine-tunes) to 54% (allosaurus). The earlier pooled figure of about 40% mixed these together.
+- Insertions per boundary gap are reported in the summary CSV. For most models they are a few percent per gap.
+
+The two new code paths in src/boundary_errors.py are the per-group loop in main() and the summarise() function. The per-phone and per-gap CSVs are unchanged. The bootstrap resamples recordings within each model and condition only.
+
+
+Overall phoneme error rates generally decreased with increasing syllable count. However, this trend appeared to be influenced by the high error rates observed for monosyllabic words, where insertions had a comparatively large effect on PER due to the smaller reference-phoneme denominator. Consequently, the decrease in overall PER should not be interpreted as evidence that longer words are inherently easier to recognise.
+
+When vowels and consonants were examined separately, consonant error rates generally decreased with increasing syllable count, whereas vowel error rates showed no consistent trend across models. One model exhibited a significant increase in vowel errors, while three exhibited significant decreases. Thus, the results do not provide consistent support for the hypothesis that vowels become increasingly difficult to recognise as word length increases. The differing trends between vowels and consonants nevertheless suggest that phoneme class may interact with word length, warranting further investigation.
+
+2. What could explain the actual decrease?
+I would investigate four possibilities.
+A. More difficult phonemes in longer words
+Suppose your one-syllable words contain mostly relatively easy consonants and vowels, while your four-syllable words contain more difficult phonemes.
+
+The model might perform equally well on each individual phoneme type, but the overall accuracy would decrease because the composition of the test set changes.
+
+This is a potentially important confounder.
+B. Acoustic degradation or reduced distinctiveness
+This is closest to your original hypothesis.
+
+Longer words might involve:
+- Shorter vowel durations.
+- Greater vowel reduction.
+- More coarticulation.
+- Less distinct transitions between neighbouring phonemes.
+- Faster speech production.
+These effects could make individual phonemes harder to recognise, causing genuine decreases in phoneme-level accuracy and precision.
+
+However, your current metrics cannot establish which acoustic mechanism is responsible.
+C. Alignment becomes more difficult
+Your checker aligns the recognised phoneme sequence with the expected sequence.
+
+As words become longer, there are more possible locations for substitutions, deletions and insertions. An insertion or deletion can also affect how subsequent phonemes are aligned.
+
+This is particularly worth investigating because your evaluation relies on sequence alignment.
+
+A question worth asking is whether longer words produce more alignment ambiguity, rather than simply more recognition errors.
+D. More opportunities for model errors to interact
+Even though CTC does not have the conventional autoregressive exposure-bias problem, its predictions are context-dependent.
+
+The Transformer encoder processes information across the audio sequence. Longer words may therefore present more complex contextual information and more opportunities for ambiguous acoustic representations.
+
+This is a plausible mechanism, but it needs evidence.

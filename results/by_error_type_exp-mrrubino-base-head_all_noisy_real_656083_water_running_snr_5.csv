@@ -1,0 +1,9 @@
+error_type,priority,n,catch_rate,named_rate
+affrication,High,72,1.0,0.25
+backing,High,132,0.9848484848484849,0.44696969696969696
+final_consonant_deletion,High,148,1.0,0.8175675675675675
+nasal_assimilation,High,83,1.0,0.5662650602409639
+velar_assimilation,High,65,0.9692307692307692,0.4
+cluster_reduction,Medium,135,1.0,0.8518518518518519
+vowel_error,Medium,147,0.9423076923076923,0.8231292517006803
+weak_syllable_deletion,Medium,143,0.972027972027972,0.6503496503496503

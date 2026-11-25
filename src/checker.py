@@ -262,9 +262,11 @@ class Difference:
 class CheckResult:
     expected: list[str]                     # cleaned correct sounds (of the closest accepted pronunciation)
     heard: list[str]                        # cleaned heard sounds
+    syllable_count: int
     differences: list[Difference] = field(default_factory=list)
     source: str = ""                        # dictionary of the closest pronunciation: "cmu" or "lwazi"
     matching_sources: list[str] = field(default_factory=list)  # every dictionary that is equally close
+    expected_syllables: list[int] = field(default_factory=list)
 
     @property
     def wrong_syllables(self) -> list[int]:
@@ -305,7 +307,12 @@ def _compare(syllables: list, heard_tokens: list[str], strict: bool) -> CheckRes
     }
 
     # --- 3. name each difference ---
-    result = CheckResult(expected=expected, heard=heard)
+    result = CheckResult(
+        expected=expected,
+        heard=heard,
+        syllable_count=len(syllables),
+        expected_syllables=expected_syl,
+    )
     last_syl = 1
     for kind, i, j in steps:
         if i is not None:

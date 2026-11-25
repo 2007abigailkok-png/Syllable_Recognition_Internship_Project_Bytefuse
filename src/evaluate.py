@@ -393,7 +393,7 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
             continue
         results.append({
             "source": r["source"], "speaker": r["speaker"], "plan_id": r["plan_id"],
-            "word": r["word"], "kind": r["kind"], "n_syllables": len(word_syllables(r["word"])),
+            "word": r["word"], "kind": r["kind"], "n_syllables": c.syllable_count,
             "true_wrong_syllables": r["wrong_syllables"], "true_error_types": r["error_types"],
             "heard_raw": heard, "expected_clean": " ".join(c.expected), "heard_clean": " ".join(c.heard),
             "pred_wrong_syllables": ";".join(map(str, c.wrong_syllables)),

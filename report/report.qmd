@@ -27,48 +27,48 @@ The importance levels (low, medium and high) are based on the expected ages for 
 (The following figures and defintions were taken from <https://therapyworks.com/wp-content/uploads/2022/12/Phonological_Processes.pdf>)
 
 1. Syllable Structure:
-- **Cluster reduction**: 'When a child simplifies a cluster of consonant sounds into a single sound or a more manageable combination of sounds.(e.g. “poon” for “spoon”, “tuck” for “truck”).'
+- **Cluster reduction**: 'When a child simplifies a cluster of consonant sounds into a single sound or a more manageable combination of sounds.(e.g. “poon” for “spoon”, “tuck” for “truck”).'\
 Medium importance
-- **Final Consonant Deletion**: 'Deletion of a final consonant sound in a word (e.g. “cuh” for “cup”, “dah” for “dog”).'
+- **Final Consonant Deletion**: 'Deletion of a final consonant sound in a word (e.g. “cuh” for “cup”, “dah” for “dog”).'\
 High importance
-- **Weak syllable Deletion**: 'Deletion of a weak syllable in a word (e.g. “nana” for “banana”, “puter” for “computer”.'
+- **Weak syllable Deletion**: 'Deletion of a weak syllable in a word (e.g. “nana” for “banana”, “puter” for “computer”.'\
 Medium importance
 
 
 2. Assimilation:
 When children change the sounds in words so that they are more similar to each other
 
-- **Velar Assimilation**: When a consonant sounds like another sound in the word (e.g. 'guck' for 'duck')
+- **Velar Assimilation**: When a consonant sounds like another sound in the word (e.g. 'guck' for 'duck')\
 High importance
-- **Nasal Assimilation**: When a non-nasal sound changes to a nasal sound dure to a nasal sound in the word (e.g. 'nanny' for 'candy')
+- **Nasal Assimilation**: When a non-nasal sound changes to a nasal sound dure to a nasal sound in the word (e.g. 'nanny' for 'candy').\
 High importance
-- **Coalescence**: When two phonemes are substituted with a different phoneme that still has similar features (e.g. “foon” for “spoon”).
+- **Coalescence**: When two phonemes are substituted with a different phoneme that still has similar features (e.g. “foon” for “spoon”).\
 Low importance
 
 
 3. Substitution:
 When one sound is substituted for another
 
-- **Backing**: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”). -> High
-(Note: Backing is meant to resolve by age four , but is nevertheless considered atypical and a big 'red flag', so has been classified as high inmportance)
-- **Fronting**: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”). -> Medium
-- **Gliding**: Substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”). -> Low
-- **Stopping** : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”). -> Medium
-- **Vowelization**: Substitution of a vowel sound for a liquid (l, r) sound (e.g. “bay-uh” for “bear”). -> Low
-- **Affrication**: Substitution of an affricate (ch, j) sound for an nonaffricate sound (e.g. “choe” for “shoe”). -> High
-- **Deaffrication**: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”) -> Medium
-- **Alveolarization**: Substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”) -> Medium
-- **Depalatalization**: Substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”) -> Medium
-- **Labialization**: Substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth). -> Medium
+- **Backing**: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”).\High importance
+(Note: Backing is meant to resolve by age four , but is nevertheless considered atypical and a big 'red flag', so has been classified as high importance)
+- **Fronting**: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”). \Medium importance
+- **Gliding**: Substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”).\Low importance
+- **Stopping** : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”).\Medium importance
+- **Vowelization**: Substitution of a vowel sound for a liquid (l, r) sound (e.g. “bay-uh” for “bear”). \Low importance
+- **Affrication**: Substitution of an affricate (ch, j) sound for an nonaffricate sound (e.g. “choe” for “shoe”).\High importance
+- **Deaffrication**: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”). \Medium importance
+- **Alveolarization**: Substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”)\Medium importance
+- **Depalatalization**: Substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”)\Medium importance
+- **Labialization**: Substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth).\Medium importance
 
 4. Reading-specific errors (not part of speech-therapy publication)
-- **Vowel errors**: Over or under-pronouncing vowels (e.g.  'schwa') -> Medium
-- **Voicing errors**: (also a speech deveopment process) (e.g. d <-> t, b <-> p) -> Medium
+- **Vowel errors**: Over or under-pronouncing vowels (e.g.  'schwa')\Medium importance
+- **Voicing errors**: (also a speech deveopment process) (e.g. d <-> t, b <-> p)\Medium importance
 
 **Important SNR Terminology**
-- **IPA**: International Phonetic Alphabet
-- **phoneme**: Abstract mental unit of sound in language that distinguishes word meaning
-- **phone**: Distinct speech sound
+- **IPA**: International Phonetic Alphabet\
+- **Phoneme**: Abstract mental unit of sound in language that distinguishes word meaning\
+- **Phone**: Distinct speech sound\
 
 **Analysis Terms used below**
 
@@ -86,11 +86,11 @@ When one sound is substituted for another
 - Developed by Meta AI
 - Self-supervised development, then fine-tuned
 - Architecture:
-    * Feature encoder ==> Convert audio into numerical representation. Uses Convolutional Neural Network (CNN)
-    * Context network/ Transformer ==> Look at features in relation to each other
-    * Quantisation module ==> Convert features into discrete representations to act as learning targets
-    * Classification layer ==> Make predictions
-    * CTC decoding (Connectionist Temporal Classification) ==> Combine frame-by-frame phoneme predictions into final prediction
+    * **Feature encoder**: Convert audio into numerical representation. Uses Convolutional Neural Network (CNN)
+    * **Context network/ Transformer**: Look at features in relation to each other
+    * **Quantisation module**: Convert features into discrete representations to act as learning targets
+    * **Classification layer**: Make predictions
+    * **CTC decoding (Connectionist Temporal Classification)**: Combine frame-by-frame phoneme predictions into final prediction
 *Sub-models:*
 - **wave2vec2-xlsr-53-espeak**: Trained on multilingual data
 - **wav2vec2-lv-60-espeak**: Pre-trained on English data
@@ -103,8 +103,8 @@ When one sound is substituted for another
 - Automatic Speech recognition model
 - Uses large-scale weak supervison
 - Architecture:
-    * Encoder: Cerates numerical representations to capture information about speech
-    * Decoder: Use encoder information to generate sequence of tokens
+    * **Encoder**: Cerates numerical representations to capture information about speech
+    * **Decoder**: Use encoder information to generate sequence of tokens
     * Outputs words
 
 3) **Allosaurus**
@@ -112,9 +112,9 @@ When one sound is substituted for another
 - Recognise speech sounds across languages. Therecfore, output PHONES.
 - Supervised training
 - Architecture:
-    * Language-independent encoder: Extract info from audio without immediately commiting to the phoneme system of a particular language
-    * Universal phone predictor: Predicts phones likely from shared inventory of speech sounds
-    * Language-dependent allophone layer: Maps universal phone predictions into phoneme categories associated with particular language
+    * **Language-independent encoder**: Extract info from audio without immediately commiting to the phoneme system of a particular language
+    * **Universal phone predictor**: Predicts phones likely from shared inventory of speech sounds
+    * **Language-dependent allophone layer**: Maps universal phone predictions into phoneme categories associated with particular language
 
 ## Setup
 
@@ -1421,7 +1421,6 @@ save(fig, "phoneme-error-types-by-model.png")
 # Overall comparisons
 
 ## Accuracy
-
 Accuracy by model, with catch rate and the share of correct syllables passed.
 
 ```{python}
@@ -1690,13 +1689,21 @@ for key, _, _ in METRICS:
 ```
 
 ### Most frequent phoneme errors by word length
-
 For each model (row) and word length (column), the three most frequent phoneme changes between the expected and the heard sounds, counted over all recordings in that group, as in the phoneme error rate.
 
 ```{python}
 #| label: fig-word-length-top-errors
 display(Image(FIG_DIR / "word_length_top_errors.png"))
 ```
+### Possible Explanation of Results
+1) **Increased Phoneme Error Rate around Syllable Boundaries**: Disproven
+- A possible explanation for the model performance (accuracy, F1 score and precision) worsening with word length was that models may become inaccurate at syllable boundares.\
+- This hypothesis did not hold, as the phone error rate did not increase as distance from the nearest syllable boundary increased, as seen below.
+TODO: Insert graph and mention fancy stat
+
+2) **Inc
+
+When analysing the phoneme error rate around syllable boundaries,
 
 ## Model performance variance accross certain phonemes
 Have a look at position of errer, surronds of error, some models more suited ot children's speech, potential false alarms/ missed detections
@@ -1938,14 +1945,18 @@ It is importanct to note, these new models were trained using an already CTC-fin
 
 
 ## Dictionary Uses
-- There are multiple South African English dictionaries available online.
-- The Lwazi English Pronounciation Dictionary is used in this investigation
-- It was developed by the CSIR Merake Institure, financed buy the Department of Arts and Culture.
-- It operates under the Creative Commons Attribution 2.5 South Africa License
+- The Lwazi English Pronounciation Dictionary and CMU Dictionary are used in this investigation.\
+- Both dictionaries may provide multiple acceptable pronounciations of a word.\
+- To determine any phoneme errors, the best score (i.e. least number errors between the sound the model heard and any of the pronounciations is used).\
+- **Technical Note**: The Lwazi English Dictionary pronounciation was written using X-SAMPA and converted to IPA\
+                      The CMU pronounciation was written using ASCII-based ARPAbet (Advanced Reaserch Projects Agency) and converted to IPA.\
 
 ### Why Lwazi?
-Even thought the Lwazi English Pronounciation Dictionary contains less words (± 65,000) and does not map vowel stress explicitly, it is nonetheless based on South African pronounciation.
-The CMU Dictionary, in comparison, maps stress explictly and contains over 134,000 entries.
+- There are multiple South African English dictionaries available online.\
+- The Lwazi English Pronounciation Dictionary was developed by the CSIR Merake Institure, financed buy the Department of Arts and Culture.\
+- It operates under the Creative Commons Attribution 2.5 South Africa License\
+- Even thought the Lwazi English Pronounciation Dictionary contains less words (± 65,000) and does not map vowel stress explicitly, it is nonetheless based on South African pronounciation.\
+- The CMU Dictionary, in comparison, maps stress explictly and contains over 134,000 entries.\
 
 Another South African English option is the Dictionary of South African English (DSAE), but it has a far smaller vocabulary size (± 4700 words)
 
@@ -1953,6 +1964,7 @@ Another South African English option is the Dictionary of South African English 
 ## Limited human data
 - Limited human data was used in this experiment. Some speakers (e.g. jon, 4 recordings) have very incomplete recordings and were only used to increase the size of the dataset.
 - The dataset itself also contains only 141 unique recordings, a very small number.
+- No child recordings were included in the dataset. Therefore, all accuracy estimation may not generalise well to children's speech.
 
 ## Use of Synthetic Data
 - Synthetic data was used to increase the size of the dataset. However, this is not representative of South African children's speech.
@@ -1975,6 +1987,36 @@ Another South African English option is the Dictionary of South African English 
 - All data collected during data collection was listened to by the author of the report.
 - Recordings the author deemed to match the transcription were kept.
 - Whether the recording 'matched' therefore depended on the author.
+
+## Some Model Output not Perfectly suited
+## Some Model Outputs Are Not Perfectly Suited to the Investigation
+
+### `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme`
+- The model outputs phonetic tokens represented using IPA symbols.
+- Some phonemes require multiple characters to represent them, so the output should be treated as a sequence of phonetic tokens rather than individual characters.
+- The manually trained models use the same Mrrubino-derived vocabulary, ensuring that their outputs are directly comparable.
+- The checker subsequently normalises and aligns these tokens with the expected pronunciation sequences from the dictionaries.
+
+### `facebook/wav2vec2-xlsr-53-espeak-cv-ft` and `facebook/wav2vec2-lv-60-espeak-cv-ft`
+- These models use a broader eSpeak-based output vocabulary than the English phoneme inventory. The LV-60 checkpoint, for example, has 392 output classes.
+- As the investigation focuses on English pronunciation, selected output symbols are normalised to equivalent symbols in the investigation's phonetic representation.
+- Symbols without an explicit mapping are retained rather than discarded. Consequently, some outputs may not correspond directly to the expected English phoneme representation.
+
+### `vitouphy/wav2vec2-xls-r-300m-timit-phoneme`
+- This model uses a vocabulary of approximately 42 output tokens, based on IPA representations of phonetic sounds derived from the TIMIT phoneme inventory.
+- Its output representation is relatively well suited to the investigation, although some symbol normalisation is still required to ensure compatibility with the checker.
+
+### Whisper
+- Whisper is a speech-to-text model that predicts written words rather than phonemes.
+- To obtain a phonetic representation, the recognised words are looked up in the CMU Pronouncing Dictionary, which supplies their expected pronunciations.
+- Words absent from CMUdict are skipped because no dictionary pronunciation is available.
+- This approach does not necessarily capture the sounds actually produced by the speaker: if Whisper recognises an incorrectly pronounced word as its intended spelling, the dictionary supplies the standard pronunciation instead. Consequently, Whisper is a less suitable baseline for detecting pronunciation errors.
+
+### Allosaurus
+- Allosaurus predicts phones directly from audio rather than producing written words.
+- Its output inventory can be restricted using the English language setting (`lang_id="eng"`).
+- The resulting phone symbols are normalised by the checker to make them more compatible with the expected phoneme representations.
+- However, phone-to-phoneme equivalences are not always one-to-one, and some output symbols may remain unmapped.
 
 # What I learned from this project
 This internship project was most certainly a steep learning curve, but I have listed the main questions I worked through below.\
