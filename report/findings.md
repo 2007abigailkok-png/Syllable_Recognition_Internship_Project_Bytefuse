@@ -1330,3 +1330,75 @@ Even though CTC does not have the conventional autoregressive exposure-bias prob
 The Transformer encoder processes information across the audio sequence. Longer words may therefore present more complex contextual information and more opportunities for ambiguous acoustic representations.
 
 This is a plausible mechanism, but it needs evidence.
+
+
+What went wrong with lv60 continued pretraining
+A plain-language summary for the 2x4 experiment · 26 November 2026
+What went wrong, in one sentence
+For lv60, the continued pretraining (SSL) step produced an encoder that CTC training can't turn into a working phoneme recogniser. For mrrubino, the identical step worked fine.
+The picture
+The pipeline has two stages:
+1.  Pretraining (SSL): the model keeps listening to NCHLT audio with no labels, to adapt it to that kind of speech.
+2.  CTC training: the model is taught to write down phonemes.
+Stage 2 only works if stage 1 leaves the model in a good state. For lv60, stage 1 left it in a bad state. Stage 2 then never gets going: it learns "output blank everywhere", because that is the cheapest way to lower the loss, and it can't find the way out. Blank at every frame decodes to an empty string, which is why the evaluation shows no predictions.
+What we know and don't know
+Known:
+• The code and setup are fine. The same code trains mrrubino properly, and trains lv60 without pretraining properly.
+• Only lv60 with pretraining fails. Its CTC validation loss stays near 3.2 to 4.1, where a working model gets 0.2 to 0.6.
+• Pretraining changed both models' encoders a lot, by similar amounts (top-layer cosine similarity of about 0.5 to 0.6 for both).
+Not known: why the same change is survivable for mrrubino and fatal for lv60. Two earlier explanations (that the top layers were overwritten, and that lv60's fine-tune was harder to preserve) were contradicted by the mrrubino drift numbers, so no third explanation is offered as fact here. It could be something about how lv60 was originally trained, about training length, or something not yet considered.
+Why it matters for the experiment
+The experiment asks whether continued pretraining on NCHLT helps. Each model is compared with and without pretraining.
+• mrrubino: the answer is currently "no real difference" (CTC val loss 0.236 vs 0.247, which is inside the noise for one seed and 64 validation clips).
+• lv60: pretraining didn't just fail to help, it produced a model that doesn't work at all. As it stands, it is impossible to tell whether lv60 shows that pretraining on NCHLT is bad for this model, or only that the pretraining settings (1000 steps, lr 5e-5) were too aggressive for it.
+Those are very different conclusions. A table with a dead lv60 cell says "pretraining ruins lv60" when the truth may be "this recipe ruins lv60, and a gentler one might not".
+What to do about it
+The cheapest way to separate those two conclusions is to rerun the pretraining much more gently and see whether lv60 recovers:
+• lower learning rate (about 1e-5)
+• 100 to 300 steps, saving a checkpoint every 100
+• CNN frozen during SSL
+• the same gentle recipe applied to mrrubino, so the two bases stay comparable
+If lv60 recovers, report both results: the original recipe broke lv60 and the gentle recipe didn't. If it still fails, there is a much stronger finding that lv60 can't take this kind of pretraining, and it can be reported with confidence.
+Either way, keep the original failed results in the write-up. They are real data, they just need that context.
+Results so far
+CTC val loss (final)
+lv60
+mrrubino
+base_head (lr 3e-4)
+0.62
+not yet seen
+base_head (lr 2e-3)
+0.44
+not yet run
+base_full
+not yet seen
+0.247
+cpt_head (lr 3e-4)
+4.14
+1.93
+cpt_head (lr 2e-3)
+3.68
+not yet run
+cpt_full
+3.22
+0.236
+A uniform guess over the 40 outputs scores about 3.7, so values near that mean the model has learned almost nothing.
+Next checks, cheapest first
+1.  Check whether lv60__base_full trained normally. If it also struggles, the problem is lv60's full fine-tune recipe and not pretraining.
+2.  Run the gentle SSL recipe on both bases, then a cheap head-only run at lr 2e-3 on each saved checkpoint, and pick by validation CTC loss.
+3.  Probe individual layers (12, 16, 20, 24) of the SSL checkpoints with a frozen head, for lv60 and mrrubino, to see where they differ.
+
+
+------------------------------------
+What went wrong with training LV-60
+------------------------------------
+-> Wave2Vec2 uses contrastive learning. Here, deliberately hide portions of learnined audio representations.
+
+
+-----------------------------------------
+Some really important statistical stuff
+-----------------------------------------
+-> Risk ratio: Probability of an outcome occuring in an exposed group with the probability of it occuring in an unexposed group
+-> The Mantel-Haenzel twist: Add in strata, and then combine the risk ratios in a funky way to control for confounding variables. In my case, the confounding variable is number of syllables.
+-> Confidence Interval
+-> Bootstrap: How sensitive is our estimate to the particular sample we collected?

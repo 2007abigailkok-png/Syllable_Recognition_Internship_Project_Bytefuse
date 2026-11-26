@@ -1505,3 +1505,148 @@ data/recordings/a_rakow/make_00_take1.wav,m eɪ ɪ k
 data/recordings/a_rakow/make_01_take1.wav,ɪ
 data/recordings/a_rakow/leave_00_take1.wav,l v
 data/recordings/a_rakow/leave_01_take1.wav,l n
+data/recordings_filtered/clean/speaker_1/cat_00_take1.wav,æ
+data/recordings_filtered/clean/speaker_1/cat_01_take1.wav,k
+data/recordings_filtered/clean/speaker_1/cat_02_take1.wav,k æ k
+data/recordings_filtered/clean/speaker_1/dog_00_take1.wav,d
+data/recordings_filtered/clean/speaker_1/dog_01_take1.wav,d
+data/recordings_filtered/clean/speaker_1/dog_02_take1.wav,ɡ
+data/recordings_filtered/clean/speaker_1/up_00_take1.wav,ʌ p
+data/recordings_filtered/clean/speaker_1/up_01_take1.wav,
+data/recordings_filtered/clean/speaker_1/up_02_take1.wav,
+data/recordings_filtered/clean/speaker_1/run_00_take1.wav,ɹ ɹ ʌ
+data/recordings_filtered/clean/speaker_1/run_01_take1.wav,n n
+data/recordings_filtered/clean/speaker_1/run_02_take1.wav,ɹ æ
+data/recordings_filtered/clean/speaker_1/tab_00_take1.wav,t æ b
+data/recordings_filtered/clean/speaker_1/tab_01_take1.wav,æ b
+data/recordings_filtered/clean/speaker_1/tab_02_take1.wav,t n
+data/recordings_filtered/clean/speaker_1/sip_00_take1.wav,s ɛ p
+data/recordings_filtered/clean/speaker_1/sip_01_take1.wav,ʃ æ
+data/recordings_filtered/clean/speaker_1/sip_02_take1.wav,s p
+data/recordings_filtered/clean/speaker_1/lit_00_take1.wav,l ɛ
+data/recordings_filtered/clean/speaker_1/lit_01_take1.wav,l
+data/recordings_filtered/clean/speaker_1/lit_02_take1.wav,l
+data/recordings_filtered/clean/speaker_1/thin_00_take1.wav,θ ɪ
+data/recordings_filtered/clean/speaker_1/thin_01_take1.wav,t ʃ ɪ
+data/recordings_filtered/clean/speaker_1/bath_00_take1.wav,b
+data/recordings_filtered/clean/speaker_1/bath_01_take1.wav,b æ k
+data/recordings_filtered/clean/speaker_1/ear_00_take1.wav,i
+data/recordings_filtered/clean/speaker_1/ear_01_take1.wav,
+data/recordings_filtered/clean/speaker_1/speech_00_take1.wav,s p
+data/recordings_filtered/clean/speaker_1/speech_01_take1.wav,p
+data/recordings_filtered/clean/speaker_1/speech_02_take1.wav,s t
+data/recordings_filtered/clean/speaker_1/plant_00_take1.wav,p l n
+data/recordings_filtered/clean/speaker_1/plant_01_take1.wav,p n
+data/recordings_filtered/clean/speaker_1/plant_02_take1.wav,p l
+data/recordings_filtered/clean/speaker_1/make_00_take1.wav,
+data/recordings_filtered/clean/speaker_1/make_01_take1.wav,m eɪ
+data/recordings_filtered/clean/speaker_1/leave_00_take1.wav,l f
+data/recordings_filtered/clean/speaker_1/leave_01_take1.wav,l
+data/recordings_filtered/clean/speaker_1/leave_02_take1.wav,l
+data/recordings_filtered/clean/speaker_1/chief_00_take1.wav,tʃ i f
+data/recordings_filtered/clean/speaker_1/chief_01_take1.wav,ʃ
+data/recordings_filtered/clean/speaker_1/stuff_00_take1.wav,s t ɑ
+data/recordings_filtered/clean/speaker_1/stuff_01_take1.wav,t t ʌ
+data/recordings_filtered/clean/speaker_1/stuff_02_take1.wav,s ɑ
+data/recordings_filtered/clean/speaker_1/nice_00_take1.wav,n s
+data/recordings_filtered/clean/speaker_1/nice_01_take1.wav,n a
+data/recordings_filtered/clean/speaker_1/nice_02_take1.wav,n aɪ
+data/recordings_filtered/clean/speaker_1/any_00_take1.wav,ɛ
+data/recordings_filtered/clean/speaker_1/any_01_take1.wav,eɪ m
+data/recordings_filtered/clean/speaker_1/very_00_take1.wav,v ɹ
+data/recordings_filtered/clean/speaker_1/very_01_take1.wav,v i
+data/recordings_filtered/clean/speaker_1/parrot_00_take1.wav,p æ
+data/recordings_filtered/clean/speaker_1/parrot_01_take1.wav,p ɹ ɑ t
+data/recordings_filtered/clean/speaker_1/parrot_02_take1.wav,p æ ɹ
+data/recordings_filtered/clean/speaker_1/monkey_00_take1.wav,m n t i
+data/recordings_filtered/clean/speaker_1/monkey_01_take1.wav,m k e
+data/recordings_filtered/clean/speaker_1/tiger_00_take1.wav,t aɪ ɪ ɡ
+data/recordings_filtered/clean/speaker_1/tiger_01_take1.wav,k aɪ ɡ
+data/recordings_filtered/clean/speaker_1/apple_00_take1.wav,æ p l
+data/recordings_filtered/clean/speaker_1/apple_01_take1.wav,æ p ʌ
+data/recordings_filtered/clean/speaker_1/pizza_00_take1.wav,p ɪ s ʌ
+data/recordings_filtered/clean/speaker_1/pizza_01_take1.wav,p ɪ k tʃ ʌ
+data/recordings_filtered/clean/speaker_1/rabbit_00_take1.wav,æ b
+data/recordings_filtered/clean/speaker_1/rabbit_01_take1.wav,æ v
+data/recordings_filtered/clean/speaker_1/rabbit_02_take1.wav,ɹ æ b t
+data/recordings_filtered/clean/speaker_1/trouser_00_take1.wav,ɹ æ z
+data/recordings_filtered/clean/speaker_1/trouser_01_take1.wav,t a z ʌ
+data/recordings_filtered/clean/speaker_1/trouser_02_take1.wav,k ɹ æ z
+data/recordings_filtered/clean/speaker_1/laptop_00_take1.wav,m ɑ
+data/recordings_filtered/clean/speaker_1/laptop_01_take1.wav,æ k t
+data/recordings_filtered/clean/speaker_1/laptop_02_take1.wav,l æ p k ɑ
+data/recordings_filtered/clean/speaker_1/pencil_00_take1.wav,p ɛ s
+data/recordings_filtered/clean/speaker_1/pencil_01_take1.wav,p ɛ nʃ
+data/recordings_filtered/clean/speaker_1/pencil_02_take1.wav,s
+data/recordings_filtered/clean/speaker_1/pencil_03_take1.wav,p ɪ n s
+data/recordings_filtered/clean/speaker_1/granny_00_take1.wav,ɹ æ
+data/recordings_filtered/clean/speaker_1/granny_01_take1.wav,ɡ æ
+data/recordings_filtered/clean/speaker_1/granny_02_take1.wav,n æ n
+data/recordings_filtered/clean/speaker_1/earring_00_take1.wav,j ɚ
+data/recordings_filtered/clean/speaker_1/earring_01_take1.wav,ɛ
+data/recordings_filtered/clean/speaker_1/english_00_take1.wav,
+data/recordings_filtered/clean/speaker_1/english_01_take1.wav,ɡ
+data/recordings_filtered/clean/speaker_1/english_02_take1.wav,ɡ
+data/recordings_filtered/clean/speaker_1/difficult_00_take1.wav,d ɛ ʌ k ʌ l
+data/recordings_filtered/clean/speaker_1/difficult_01_take1.wav,ɛ f ɪ k l
+data/recordings_filtered/clean/speaker_1/difficult_02_take1.wav,ɛ k ʌ l t
+data/recordings_filtered/clean/speaker_1/difficult_03_take1.wav,ɪ k t
+data/recordings_filtered/clean/speaker_1/celebrate_00_take1.wav,s ʌ b
+data/recordings_filtered/clean/speaker_1/celebrate_01_take1.wav,s ɛ b t
+data/recordings_filtered/clean/speaker_1/celebrate_02_take1.wav,s
+data/recordings_filtered/clean/speaker_1/kangaroo_00_take1.wav,k æ ɡ
+data/recordings_filtered/clean/speaker_1/kangaroo_01_take1.wav,k æ ɹ
+data/recordings_filtered/clean/speaker_1/tomato_00_take1.wav,t ʌ m ɑ t ɚ
+data/recordings_filtered/clean/speaker_1/tomato_00_take2.wav,t m e t
+data/recordings_filtered/clean/speaker_1/tomato_01_take1.wav,m ɑ t
+data/recordings_filtered/clean/speaker_1/tomato_01_take2.wav,eɪ t
+data/recordings_filtered/clean/speaker_1/tomato_02_take1.wav,k m ɑ l t
+data/recordings_filtered/clean/speaker_1/tomato_02_take2.wav,k m ɪ t
+data/recordings_filtered/clean/speaker_1/tomato_03_take1.wav,m ɑ t t ɚ
+data/recordings_filtered/clean/speaker_1/tomato_03_take2.wav,m e t
+data/recordings_filtered/clean/speaker_1/dinosaur_00_take1.wav,d aɪ z s
+data/recordings_filtered/clean/speaker_1/dinosaur_01_take1.wav,aɪ n s
+data/recordings_filtered/clean/speaker_1/dinosaur_02_take1.wav,ɡ a s
+data/recordings_filtered/clean/speaker_1/potato_00_take1.wav,p t eɪ t
+data/recordings_filtered/clean/speaker_1/potato_01_take1.wav,e t
+data/recordings_filtered/clean/speaker_1/potato_02_take1.wav,p t eɪ
+data/recordings_filtered/clean/speaker_1/potato_03_take1.wav,b k eɪ t
+data/recordings_filtered/clean/speaker_1/alphabet_00_take1.wav,a l f ʌ b t
+data/recordings_filtered/clean/speaker_1/alphabet_01_take1.wav,a l f e b
+data/recordings_filtered/clean/speaker_1/alphabet_02_take1.wav,a l f ʌ b
+data/recordings_filtered/clean/speaker_1/animal_00_take1.wav,m
+data/recordings_filtered/clean/speaker_1/animal_01_take1.wav,a m
+data/recordings_filtered/clean/speaker_1/animal_02_take1.wav,n ʌ m
+data/recordings_filtered/clean/speaker_1/animal_03_take1.wav,m
+data/recordings_filtered/clean/speaker_1/elephant_00_take1.wav,ɛ t
+data/recordings_filtered/clean/speaker_1/elephant_01_take1.wav,l
+data/recordings_filtered/clean/speaker_1/elephant_02_take1.wav,f
+data/recordings_filtered/clean/speaker_1/elephant_03_take1.wav,ʌ l i f æ
+data/recordings_filtered/clean/speaker_1/banana_00_take1.wav,b n ɑ ʌ
+data/recordings_filtered/clean/speaker_1/banana_01_take1.wav,n
+data/recordings_filtered/clean/speaker_1/banana_02_take1.wav,m n ɑ ʌ
+data/recordings_filtered/clean/speaker_1/banana_03_take1.wav,b n æ ʌ
+data/recordings_filtered/clean/speaker_1/butterfly_00_take1.wav,b tʃ ɚ f l
+data/recordings_filtered/clean/speaker_1/butterfly_01_take1.wav,b tɹ ɚ f
+data/recordings_filtered/clean/speaker_1/butterfly_02_take1.wav,b l
+data/recordings_filtered/clean/speaker_1/caterpillar_00_take1.wav,k æ t ɚ p
+data/recordings_filtered/clean/speaker_1/caterpillar_01_take1.wav,k æ k ɚ p l
+data/recordings_filtered/clean/speaker_1/caterpillar_02_take1.wav,k æ k p
+data/recordings_filtered/clean/speaker_1/watermelon_00_take1.wav,ɔ ɹ t ɛ
+data/recordings_filtered/clean/speaker_1/watermelon_01_take1.wav,w ɔ
+data/recordings_filtered/clean/speaker_1/watermelon_02_take1.wav,ɔ n
+data/recordings_filtered/clean/speaker_1/helicopter_00_take1.wav,h ɛ k p
+data/recordings_filtered/clean/speaker_1/helicopter_01_take1.wav,h a l k p
+data/recordings_filtered/clean/speaker_1/helicopter_02_take1.wav,h æ k ɑ t
+data/recordings_filtered/clean/speaker_1/alligator_00_take1.wav,æ l ɪ ɡ e t
+data/recordings_filtered/clean/speaker_1/alligator_01_take1.wav,a l ɡ t
+data/recordings_filtered/clean/speaker_1/alligator_02_take1.wav,ɡ
+data/recordings_filtered/clean/speaker_1/television_00_take1.wav,t ɛ v
+data/recordings_filtered/clean/speaker_1/television_01_take1.wav,æ l ʒ
+data/recordings_filtered/clean/speaker_1/television_02_take1.wav,t æ l ʌ v ɪ d ʃ
+data/recordings_filtered/clean/speaker_1/television_03_take1.wav,m m æ l v ʒ
+data/recordings_filtered/clean/speaker_1/avocado_00_take1.wav,v k
+data/recordings_filtered/clean/speaker_1/avocado_01_take1.wav,v k ɑ d
+data/recordings_filtered/clean/speaker_1/avocado_02_take1.wav,æ v k ɑ k
+data/recordings_filtered/clean/speaker_1/macaroni_00_take1.wav,k ɚ ɹ e
+data/recordings_filtered/clean/speaker_1/macaroni_01_take1.wav,k

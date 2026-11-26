@@ -227,6 +227,9 @@ def run_ssl(args, processor, train_names, val_names, ssl_dir: Path, log: dict, s
     print(f"SSL init: {len(report['newly_initialised'])} tensors new ({report['newly_initialised']}); "
           f"encoder tensors retained: {report['retained_from_checkpoint']['encoder_tensors']}")
     model.to(device).train()
+    if args.freeze_cnn:
+        model.freeze_feature_encoder()
+        log["ssl_cnn_frozen"] = True
     corpus = Corpus()
     ssl_dir.mkdir(parents=True, exist_ok=True)
     processor.save_pretrained(ssl_dir)
@@ -257,8 +260,7 @@ def run_ssl(args, processor, train_names, val_names, ssl_dir: Path, log: dict, s
 
     best = min(history, key=lambda h: h["val_loss"])
     # Storage: keep the best and the latest SSL checkpoint; delete the other interval checkpoints.
-    # The validation history for all of them stays in metrics.json.
-    keep = {best["step"], history[-1]["step"]}
+    keep = {h["step"] for h in history}
     for h in history:
         if h["step"] not in keep:
             shutil.rmtree(ssl_dir / f"step_{h['step']}", ignore_errors=True)
@@ -380,9 +382,17 @@ def run(args) -> None:
 
     try:
         if use_cpt:
-            init = str(run_ssl(args, processor, [n for n, _ in train_items], val_names, out_dir / "ssl", log, save))
+            if args.ssl_init:
+                init = str(args.ssl_init)
+                log["ssl_reused_from"] = init
+            else:
+                init = str(run_ssl(args, processor, [n for n, _ in train_items], val_names, out_dir / "ssl", log, save))
         else:
             init = BASE_MODELS[args.model]
+        if args.ssl_only:
+            log["status"] = "ssl_only complete"
+            save()
+            return
         run_ctc(args, processor, train_ex, val_ex, init, mode, out_dir, log, vocab_size, pad_id, save)
         log["status"] = "complete"
     except Exception as e:
@@ -408,6 +418,10 @@ def main() -> None:
     p.add_argument("--ctc-lr-encoder", type=float, default=3e-5)
     p.add_argument("--ctc-lr-head", type=float, default=3e-4)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--ssl-init", type=Path, default=None,
+                   help="reuse this SSL checkpoint instead of running SSL (CPT conditions only)")
+    p.add_argument("--freeze-cnn", action="store_true", help="freeze the CNN feature encoder during SSL")
+    p.add_argument("--ssl-only", action="store_true", help="stop after the SSL stage (CPT conditions only)")
     run(p.parse_args())
 
 

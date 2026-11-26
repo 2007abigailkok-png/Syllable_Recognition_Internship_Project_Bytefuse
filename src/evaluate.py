@@ -11,6 +11,9 @@ and compare the checker's verdicts with the true labels.
     uv run python -m src.evaluate --dictionary lwazi   # accept only Lwazi (South African) pronunciations
     uv run python -m src.evaluate --dictionary both    # accept CMU or Lwazi pronunciations
 
+FILTERED RECORDINGS (only when explicitly requested with --filtered)
+    uv run python -m src.evaluate --filtered           # clean recordings in data/recordings_filtered/clean
+
 NOISY RECORDINGS
     uv run python -m src.evaluate --noisy                            # real + gaussian, all SNRs
     uv run python -m src.evaluate --noisy --noise-type real          # every real background noise file
@@ -54,6 +57,7 @@ RESULTS_DIR = Path("results")
 CACHE_DIR = RESULTS_DIR / "transcriptions"
 
 NOISY_DIR = Path("data/recordings_noisy")
+FILTERED_DIR = Path("data/recordings_filtered")
 
 NOISE_FOLDERS = {"real": "real", "gaussian": "gaussian"}
 
@@ -219,6 +223,39 @@ def noisy_path(speaker: str, filename: Path, condition: dict, snr_level: str) ->
     return NOISY_DIR / NOISE_FOLDERS["gaussian"] / speaker / f"snr_{snr_level}" / filename
 
 
+def filtered_suffix(label: str, snr_level=None) -> str:
+    """Cache/output name part for one filtered condition, e.g. _filtered_clean or _filtered_<noise>_snr_10."""
+    return f"_filtered_{label}" + (f"_snr_{snr_level}" if snr_level else "")
+
+
+def filtered_jobs(original_rows: list[dict]) -> list[tuple]:
+    """(label, snr, rows) for the clean filtered recordings and for each real-noise category
+    (one job per noise file and SNR level). Only recordings whose filtered file exists are kept.
+    Each row keeps its original label; only the file path changes."""
+    jobs = []
+    clean = [{**r, "file": str(FILTERED_DIR / "clean" / r["speaker"] / Path(r["file"]).name)}
+             for r in original_rows]
+    clean = [r for r in clean if Path(r["file"]).is_file()]
+    if clean:
+        jobs.append(("clean", None, clean))
+
+    real_dir = FILTERED_DIR / "real"
+    stems = sorted({d.name for d in real_dir.glob("*/*") if d.is_dir()}) if real_dir.is_dir() else []
+    for stem in stems:
+        snr_levels = sorted({d.name.removeprefix("snr_") for d in real_dir.glob(f"*/{stem}/snr_*") if d.is_dir()})
+        for snr_level in snr_levels:
+            rows = []
+            for r in original_rows:
+                path = real_dir / r["speaker"] / stem / f"snr_{snr_level}" / Path(r["file"]).name
+                if path.is_file():
+                    rows.append({**r, "file": str(path)})
+            if rows:
+                jobs.append((short_label(stem), snr_level, rows))
+
+    print(f"Filtered conditions: {len(jobs)} (clean + real-noise categories x SNR)")
+    return jobs
+
+
 def make_noisy_rows(original_rows: list[dict], condition: dict, snr_level: str) -> list[dict]:
     """Point each human/tts row at its noisy copy for this noise condition and SNR level."""
     noisy_rows = []
@@ -290,6 +327,8 @@ def main() -> None:
                         help="only real noise files whose name contains this text (only with --noisy)")
     parser.add_argument("--dictionary", choices=["cmu", "lwazi", "both"], default="cmu",
                         help="which pronunciations count as correct (default: cmu)")
+    parser.add_argument("--filtered", action="store_true",
+                        help="evaluate only the filtered recordings in data/recordings_filtered/clean")
 
     args = parser.parse_args()
 
@@ -301,6 +340,8 @@ def main() -> None:
         raise ValueError("--noise-name selects real noise files; it cannot be used with --noise-type gaussian.")
     if args.oracle and args.noisy:
         raise ValueError("Oracle evaluation does not use noisy recordings.")
+    if args.filtered and (args.noisy or args.oracle):
+        raise ValueError("--filtered cannot be combined with --noisy or --oracle.")
 
     original_rows = [
         r for r in read_labels()
@@ -318,8 +359,10 @@ def main() -> None:
 
     # Work out what to evaluate: a list of (noise label, snr level, rows).
     jobs = []
-    if args.noisy:
-        snr = ["5", "10", "20"] if args.snr in (None, "all") else [args.snr]
+    if args.filtered:
+        jobs = filtered_jobs(original_rows)
+    elif args.noisy:
+        snr =["5", "10", "20"] if args.snr in (None, "all") else [args.snr]
         conditions = noise_conditions(args.noise_type, args.noise_name)
         if not conditions:
             print("No noise conditions found. Check data/recordings_noisy/ and your --noise-type / --noise-name.")
@@ -347,7 +390,10 @@ def main() -> None:
             else:
                 print(f"Evaluating {len(rows)} recordings")
 
-            cache_suffix = f"_noisy_{label}_snr_{snr_level}" if args.noisy else ""
+            if args.filtered:
+                cache_suffix = filtered_suffix(label, snr_level)
+            else:
+                cache_suffix = f"_noisy_{label}_snr_{snr_level}" if args.noisy else ""
             try:
                 heard_for = get_transcriptions(rows, key, args.refresh, cache_suffix)
             except FileNotFoundError as e:
@@ -419,6 +465,8 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
         tag += f"_{args.dictionary}"          # e.g. ..._lwazi  (cmu names stay unchanged)
     if args.noisy:
         tag += f"_noisy_{noise_label}_snr_{snr_level}"
+    if args.filtered:
+        tag += filtered_suffix(noise_label, snr_level)   # keeps filtered results apart from the normal ones
 
     RESULTS_DIR.mkdir(exist_ok=True)
     with (RESULTS_DIR / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
@@ -427,8 +475,8 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
         writer.writerows(results)
 
     title = f"{name} · source={args.source} · vowels={'strict' if args.strict else 'lenient'}"
-    if args.noisy:
-        title += f" · {noise_label} · SNR={snr_level} dB"
+    if args.noisy or args.filtered:
+        title += f" · {noise_label} · SNR={snr_level} dB" if snr_level else f" · {noise_label}"
 
     table = report(results, title)
 
