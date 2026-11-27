@@ -1402,3 +1402,59 @@ Some really important statistical stuff
 -> The Mantel-Haenzel twist: Add in strata, and then combine the risk ratios in a funky way to control for confounding variables. In my case, the confounding variable is number of syllables.
 -> Confidence Interval
 -> Bootstrap: How sensitive is our estimate to the particular sample we collected?
+
+Which experiments are comparable
+
+Every run shares the same tokenizer, speaker splits, data counts, batch size, and seed (42). What differs between folders is the step that changed:
+
+┌──────────────────────────────┬────────────────────────┬───────────────────────────────────┐
+│            Folder            │     Changed from       │          Comparable with          │
+│                              │      experiments/      │                                   │
+├──────────────────────────────┼────────────────────────┼───────────────────────────────────┤
+│                              │ Baseline: SSL 1000     │ Everything below, for the cells   │
+│ experiments/                 │ steps at LR 5e-5, CNN  │ that exist                        │
+│                              │ frozen, head LR 3e-4   │                                   │
+├──────────────────────────────┼────────────────────────┼───────────────────────────────────┤
+│                              │                        │ experiments/ base_head and        │
+│ experiments_hlr2e-3/         │ Head LR 2e-3 only      │ cpt_head rows, for a direct LR    │
+│                              │                        │ comparison                        │
+├──────────────────────────────┼────────────────────────┼───────────────────────────────────┤
+│                              │ SSL 300 steps at LR    │ Other gentle runs. Compare to     │
+│ experiments_gentle/          │ 1e-5, checkpoints      │ experiments/ cpt_head only,       │
+│                              │ every 100 steps        │ because the SSL recipe differs    │
+├──────────────────────────────┼────────────────────────┼───────────────────────────────────┤
+│ experiments_gentle_nofreeze/ │ Gentle SSL with CNN    │ experiments_gentle/ lv60 cpt_head │
+│                              │ unfrozen (lv60 only)   │  only, to isolate the CNN change  │
+├──────────────────────────────┼────────────────────────┼───────────────────────────────────┤
+│                              │ Head-only training (LR │                                   │
+│ gentle_ctc/                  │  2e-3) starting from   │ experiments_hlr2e-3/ cpt_head and │
+│                              │ the gentle SSL         │  experiments_gentle/              │
+│                              │ checkpoints            │                                   │
+├──────────────────────────────┼────────────────────────┼───────────────────────────────────┤
+│                              │ Full fine-tune         │                                   │
+│ gentle_full/                 │ starting from the      │ experiments/ cpt_full, but the    │
+│                              │ gentle step-300        │ starting weights differ           │
+│                              │ checkpoint             │                                   │
+└──────────────────────────────┴────────────────────────┴───────────────────────────────────┘
+
+Two rules follow from this. Compare runs that differ in one setting. And don't compare base_* runs with anything that uses CPT, because only the cpt_* runs use the SSL recipe at all.
+
+Where the head LR of 2e-3 appears
+
+It is set explicitly in these runs (the default is 3e-4):
+- All four runs in experiments_hlr2e-3/
+- Every gentle_ctc/ step (100, 200, 300)
+- gentle_ctc_nofreeze/
+- Optional runs in queue.sh and queue_final.sh
+
+Why it changed
+
+The reasons aren't written in the code, so this is my reading of report/findings.md:
+1. At 3e-4, the head learned very little. The lv60 base_head run scored 0.62, and the cpt_head runs were close to chance (about 3.7 is chance, and lv60 scored 4.14).
+2. The head is a new randomly initialised layer on top of the encoder, so a low LR may just leave it undertrained. The team tried 2e-3 to test this.
+3. It helped the base models: lv60 base_head went from 0.62 to 0.44, and mrrubino from 0.651 to 0.578. It helped lv60 cpt_head only a little (4.14 to 3.68), so the CPT problem is not only a head-LR problem.
+4. The gentle plan then used 2e-3 for its head-only runs, because it was the setting that worked best for the base models.
+
+★ Insight ─────────────────────────────────────
+Changing the head LR is a check on whether the head is undertrained, not on whether pretraining helps. A run that improves only with 2e-3 tells you the old head setting was too low. That is why experiments_hlr2e-3/ only has head runs: it is a learning-rate sweep, not a new pretraining test.
+─────────────────────────────────────────────────

@@ -4,7 +4,10 @@ and compare the checker's verdicts with the true labels.
 
     uv run python -m src.evaluate                      # wav2vec2 (lv60) on all recordings
     uv run python -m src.evaluate --model vitouphy     # another model (see src/models/__init__.py)
-    uv run python -m src.evaluate --model all          # every model, one after another
+    uv run python -m src.evaluate --model all          # every baseline model, one after another (not experiments)
+    uv run python -m src.evaluate --model exp          # every experiment model (only runs when asked for explicitly)
+    uv run python -m src.evaluate --model exp_mrrubino_base_head   # one experiment model
+    uv run python -m src.evaluate --model exp_gentle_lv60_cpt_head_s300   # one gentle-variant checkpoint
     uv run python -m src.evaluate --source tts         # synthetic recordings only
     uv run python -m src.evaluate --strict             # strict vowel matching
     uv run python -m src.evaluate --oracle             # no model: test the checker itself
@@ -50,8 +53,7 @@ from pathlib import Path
 from src.checker import check
 from src.error_types import ERROR_TYPES_BY_ID
 from src.labels import read_labels
-from src.models import MODELS, load_model
-from src.phonemes import word_syllables
+from src.models import BASELINE_MODELS, EXPERIMENT_MODELS, MODELS, load_model
 
 RESULTS_DIR = Path("results")
 CACHE_DIR = RESULTS_DIR / "transcriptions"
@@ -313,8 +315,9 @@ def print_summary(summary: list[dict], args) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", choices=["tts", "human", "nchlt", "all"], default="all")
-    parser.add_argument("--model", choices=[*MODELS, "all"], default="lv60",
-                        help="which model to score (default: lv60)")
+    parser.add_argument("--model", choices=[*MODELS, "all", "exp"], default="lv60",
+                        help="which model to score (default: lv60). 'all' = baseline models only; "
+                             "'exp' = all experiment models; or name one model")
     parser.add_argument("--strict", action="store_true", help="strict vowel matching")
     parser.add_argument("--oracle", action="store_true", help="use the planned sounds instead of a model")
     parser.add_argument("--refresh", action="store_true", help="re-run the model, ignoring the cache")
@@ -381,8 +384,9 @@ def main() -> None:
         print("\nNo recordings found to evaluate.")
         return
 
+    models_to_run = {"all": BASELINE_MODELS, "exp": EXPERIMENT_MODELS}.get(args.model, [args.model])
     summary = []
-    for key in (MODELS if args.model == "all" else [args.model]):
+    for key in models_to_run:
         for label, snr_level, rows in jobs:
 
             if args.noisy:
@@ -397,7 +401,7 @@ def main() -> None:
             try:
                 heard_for = get_transcriptions(rows, key, args.refresh, cache_suffix)
             except FileNotFoundError as e:
-                if args.model != "all":
+                if args.model not in ("all", "exp"):
                     raise
                 print(f"Skipping {key}: {e}")   # e.g. mrrubino_cont before it has been trained
                 break                           # no point retrying this model for the other conditions

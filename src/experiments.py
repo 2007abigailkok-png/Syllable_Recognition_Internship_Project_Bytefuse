@@ -72,6 +72,23 @@ N_VAL_SPEAKERS = 10
 SPLIT_SEED = 42
 EVAL_MASK_SEED = 1234  # SSL validation uses the same masks at every evaluation
 
+# Named recipes from the earlier queue scripts (queue_gentle.sh, queue_final.sh). Each one changes
+# only the settings listed, and writes to its own folder so it can't overwrite the original 8.
+#   gentle            SSL 300 steps at LR 1e-5, eval every 100, CNN frozen; CTC head LR 2e-3
+#   gentle_nofreeze   as gentle, but the CNN is NOT frozen during SSL
+#   hlr2e-3           original recipe, CTC head LR 2e-3 only
+# Run a whole variant with a shell loop, e.g.
+#   for m in lv60 mrrubino; do for c in base_head base_full cpt_head cpt_full; do
+#     uv run python -m src.experiments --model $m --condition $c --variant gentle; done; done
+VARIANTS = {
+    "default": {},
+    "gentle": {"ssl_steps": 300, "eval_every": 100, "ssl_lr": 1e-5, "freeze_cnn": True,
+               "ctc_lr_head": 2e-3, "out_root": Path("models/experiments_gentle")},
+    "gentle_nofreeze": {"ssl_steps": 300, "eval_every": 100, "ssl_lr": 1e-5, "freeze_cnn": False,
+                        "ctc_lr_head": 2e-3, "out_root": Path("models/experiments_gentle_nofreeze")},
+    "hlr2e-3": {"ctc_lr_head": 2e-3, "out_root": Path("models/experiments_hlr2e-3")},
+}
+
 
 def get_splits() -> dict:
     """Speaker lists, created once and then reused by every experiment."""
@@ -403,10 +420,26 @@ def run(args) -> None:
     print(f"Done -> {out_dir / 'final'}")
 
 
-def main() -> None:
+def apply_variant(args, parser: argparse.ArgumentParser) -> None:
+    """Fill in a named variant's settings. A value typed on the command line always wins, so a
+    variant can be tweaked (e.g. --ctc-steps 500 --variant gentle) without editing this file."""
+    if args.variant == "default":
+        return
+    defaults = {a.dest: a.default for a in parser._actions}
+    for key, value in VARIANTS[args.variant].items():
+        if key == "out_root":
+            if args.out_root == defaults["out_root"]:
+                args.out_root = value
+        elif getattr(args, key) == defaults[key]:
+            setattr(args, key, value)
+
+
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", required=True, choices=list(BASE_MODELS))
     p.add_argument("--condition", required=True, choices=list(CONDITIONS))
+    p.add_argument("--variant", default="default", choices=list(VARIANTS),
+                   help="named recipe from VARIANTS (default: the original 8 experiments)")
     p.add_argument("--out-root", type=Path, default=EXP_ROOT)
     p.add_argument("--ssl-steps", type=int, default=1000)
     p.add_argument("--ctc-steps", type=int, default=1500)
@@ -422,7 +455,14 @@ def main() -> None:
                    help="reuse this SSL checkpoint instead of running SSL (CPT conditions only)")
     p.add_argument("--freeze-cnn", action="store_true", help="freeze the CNN feature encoder during SSL")
     p.add_argument("--ssl-only", action="store_true", help="stop after the SSL stage (CPT conditions only)")
-    run(p.parse_args())
+    return p
+
+
+def main() -> None:
+    p = build_parser()
+    args = p.parse_args()
+    apply_variant(args, p)
+    run(args)
 
 
 if __name__ == "__main__":

@@ -59,17 +59,55 @@ MODELS = {
 }
 
 
-# The 8 controlled experiments from src/experiments.py: key exp_<model>_<condition>
-def _experiment(model: str, condition: str):
+# ---------- trained experiment checkpoints ----------
+# Every checkpoint trained by src/experiments.py and its variants, registered as
+# key -> (results name, checkpoint folder). All keys start with "exp_", so they are only
+# evaluated when asked for (--model exp, or one key by name).
+
+def _checkpoint(path: str, name: str):
     def load():
         from .experiment_phoneme import ExperimentPhoneme
-        return ExperimentPhoneme(model, condition)
+        return ExperimentPhoneme(path, name)
     return load
 
 
-for _model in ("mrrubino", "lv60"):
-    for _cond in ("base_head", "base_full", "cpt_head", "cpt_full"):
-        MODELS[f"exp_{_model}_{_cond}"] = (f"exp-{_model}-{_cond.replace('_', '-')}", _experiment(_model, _cond))
+def _register(key: str, name: str, path: str) -> None:
+    MODELS[key] = (name, _checkpoint(path, name))
+
+
+_BASES = ("mrrubino", "lv60")
+
+# 1. The original 8: exp_<model>_<condition>  (models/experiments/)
+for _m in _BASES:
+    for _c in ("base_head", "base_full", "cpt_head", "cpt_full"):
+        _register(f"exp_{_m}_{_c}", f"exp-{_m}-{_c.replace('_', '-')}", f"models/experiments/{_m}__{_c}/final")
+
+# 2. Higher head learning rate (2e-3), base and cpt_head: exp_hlr_<model>_<condition>
+for _m in _BASES:
+    for _c in ("base_head", "cpt_head"):
+        _register(f"exp_hlr_{_m}_{_c}", f"exp-hlr2e-3-{_m}-{_c.replace('_', '-')}",
+                  f"models/experiments_hlr2e-3/{_m}__{_c}/final")
+
+# 3. Gentle SSL (lr 1e-5, 300 steps, CNN frozen), head-only, at each saved SSL step:
+#    exp_gentle_<model>_cpt_head_s<step>   (models/gentle_ctc/step_<step>/)
+for _m in _BASES:
+    for _s in (100, 200, 300):
+        _register(f"exp_gentle_{_m}_cpt_head_s{_s}", f"exp-gentle-{_m}-cpt-head-s{_s}",
+                  f"models/gentle_ctc/step_{_s}/{_m}__cpt_head/final")
+
+# 4. Gentle SSL with the CNN NOT frozen (lv60 only): exp_gentle_nofreeze_lv60_cpt_head_s300
+_register("exp_gentle_nofreeze_lv60_cpt_head_s300", "exp-gentle-nofreeze-lv60-cpt-head-s300",
+          "models/gentle_ctc_nofreeze/step_300/lv60__cpt_head/final")
+
+# 5. Gentle SSL, then full fine-tune (step 300): exp_gentle_<model>_cpt_full_s300
+for _m in _BASES:
+    _register(f"exp_gentle_{_m}_cpt_full_s300", f"exp-gentle-{_m}-cpt-full-s300",
+              f"models/gentle_full/step_300/{_m}__cpt_full/final")
+
+# Experiment models are only run when asked for explicitly (--model exp or --model <exp key>),
+# never as part of --model all.
+EXPERIMENT_MODELS = [k for k in MODELS if k.startswith("exp_")]
+BASELINE_MODELS = [k for k in MODELS if k not in EXPERIMENT_MODELS]
 
 
 def load_model(key: str) -> PhonemeModel:

@@ -4,7 +4,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc-depth: 3
+    toc-depth: 4
 jupyter: python3
 execute:
   echo: true
@@ -446,10 +446,10 @@ def build_model_plot(model):
             ("Overall accuracy", [p["accuracy"] for p in per]),
         ], [BLUE, ORANGE, AQUA], xlabel="Share of syllables", legend=False)
         ax.set_title(title, loc="left", pad=8)
-    # one shared legend at the bottom, so it never collides with the second panel's title
+    # one shared legend at the top, so it never collides with the x-axis label "Share of syllables" of the second panel
     handles, names = axes[0].get_legend_handles_labels()
-    fig.legend(handles, names, frameon=False, ncol=3, loc="lower center")
-    fig.tight_layout(rect=(0, 0.05, 1, 1), h_pad=3)
+    fig.legend(handles, names, frameon=False, ncol=3, loc="upper center")
+    fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
     fig.savefig(FIG_DIR / model_fig_name(model), bbox_inches="tight")
     plt.close(fig)
 
@@ -1608,8 +1608,8 @@ def show_model(m):
     print(f"![]({(FIG_DIR / model_fig_name(m)).as_posix()})\n")
     print(table_for(files) + "\n")
 ```
-
-## allosaurus-eng
+## Baseline Models
+### allosaurus-eng
 
 ```{python}
 #| echo: false
@@ -1617,7 +1617,7 @@ def show_model(m):
 show_model("allosaurus-eng")
 ```
 
-## mrrubino_cont_pre
+### mrrubino_cont_pre
 
 ```{python}
 #| echo: false
@@ -1625,7 +1625,7 @@ show_model("allosaurus-eng")
 show_model("mrrubino_cont_pre")
 ```
 
-## wav2vec2-large-xlsr-53-l2-arctic-phoneme
+### wav2vec2-large-xlsr-53-l2-arctic-phoneme
 
 ```{python}
 #| echo: false
@@ -1633,7 +1633,7 @@ show_model("mrrubino_cont_pre")
 show_model("wav2vec2-large-xlsr-53-l2-arctic-phoneme")
 ```
 
-## wav2vec2-lv-60-espeak-cv-ft
+### wav2vec2-lv-60-espeak-cv-ft
 
 ```{python}
 #| echo: false
@@ -1641,7 +1641,7 @@ show_model("wav2vec2-large-xlsr-53-l2-arctic-phoneme")
 show_model("wav2vec2-lv-60-espeak-cv-ft")
 ```
 
-## wav2vec2-xls-r-300m-timit-phoneme
+### wav2vec2-xls-r-300m-timit-phoneme
 
 ```{python}
 #| echo: false
@@ -1649,7 +1649,7 @@ show_model("wav2vec2-lv-60-espeak-cv-ft")
 show_model("wav2vec2-xls-r-300m-timit-phoneme")
 ```
 
-## wav2vec2-xlsr-53-espeak-cv-ft
+### wav2vec2-xlsr-53-espeak-cv-ft
 
 ```{python}
 #| echo: false
@@ -1657,7 +1657,7 @@ show_model("wav2vec2-xls-r-300m-timit-phoneme")
 show_model("wav2vec2-xlsr-53-espeak-cv-ft")
 ```
 
-## whisper-base
+### whisper-base
 
 ```{python}
 #| echo: false
@@ -1665,7 +1665,20 @@ show_model("wav2vec2-xlsr-53-espeak-cv-ft")
 show_model("whisper-base")
 ```
 
-## exp-lv60-base-full
+## Continued Pre-Training Original Experiment Models
+
+The eight models below come from the continued pre-training experiment. Each one crosses a backbone (lv60 or mrrubino) with a condition: continued pre-training (CPT) or none, and full or head-only fine-tuning.
+The basic training metrics implemented for all are as follows:
+
+- SSL Steps: 1000
+- CTC Steps: 1500
+- Batch Size: 8
+- SSL Learning Rate: 5e-05
+- CTC Learning Rate Encoder: 3e-05
+- CRC Learning Rate Head: 0.0003
+- CNN not frozen during SSL
+
+### lv60, no CPT, full fine-tuning (`exp-lv60-base-full`)
 
 ```{python}
 #| echo: false
@@ -1673,7 +1686,7 @@ show_model("whisper-base")
 show_model("exp-lv60-base-full")
 ```
 
-## exp-lv60-base-head
+### lv60, no CPT, head-only fine-tuning (`exp-lv60-base-head`)
 
 ```{python}
 #| echo: false
@@ -1681,7 +1694,7 @@ show_model("exp-lv60-base-full")
 show_model("exp-lv60-base-head")
 ```
 
-## exp-lv60-cpt-full
+### lv60, CPT, full fine-tuning (`exp-lv60-cpt-full`)
 
 ```{python}
 #| echo: false
@@ -1689,7 +1702,7 @@ show_model("exp-lv60-base-head")
 show_model("exp-lv60-cpt-full")
 ```
 
-## exp-lv60-cpt-head
+### lv60, CPT, head-only fine-tuning (`exp-lv60-cpt-head`)
 
 ```{python}
 #| echo: false
@@ -1697,7 +1710,7 @@ show_model("exp-lv60-cpt-full")
 show_model("exp-lv60-cpt-head")
 ```
 
-## exp-mrrubino-base-full
+### mrrubino, no CPT, full fine-tuning (`exp-mrrubino-base-full`)
 
 ```{python}
 #| echo: false
@@ -1705,7 +1718,7 @@ show_model("exp-lv60-cpt-head")
 show_model("exp-mrrubino-base-full")
 ```
 
-## exp-mrrubino-base-head
+### mrrubino, no CPT, head-only fine-tuning (`exp-mrrubino-base-head`)
 
 ```{python}
 #| echo: false
@@ -1713,7 +1726,7 @@ show_model("exp-mrrubino-base-full")
 show_model("exp-mrrubino-base-head")
 ```
 
-## exp-mrrubino-cpt-full
+### mrrubino, CPT, full fine-tuning (`exp-mrrubino-cpt-full`)
 
 ```{python}
 #| echo: false
@@ -1721,12 +1734,128 @@ show_model("exp-mrrubino-base-head")
 show_model("exp-mrrubino-cpt-full")
 ```
 
-## exp-mrrubino-cpt-head
+### mrrubino, CPT, head-only fine-tuning (`exp-mrrubino-cpt-head`)
 
 ```{python}
 #| echo: false
 #| output: asis
 show_model("exp-mrrubino-cpt-head")
+```
+
+## Continued Pre-Training Modified Experiment Models
+
+### Higher head-only CTC Learning Rate
+
+The head learning rate is raised from 3e-4 to 2e-3 for head-only fine-tuning. The plot below compares the four models in this group against the lv60 and mrrubino baselines.
+
+#### lv60, no CPT, head-only fine-tuning, head lr 2e-3 (`exp-hlr2e-3-lv60-base-head`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-hlr2e-3-lv60-base-head")
+```
+
+#### lv60, CPT (aggressive, CNN not frozen), head-only fine-tuning at 2e-3 (`exp-hlr2e-3-lv60-cpt-head`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-hlr2e-3-lv60-cpt-head")
+```
+
+#### mrrubino, no CPT, head-only fine-tuning, head lr 2e-3 (`exp-hlr2e-3-mrrubino-base-head`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-hlr2e-3-mrrubino-base-head")
+```
+
+#### mrrubino, CPT (aggressive, CNN not frozen), head-only, head lr 2e-3 (`exp-hlr2e-3-mrrubino-cpt-head`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-hlr2e-3-mrrubino-cpt-head")
+```
+
+### Gentle CPT
+
+The gentle recipe uses learning rate 1e-5 for 300 steps with the CNN frozen. Head-only models are tested at CPT checkpoints 100, 200 and 300.
+
+#### lv60, CPT (gentle, CNN frozen), head-only, CPT checkpoint 100 (`exp-gentle-lv60-cpt-head-s100`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-lv60-cpt-head-s100")
+```
+
+#### lv60, CPT (gentle, CNN frozen), head-only, CPT checkpoint 200 (`exp-gentle-lv60-cpt-head-s200`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-lv60-cpt-head-s200")
+```
+
+#### lv60, CPT (gentle, CNN frozen), head-only, CPT checkpoint 300 (`exp-gentle-lv60-cpt-head-s300`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-lv60-cpt-head-s300")
+```
+
+#### lv60, CPT (gentle, CNN frozen), full fine-tuning, CPT checkpoint 300 (`exp-gentle-lv60-cpt-full-s300`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-lv60-cpt-full-s300")
+```
+
+#### mrrubino, CPT (gentle, CNN frozen), head-only, CPT checkpoint 100 (`exp-gentle-mrrubino-cpt-head-s100`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-mrrubino-cpt-head-s100")
+```
+
+#### mrrubino, CPT (gentle, CNN frozen), head-only, CPT checkpoint 200 (`exp-gentle-mrrubino-cpt-head-s200`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-mrrubino-cpt-head-s200")
+```
+
+#### mrrubino, CPT (gentle, CNN frozen), head-only, CPT checkpoint 300 (`exp-gentle-mrrubino-cpt-head-s300`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-mrrubino-cpt-head-s300")
+```
+
+#### mrrubino, CPT (gentle, CNN frozen), full fine-tuning, CPT checkpoint 300 (`exp-gentle-mrrubino-cpt-full-s300`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-mrrubino-cpt-full-s300")
+```
+
+### Non-Frozen CNN
+
+#### lv60, CPT (gentle, CNN not frozen), head-only, CPT checkpoint 300 (`exp-gentle-nofreeze-lv60-cpt-head-s300`)
+
+```{python}
+#| echo: false
+#| output: asis
+show_model("exp-gentle-nofreeze-lv60-cpt-head-s300")
 ```
 
 ```{python}
@@ -1835,25 +1964,165 @@ Each bar below sums the errors that each Wav2Vec2 model made across all recordin
 
 ## The Impact of Continued Pre-Training and Fine-Tuning Models
 
-We compared two phoneme-recognition models, mrrubino and lv60, with and without continued self-supervised pretraining (CPT) on unlabelled NCHLT audio. We crossed this with two fine-tuning conditions: training only the output layer ("head") or the whole encoder ("full"). With the same CTC recipe and speaker splits throughout, CPT behaved very differently on the two models. For mrrubino, CPT left full fine-tuning essentially unchanged (validation CTC loss 0.236 vs 0.247 without CPT) and head-only training worked (1.93). For lv60, the same CPT stage produced an encoder that neither condition could turn into a working recogniser: the loss stayed at 3.22 (full) and 3.68 to 4.14 (head), close to the 3.7 of a uniform guess over 40 outputs, while lv60 without CPT reached 0.44 to 0.62. The resulting models emit only blanks, so evaluation produced empty transcriptions.
+### Procedure
+To investigate the impact of continued pre-training and fine-tuning models, two phoneme-recognition models, mrrubino (`wav2vec2-large-xlsr-53-l2-arctic-phoneme`) and lv60 (`wav2vec2-lv-60-espeak-cv-ft
+`) were used. These models performed best during initial testing, and were therefore used in this comparison.
 
-This pattern isolates the CPT stage as the cause, since the same code, vocabulary and training recipe work for the other model and for lv60 without CPT. Layer-wise cosine similarity between the original and pretrained encoders showed large changes at the top layers for both models (layer 24: 0.60 for lv60, 0.51 for mrrubino), so the size of the drift does not by itself explain the difference. We therefore repeated CPT with a gentler recipe (learning rate 1e-5, 300 steps, frozen CNN) for both models. [Result to be added: whether lv60 recovers under the gentle recipe, and at which checkpoint.] We report both recipes, because the original failure is itself a finding about the sensitivity of fine-tuned encoders to continued pretraining.
+Two variables were investigated simoultanously:
 
-Final validation CTC loss, all cells
+- The presence of continued pretraining on unlabelled NCHILT audio
+- The extent of fine-tuning the CTC head (training only the output layer ("head") or the whole encoder ("full"))
 
-Lower is better, and about 3.7 means the model learned nothing. "Aggressive" is your original SSL recipe, "gentle" is the new one.
+To ensure a fair comparison, the following parameters were kept constant:
 
-	lv60	mrrubino
-base_head, lr 3e-4	0.62	0.651
-base_head, lr 2e-3	0.44	0.578
-base_full	0.277	0.247
-cpt_head, aggressive, 3e-4	4.14	1.93
-cpt_head, aggressive, 2e-3	3.68	not run
-cpt_head, gentle, 2e-3 (steps 100/200/300)	0.441 / 0.443 / 0.447	0.594 / 0.612 / 0.615
-cpt_full, aggressive	3.22	0.236
-cpt_full, gentle	pending	pending
+- SSL Steps: 1000
+- CTC Steps: 1500
+- Batch Size: 8
+- SSL Learning Rate: 5e-05 (referred to as aggressive CPT)
+- CTC Learning Rate Encoder: 3e-05
+- CRC Learning Rate Head: 0.0003
+- CNN not frozen during SSL
 
-On validation loss so far, continued pretraining on NCHLT has not helped any cell, and the best case is neutral. The one real full-model comparison, mrrubino cpt_full 0.236 vs base_full 0.247, is inside the noise. This is a legitimate result, but it is measured on 64 validation clips. Your test-speaker evaluation with evaluate.py is the more important measurement.
+This led to the output of eight models:
+
+- `exp-lv60-base-head`
+- `exp-lv60-base-full`
+- `exp-lv60-cpt-head`
+- `exp-lv60-cpt-full`
+- `exp-mrrubino-base-head`
+- `exp-mrrubino-base-full`
+- `exp-mrrubino-cpt-head`
+- `exp-mrrubino-cpt-full`
+
+However, this experiment led to an unexpected outcome. With the same CTC recipe and speaker splits throughout, CPT behaved very differently for the two models. For mrrubino, CPT left full fine-tuning essentially unchanged (validation CTC loss 0.236 vs 0.247 without CPT) and head-only training worked to some extent (head lr 2e-3: 1.40, head lr 3e-4: 1.93).
+
+For lv60, the same CPT stage produced an an encoder that neither condition could turn into a working recogniser. The loss stayed at 3.22 (full), 3.68 (head, lr 2e-3)  and 4.14 (head, lr 3e-4), close to the 3.7 uniform guess over 40 outputs, while lv60 without CPT reached 0.44 (head lr: 2e-3) to 0.62 (head lr: 3e-4). The resulting lv60 CPT models emit only blanks, so evaluation produced empty transcripts.
+
+This pattter isolates the CPT stage as the cause, since the same code, vocabulary and training recipe work for the other model and lv60 without CPT. Layer-wise cosine similarity between the original and pretrained encoders showed large changes to the top layers for both models (layer 24: 0.60 for lv60, 0.51 for mrrubino), so the size of the drift does not by itself explain the difference. I therefore repeated CPT with
+a gentler recipe (learing rate 1e-5, 300 steps, frozen CNN) for both models. Both results are reported below.
+
+**Variables investigated**:
+
+| Variable | Levels | Why it's tested |
+|---|---|---|
+| Backbone | lv60, mrrubino | Two pretrained models, to see whether CPT affects them differently. |
+| CPT | with / without | Tests whether pretraining on NCHLT audio helps. |
+| Fine-tuning scope | head-only / full | Tests how much of the network must adapt to the task. |
+| CPT recipe | aggressive (lr 5e-5, 1000 steps) / gentle (lr 1e-5, 300 steps) | Tests whether the CPT failure on lv60 came from updates that were too large. |
+| CNN during CPT | frozen / not frozen | Tests whether protecting the feature extractor prevents the collapse. |
+| Head learning rate | 3e-4 / 2e-3 | Tests whether head-only training was underfitting. |
+| CPT checkpoint | steps 100 / 200 / 300 | Tests whether the damage grows with more CPT steps. |
+| Baseline | mrrubino_cont_pre | The reference every graph is compared against. |
+
+
+**Models Produced**
+
+| Model | Backbone | Condition under test | Final validation CTC loss |
+|---|---|---|---|
+| `exp-lv60-base-full` | lv60 | No CPT, full fine-tuning | 0.277 |
+| `exp-lv60-base-head` | lv60 | No CPT, head-only fine-tuning (head lr 3e-4) | 0.623 |
+| `exp-lv60-cpt-full` | lv60 | CPT (aggressive), full fine-tuning | 3.219 |
+| `exp-lv60-cpt-head` | lv60 | CPT (aggressive), head-only fine-tuning (head lr 3e-4) | 4.143 |
+| `exp-mrrubino-base-full` | mrrubino | No CPT, full fine-tuning | 0.247 |
+| `exp-mrrubino-base-head` | mrrubino | No CPT, head-only fine-tuning (head lr 3e-4) | 0.651 |
+| `exp-mrrubino-cpt-full` | mrrubino | CPT (aggressive), full fine-tuning | 0.236 |
+| `exp-mrrubino-cpt-head` | mrrubino | CPT (aggressive), head-only fine-tuning (head lr 3e-4) | 1.932 |
+| `exp-hlr2e-3-lv60-base-head` | lv60 | No CPT, head-only, head lr 2e-3 | 0.440 |
+| `exp-hlr2e-3-lv60-cpt-head` | lv60 | CPT (aggressive), head-only, head lr 2e-3 | 3.677 |
+| `exp-hlr2e-3-mrrubino-base-head` | mrrubino | No CPT, head-only, head lr 2e-3 | 0.578 |
+| `exp-hlr2e-3-mrrubino-cpt-head` | mrrubino | CPT (aggressive), head-only, head lr 2e-3 | 1.398 |
+| `exp-gentle-lv60-cpt-full-s300` | lv60 | CPT (gentle, 300 steps), full fine-tuning | 0.276 |
+| `exp-gentle-mrrubino-cpt-full-s300` | mrrubino | CPT (gentle, 300 steps), full fine-tuning | 0.250 |
+| `exp-gentle-lv60-cpt-head-s100` / `-s200` / `-s300` | lv60 | CPT (gentle), head-only, CPT checkpoint 100 / 200 / 300 | 0.441 / 0.443 / 0.447 |
+| `exp-gentle-mrrubino-cpt-head-s100` / `-s200` / `-s300` | mrrubino | CPT (gentle), head-only, CPT checkpoint 100 / 200 / 300 | 0.594 / 0.612 / 0.615 |
+| `exp-gentle-nofreeze-lv60-cpt-head-s300` | lv60 | CPT (gentle, CNN not frozen), head-only, checkpoint 300 | 0.454 |
+
+Table: every model tested, the condition it evaluates, and its final validation CTC loss (lower is better).
+
+### Model performance in each Continued pre-training sub-experiment
+
+Each graph compares one sub-experiment's models against the lv60 and mrrubino models as baselines (lenient vowels, all speakers, no noise).
+
+```{python}
+#| label: cpt-comparison-plots
+#| echo: false
+#| output: asis
+BASELINE = ["wav2vec2-lv-60-espeak-cv-ft", "wav2vec2-large-xlsr-53-l2-arctic-phoneme"]
+CPT_GROUPS = [
+    ("full-aggressive", "Full fine-tuning: CPT (aggressive) vs no CPT",
+     ["exp-lv60-base-full", "exp-lv60-cpt-full", "exp-mrrubino-base-full", "exp-mrrubino-cpt-full"]),
+    ("head-aggressive", "Head-only fine-tuning: CPT (aggressive) vs no CPT",
+     ["exp-lv60-base-head", "exp-lv60-cpt-head", "exp-mrrubino-base-head", "exp-mrrubino-cpt-head"]),
+    ("head-lr-2e-3", "Head-only fine-tuning at head learning rate 2e-3",
+     ["exp-hlr2e-3-lv60-base-head", "exp-hlr2e-3-lv60-cpt-head",
+      "exp-hlr2e-3-mrrubino-base-head", "exp-hlr2e-3-mrrubino-cpt-head"]),
+    ("full-gentle", "Full fine-tuning: gentle CPT recipe vs no CPT",
+     ["exp-lv60-base-full", "exp-gentle-lv60-cpt-full-s300",
+      "exp-mrrubino-base-full", "exp-gentle-mrrubino-cpt-full-s300"]),
+    ("head-gentle", "Head-only fine-tuning: gentle CPT recipe (checkpoint 300) vs no CPT",
+     ["exp-hlr2e-3-lv60-base-head", "exp-gentle-lv60-cpt-head-s300",
+      "exp-hlr2e-3-mrrubino-base-head", "exp-gentle-mrrubino-cpt-head-s300"]),
+    ("cnn-freezing", "Gentle CPT on lv60: CNN frozen vs not frozen",
+     ["exp-gentle-lv60-cpt-head-s300", "exp-gentle-nofreeze-lv60-cpt-head-s300"]),
+]
+
+
+def cpt_group_plot(key, title, models):
+    names = BASELINE + models
+    scores = [(score(find(m)["rows"]) if find(m) else None) or EMPTY for m in names]
+    fig, ax = plt.subplots(figsize=(9, 0.6 * len(names) + 2))
+    hbars(ax, names, [
+        ("Catch rate", [s["catch"] for s in scores]),
+        ("False alarm rate", [s["false_alarm"] for s in scores]),
+        ("Overall accuracy", [s["accuracy"] for s in scores]),
+    ], [BLUE, ORANGE, AQUA], xlabel="Share of syllables", legend=True)
+    ax.set_title(title, loc="left")
+    name = f"cpt_{key}.png"
+    fig.savefig(FIG_DIR / name, bbox_inches="tight")
+    plt.close(fig)
+    print(f"![{title}]({(FIG_DIR / name).as_posix()})\n")
+
+
+for key, title, models in CPT_GROUPS:
+    cpt_group_plot(key, title, models)
+```
+
+### Impact of Pre-Training on Unlabelled NCHLT Data on Model Performace:
+
+### Impact of Fine-tuning Scope on Model Performance:
+- Full fine-tuning as opposed to head-only fine tuning appears to have had a greatly beneficial impact on model performance in the above plots.
+- When comparing agressive CPT, head-only fine-tuning models to aggressive CPT, full-fine-tuning models, I saw that exp-lv-60-base-full achived a 21% reduction in false positive rate, and a 14% increase in overall accuracy.
+- Similarly, exp-mrrubino-base-head and exp-mrrubino-cpt-head's accuracy increased by 14% and 37% and their false alarm rate decreased by 19% and 53% respectively.
+
+
+**TODO**: Have a look at lv when the higher lr models have finished running
+
+### Impact of a Higher Head Learning Rate on Model Performance:
+- Increasing the head learning rate from 3e-4 to 2e-3 seemed to benefit model performance for both the mrrubino model and the lv60 model.
+- For exp-lv-60-base-head, exp-mrrubino-base-head and exp-mrrubino-cpt-head, the increase in learning rate led to improvements in both overall accuracy and false alarm rate.
+- For exp-mrrubino-cpt-head in particular, increasing the learning rate led to a reduction in false alarm rate from 83% to 70% and improvement in accuracy from 39% to 48%.
+- This suggests that the original learning rate fo 3e-4 was not optimised, and the 2e-3 learning rate may be more suited to the models.
+
+### Impact of Freezing CNN on Model Performance:
+- When comparing exp-gentle-lv60-cpt-head-s300 to exp-gentle-nofreeze-lv60-cpt-head-s300, the model with the frozen CNN performed slighly better (accuracy of 70%, false alarm rate of 38%, in comparison to accuracy of 69% and false alram rate of 40%).
+- This may imply that it is better to freeze the CNN during pre-training in the case of the lv60 model.
+
+### Impact of Agressive vs Gentle CPT on Model Performance:
+- In the investigation, gentle CPT seemed to outperform Aggressive CPT on both models.
+- The limited size of the NCHLT dataset (only around 62897 unlabelled recordings used), may have led to the breakdown of underlying representions in the model Transformer.
+- This may explain the drastic improvement in models like exp-lv60-cpt-head, which had a validation loss of 4.14 after agressive CPT, but 0.447 after 300 gentle SSL steps.
+- That being said, the validation loss of both exp-gentle-lv60-cpt-head and exp-gentle-mrrubino-cpt-head increased slightly from 100 to 200 to 300 steps of CPT. **TODO, check whether this applies to all models? Is CPT really that great?
+
+### CPT checkpoint analysis during Pre-Training:
+ASK CLAUDE: INSERT A GRAPH SHOWING MODEL PERFORMANCE AT THE DIFFERENT CHECKPOINTS HERE
+
+### Possible Hypotheses for increased Sensitivity to CPT in lv60
+- **Different pre-training datasets**:\
+The mrrubino model was pre-trained on data from 53 languages, while the lv60 model was pre-trained on English data from the Libri-Light Dataset.\
+This broader pre-training lead to the mrrubino model to be less sensitive to CPT using South African accent data from the NCHLT dataset.
+- **lv60 a Slower Learner**:\
+Even without CPT, the lv60 seems to be slower to leave the plateau, so may be more likely to get stuck after being perturbed. When training lv60-base-full, the validation loss was 3.44 after 200 CTC steps, in comparison to murribino-base-full's validation loss of 0.94 after 200 steps.
+
 
 
 ## Impact of Word Length on Model Performance
