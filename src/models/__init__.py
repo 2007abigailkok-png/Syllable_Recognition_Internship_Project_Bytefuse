@@ -82,9 +82,9 @@ for _m in _BASES:
     for _c in ("base_head", "base_full", "cpt_head", "cpt_full"):
         _register(f"exp_{_m}_{_c}", f"exp-{_m}-{_c.replace('_', '-')}", f"models/experiments/{_m}__{_c}/final")
 
-# 2. Higher head learning rate (2e-3), base and cpt_head: exp_hlr_<model>_<condition>
+# 2. Higher head learning rate (2e-3), base and cpt, head-only and full: exp_hlr_<model>_<condition>
 for _m in _BASES:
-    for _c in ("base_head", "cpt_head"):
+    for _c in ("base_head", "cpt_head", "base_full", "cpt_full"):
         _register(f"exp_hlr_{_m}_{_c}", f"exp-hlr2e-3-{_m}-{_c.replace('_', '-')}",
                   f"models/experiments_hlr2e-3/{_m}__{_c}/final")
 
@@ -95,14 +95,21 @@ for _m in _BASES:
         _register(f"exp_gentle_{_m}_cpt_head_s{_s}", f"exp-gentle-{_m}-cpt-head-s{_s}",
                   f"models/gentle_ctc/step_{_s}/{_m}__cpt_head/final")
 
-# 4. Gentle SSL with the CNN NOT frozen (lv60 only): exp_gentle_nofreeze_lv60_cpt_head_s300
-_register("exp_gentle_nofreeze_lv60_cpt_head_s300", "exp-gentle-nofreeze-lv60-cpt-head-s300",
-          "models/gentle_ctc_nofreeze/step_300/lv60__cpt_head/final")
+# 4. Gentle SSL with the CNN NOT frozen, head-only: exp_gentle_nofreeze_<model>_cpt_head_s300
+for _m in _BASES:
+    _register(f"exp_gentle_nofreeze_{_m}_cpt_head_s300", f"exp-gentle-nofreeze-{_m}-cpt-head-s300",
+              f"models/gentle_ctc_nofreeze/step_300/{_m}__cpt_head/final")
 
 # 5. Gentle SSL, then full fine-tune (step 300): exp_gentle_<model>_cpt_full_s300
 for _m in _BASES:
     _register(f"exp_gentle_{_m}_cpt_full_s300", f"exp-gentle-{_m}-cpt-full-s300",
               f"models/gentle_full/step_300/{_m}__cpt_full/final")
+
+# 6. Gentle SSL with the CNN NOT frozen, then full fine-tune (step 300):
+#    exp_gentle_nofreeze_<model>_cpt_full_s300
+for _m in _BASES:
+    _register(f"exp_gentle_nofreeze_{_m}_cpt_full_s300", f"exp-gentle-nofreeze-{_m}-cpt-full-s300",
+              f"models/gentle_full_nofreeze/step_300/{_m}__cpt_full/final")
 
 # Experiment models are only run when asked for explicitly (--model exp or --model <exp key>),
 # never as part of --model all.

@@ -254,6 +254,18 @@ def filtered_jobs(original_rows: list[dict]) -> list[tuple]:
             if rows:
                 jobs.append((short_label(stem), snr_level, rows))
 
+    gauss_dir = FILTERED_DIR / "gaussian"   # change to "guassian" if that's how the folder is spelled
+    if gauss_dir.is_dir():
+        snr_levels = sorted({d.name.removeprefix("snr_") for d in gauss_dir.glob("*/snr_*") if d.is_dir()})
+        for snr_level in snr_levels:
+            rows = []
+            for r in original_rows:
+                path = gauss_dir / r["speaker"] / f"snr_{snr_level}" / Path(r["file"]).name
+                if path.is_file():
+                    rows.append({**r, "file": str(path)})
+            if rows:
+                jobs.append(("gaussian", snr_level, rows))
+
     print(f"Filtered conditions: {len(jobs)} (clean + real-noise categories x SNR)")
     return jobs
 
@@ -337,8 +349,8 @@ def main() -> None:
 
     if args.snr is not None and not args.noisy:
         raise ValueError("Cannot evaluate SNR for non-noisy recordings.")
-    if (args.noise_type != "all" or args.noise_name) and not args.noisy:
-        raise ValueError("--noise-type and --noise-name only apply together with --noisy.")
+    if (args.noise_type != "all" or args.noise_name) and not (args.noisy or args.filtered):
+        raise ValueError("--noise-type and --noise-name only apply together with --noisy or --filtered.")
     if args.noise_name and args.noise_type == "gaussian":
         raise ValueError("--noise-name selects real noise files; it cannot be used with --noise-type gaussian.")
     if args.oracle and args.noisy:
@@ -364,6 +376,8 @@ def main() -> None:
     jobs = []
     if args.filtered:
         jobs = filtered_jobs(original_rows)
+    if args.noise_type == "gaussian":
+        jobs = [j for j in jobs if j[0] == "gaussian"]
     elif args.noisy:
         snr =["5", "10", "20"] if args.snr in (None, "all") else [args.snr]
         conditions = noise_conditions(args.noise_type, args.noise_name)

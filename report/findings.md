@@ -1458,3 +1458,17 @@ The reasons aren't written in the code, so this is my reading of report/findings
 ★ Insight ─────────────────────────────────────
 Changing the head LR is a check on whether the head is undertrained, not on whether pretraining helps. A run that improves only with 2e-3 tells you the old head setting was too low. That is why experiments_hlr2e-3/ only has head runs: it is a learning-rate sweep, not a new pretraining test.
 ─────────────────────────────────────────────────
+
+Report to-do list
+Progress
+
+0/8
+
+[ ] Finish the CPT analysis: compare the models, learning rates and checkpoints. Remove all TODOs and Claude instructions.
+[ ] Add the missing CPT performance graph(s).
+[ ] Complete the phoneme-error analysis: error positions, surrounding phonemes and model differences.
+[ ] Finish the noise analysis, including the effect of noise level and filtering.
+[ ] Tighten the word-length, accent and dictionary discussions. Be careful not to overstate findings from small samples.
+[ ] Write a proper conclusion summarising the main findings and recommendations for ByteFuse.
+[ ] Proofread the entire report: spelling, grammar, model names, headings and references.
+[ ] Render the final Quarto report and check every figure, caption, citation and page layout.

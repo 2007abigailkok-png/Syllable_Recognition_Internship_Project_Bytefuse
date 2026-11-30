@@ -1,0 +1,1507 @@
+file,heard
+data/recordings/tts_tessa/cat_00_take1.wav,k æ t
+data/recordings/tts_tessa/cat_01_take1.wav,k ɑ
+data/recordings/tts_tessa/cat_02_take1.wav,k ʌ k
+data/recordings/tts_tessa/dog_00_take1.wav,d ɑ ɡ
+data/recordings/tts_tessa/dog_01_take1.wav,d u m
+data/recordings/tts_tessa/dog_02_take1.wav,ɡ l ɑ b
+data/recordings/tts_tessa/up_00_take1.wav,ʌ p
+data/recordings/tts_tessa/up_01_take1.wav,a
+data/recordings/tts_tessa/up_02_take1.wav,h ʌ m p
+data/recordings/tts_tessa/run_00_take1.wav,ɹ ʌ n
+data/recordings/tts_tessa/run_01_take1.wav,n ʌ n
+data/recordings/tts_tessa/run_02_take1.wav,ɹ æ n
+data/recordings/tts_tessa/tab_00_take1.wav,ʃ a n
+data/recordings/tts_tessa/tab_01_take1.wav,k æ m
+data/recordings/tts_tessa/tab_02_take1.wav,ʃ ɑ m
+data/recordings/tts_tessa/sip_00_take1.wav,s ɪ m p
+data/recordings/tts_tessa/sip_01_take1.wav,t ʃ ɹ ɪ m p
+data/recordings/tts_tessa/sip_02_take1.wav,s i p
+data/recordings/tts_tessa/lit_00_take1.wav,l ɪ t
+data/recordings/tts_tessa/lit_01_take1.wav,l ɪ k
+data/recordings/tts_tessa/lit_02_take1.wav,l i t
+data/recordings/tts_tessa/thin_00_take1.wav,f ɪ n
+data/recordings/tts_tessa/thin_01_take1.wav,tʃ ɪ n
+data/recordings/tts_tessa/bath_00_take1.wav,b ɑ θ
+data/recordings/tts_tessa/bath_01_take1.wav,b æ tʃ
+data/recordings/tts_tessa/ear_00_take1.wav,ɡ l ɪ
+data/recordings/tts_tessa/ear_01_take1.wav,ɛ
+data/recordings/tts_tessa/speech_00_take1.wav,s p i tʃ
+data/recordings/tts_tessa/speech_01_take1.wav,p i tʃ
+data/recordings/tts_tessa/speech_02_take1.wav,s i dʒ
+data/recordings/tts_tessa/plant_00_take1.wav,p l æ n t
+data/recordings/tts_tessa/plant_01_take1.wav,p l æ n t
+data/recordings/tts_tessa/plant_02_take1.wav,p l æ t
+data/recordings/tts_tessa/make_00_take1.wav,n eɪ k
+data/recordings/tts_tessa/make_01_take1.wav,n eɪ
+data/recordings/tts_tessa/leave_00_take1.wav,l i v
+data/recordings/tts_tessa/leave_01_take1.wav,l i
+data/recordings/tts_tessa/leave_02_take1.wav,l ɪ v
+data/recordings/tts_tessa/chief_00_take1.wav,tʃ i f
+data/recordings/tts_tessa/chief_01_take1.wav,tʃ i
+data/recordings/tts_tessa/stuff_00_take1.wav,s t ʌ f
+data/recordings/tts_tessa/stuff_01_take1.wav,t ʌ f
+data/recordings/tts_tessa/stuff_02_take1.wav,s ʌ f
+data/recordings/tts_tessa/nice_00_take1.wav,n a s
+data/recordings/tts_tessa/nice_01_take1.wav,n ɪ dʒ
+data/recordings/tts_tessa/nice_02_take1.wav,n a
+data/recordings/tts_tessa/any_00_take1.wav,ɛ n i
+data/recordings/tts_tessa/any_01_take1.wav,ʌ n i
+data/recordings/tts_tessa/very_00_take1.wav,v ɛ ɹ i
+data/recordings/tts_tessa/very_01_take1.wav,v i ɹ i
+data/recordings/tts_tessa/parrot_00_take1.wav,p aɪ ɹ ʌ t
+data/recordings/tts_tessa/parrot_01_take1.wav,p ɛ ɹ ɑ t
+data/recordings/tts_tessa/parrot_02_take1.wav,p ɑ m ɚ
+data/recordings/tts_tessa/monkey_00_take1.wav,m ʌ ŋ k i
+data/recordings/tts_tessa/monkey_01_take1.wav,m ʌ ŋ k e
+data/recordings/tts_tessa/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings/tts_tessa/tiger_01_take1.wav,t aɪ ɡ ɚ
+data/recordings/tts_tessa/apple_00_take1.wav,æ p ʌ l
+data/recordings/tts_tessa/apple_01_take1.wav,ʌ p a
+data/recordings/tts_tessa/pizza_00_take1.wav,p i t s ɚ
+data/recordings/tts_tessa/pizza_01_take1.wav,p ɪ tʃ ɚ
+data/recordings/tts_tessa/rabbit_00_take1.wav,ɹ æ b ɪ d
+data/recordings/tts_tessa/rabbit_01_take1.wav,ɹ æ b a
+data/recordings/tts_tessa/rabbit_02_take1.wav,ɹ æ θ b ɪ t
+data/recordings/tts_tessa/trouser_00_take1.wav,t ɹ a z ɚ
+data/recordings/tts_tessa/trouser_01_take1.wav,tʃ a l z ɚ
+data/recordings/tts_tessa/trouser_02_take1.wav,p ɹ a z ɚ
+data/recordings/tts_tessa/laptop_00_take1.wav,l æ p t ɹ ɑ p
+data/recordings/tts_tessa/laptop_01_take1.wav,l æ k tʃ oʊ
+data/recordings/tts_tessa/laptop_02_take1.wav,n æ p k ɑ p
+data/recordings/tts_tessa/pencil_00_take1.wav,p ɛ n s ʌ l
+data/recordings/tts_tessa/pencil_01_take1.wav,p ɛ n tʃ ʌ l
+data/recordings/tts_tessa/pencil_02_take1.wav,m ɛ n t ʌ l
+data/recordings/tts_tessa/pencil_03_take1.wav,p ɛ n d s i ʌ l
+data/recordings/tts_tessa/granny_00_take1.wav,ɡ ɹ æ n i
+data/recordings/tts_tessa/granny_01_take1.wav,ɡ ʌ n i
+data/recordings/tts_tessa/granny_02_take1.wav,n ʌ n i
+data/recordings/tts_tessa/earring_00_take1.wav,ɛ ɹ ɪ ŋ
+data/recordings/tts_tessa/earring_01_take1.wav,i ɹ i
+data/recordings/tts_tessa/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/tts_tessa/english_01_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/tts_tessa/english_02_take1.wav,ɪ ŋ ɡ l ɪ t ʃ
+data/recordings/tts_tessa/difficult_00_take1.wav,d ɪ f ɪ k ʌ l t
+data/recordings/tts_tessa/difficult_01_take1.wav,d ɪ f ɪ k ʌ l
+data/recordings/tts_tessa/difficult_02_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/tts_tessa/difficult_03_take1.wav,dʒ ɪ f ɪ k ʌ l t
+data/recordings/tts_tessa/celebrate_00_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/tts_tessa/celebrate_01_take1.wav,s ɛ l ʌ b ʌ t
+data/recordings/tts_tessa/celebrate_02_take1.wav,s ɛ l ʌ b ɹ ʌ t
+data/recordings/tts_tessa/kangaroo_00_take1.wav,k æ ŋ ɡ ɚ ɹ u
+data/recordings/tts_tessa/kangaroo_01_take1.wav,k ʌ n ɡ ɹ u m
+data/recordings/tts_tessa/tomato_00_take1.wav,t ʌ m ɑ ɹ tʃ oʊ
+data/recordings/tts_tessa/tomato_01_take1.wav,m ɑ tʃ oʊ
+data/recordings/tts_tessa/tomato_02_take1.wav,k ɚ m æ tʃ oʊ
+data/recordings/tts_tessa/tomato_03_take1.wav,n o m æ t oʊ
+data/recordings/tts_tessa/dinosaur_00_take1.wav,d aɪ n ʌ s ɔ ɹ
+data/recordings/tts_tessa/dinosaur_01_take1.wav,n ɪ n ʌ s ɔ ɹ
+data/recordings/tts_tessa/dinosaur_02_take1.wav,dʒ ɛ n ʌ s ɔ ɹ
+data/recordings/tts_tessa/potato_00_take1.wav,k ɹ ʌ t eɪ t oʊ
+data/recordings/tts_tessa/potato_01_take1.wav,ʃ eɪ t oʊ
+data/recordings/tts_tessa/potato_02_take1.wav,h o t eɪ t oʊ
+data/recordings/tts_tessa/potato_03_take1.wav,h o k ʌ l tʃ oʊ
+data/recordings/tts_tessa/alphabet_00_take1.wav,æ l f ʌ b ɛ t
+data/recordings/tts_tessa/alphabet_01_take1.wav,aɪ l f eɪ b ɪ t
+data/recordings/tts_tessa/alphabet_02_take1.wav,æ ŋ ʌ l f e ɡ
+data/recordings/tts_tessa/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/tts_tessa/animal_01_take1.wav,ʌ n h aɪ m ɑ d ʌ l
+data/recordings/tts_tessa/animal_02_take1.wav,æ n j ʌ m ʌ n
+data/recordings/tts_tessa/animal_03_take1.wav,æ n j ʌ l
+data/recordings/tts_tessa/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_tessa/elephant_01_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_tessa/elephant_02_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_tessa/banana_00_take1.wav,b ʌ n ɑ n ʌ
+data/recordings/tts_tessa/banana_01_take1.wav,n æ n ʌ
+data/recordings/tts_tessa/banana_02_take1.wav,m a n t j ɑ n ɚ
+data/recordings/tts_tessa/banana_03_take1.wav,b ɑ n ʌ n ɑ
+data/recordings/tts_tessa/butterfly_00_take1.wav,b æ tʃ ɚ f l aɪ
+data/recordings/tts_tessa/butterfly_01_take1.wav,b æ tʃ ʌ f i
+data/recordings/tts_tessa/butterfly_02_take1.wav,b ʌ t f l aɪ
+data/recordings/tts_tessa/caterpillar_00_take1.wav,k æ tʃ ʌ p ɪ n oʊ
+data/recordings/tts_tessa/caterpillar_01_take1.wav,k ʌ n k ɚ p j ʌ l ɚ
+data/recordings/tts_tessa/caterpillar_02_take1.wav,k æ tʃ p ɪ l o
+data/recordings/tts_tessa/watermelon_00_take1.wav,w ɔ t ɚ m ɛ l ʌ n
+data/recordings/tts_tessa/watermelon_01_take1.wav,w ɑ m ʌ l ʌ n
+data/recordings/tts_tessa/watermelon_02_take1.wav,w ɪ l n o m ɪ l ʌ n
+data/recordings/tts_tessa/helicopter_00_take1.wav,h o l i k ɑ p tʃ ɚ
+data/recordings/tts_tessa/helicopter_01_take1.wav,h ɛ l k ɑ p t ɚ
+data/recordings/tts_tessa/helicopter_02_take1.wav,h o l ɪ k ʌ tʃ ɚ
+data/recordings/tts_tessa/alligator_00_take1.wav,æ l ʌ ɡ eɪ t ɚ
+data/recordings/tts_tessa/alligator_01_take1.wav,æ ɡ ʌ l ɡ eɪ tɚ
+data/recordings/tts_tessa/alligator_02_take1.wav,æ l ʌ ɡ ʌ k ɚ
+data/recordings/tts_tessa/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/tts_tessa/television_01_take1.wav,t ɪ l v ɪ ʒ ʌ n
+data/recordings/tts_tessa/television_02_take1.wav,t ʌ l ɛ v ʌ dʒ ʌ n
+data/recordings/tts_tessa/television_03_take1.wav,n eɪ l ʌ v ɪ ʒ ʌ n
+data/recordings/tts_tessa/avocado_00_take1.wav,æ v oʊ k ɑ ŋ d oʊ
+data/recordings/tts_tessa/avocado_01_take1.wav,æ v k æ d oʊ
+data/recordings/tts_tessa/avocado_02_take1.wav,æ v ʌ k æ ɡ oʊ
+data/recordings/tts_tessa/macaroni_00_take1.wav,m æ k ɚ oʊ n i
+data/recordings/tts_tessa/macaroni_01_take1.wav,m ʌ k ɹ oʊ n i
+data/recordings/tts_daniel/cat_00_take1.wav,k æ t
+data/recordings/tts_daniel/cat_01_take1.wav,k
+data/recordings/tts_daniel/cat_02_take1.wav,p æ k
+data/recordings/tts_daniel/dog_00_take1.wav,d ɑ m
+data/recordings/tts_daniel/dog_01_take1.wav,d u m
+data/recordings/tts_daniel/dog_02_take1.wav,ɡ ɑ n
+data/recordings/tts_daniel/up_00_take1.wav,ʌ p
+data/recordings/tts_daniel/up_01_take1.wav,ʌ
+data/recordings/tts_daniel/up_02_take1.wav,h u
+data/recordings/tts_daniel/run_00_take1.wav,ɹ ʌ n
+data/recordings/tts_daniel/run_01_take1.wav,n ʌ n
+data/recordings/tts_daniel/run_02_take1.wav,ɹ a
+data/recordings/tts_daniel/tab_00_take1.wav,t a m
+data/recordings/tts_daniel/tab_01_take1.wav,k æ n
+data/recordings/tts_daniel/tab_02_take1.wav,t ɑ
+data/recordings/tts_daniel/sip_00_take1.wav,s ɛ t
+data/recordings/tts_daniel/sip_01_take1.wav,tʃ ɛ
+data/recordings/tts_daniel/sip_02_take1.wav,s i
+data/recordings/tts_daniel/lit_00_take1.wav,l ɛ t
+data/recordings/tts_daniel/lit_01_take1.wav,l æ k
+data/recordings/tts_daniel/lit_02_take1.wav,l i d
+data/recordings/tts_daniel/thin_00_take1.wav,θ ɛ m
+data/recordings/tts_daniel/thin_01_take1.wav,tʃ ɪ n
+data/recordings/tts_daniel/bath_00_take1.wav,b æ θ
+data/recordings/tts_daniel/bath_01_take1.wav,b æ dʒ
+data/recordings/tts_daniel/ear_00_take1.wav,ɛ ɹ
+data/recordings/tts_daniel/ear_01_take1.wav,h ɚ
+data/recordings/tts_daniel/speech_00_take1.wav,s p i t
+data/recordings/tts_daniel/speech_01_take1.wav,p i tʃ
+data/recordings/tts_daniel/speech_02_take1.wav,s i dʒ
+data/recordings/tts_daniel/plant_00_take1.wav,p l æ n d
+data/recordings/tts_daniel/plant_01_take1.wav,p aʊ n d
+data/recordings/tts_daniel/plant_02_take1.wav,p l æ n t
+data/recordings/tts_daniel/make_00_take1.wav,m e ʊ t
+data/recordings/tts_daniel/make_01_take1.wav,m ɛ ɹ i
+data/recordings/tts_daniel/leave_00_take1.wav,l i v
+data/recordings/tts_daniel/leave_01_take1.wav,l i
+data/recordings/tts_daniel/leave_02_take1.wav,l ɪ m
+data/recordings/tts_daniel/chief_00_take1.wav,tʃ i f
+data/recordings/tts_daniel/chief_01_take1.wav,tʃ i
+data/recordings/tts_daniel/stuff_00_take1.wav,s t ʌ f
+data/recordings/tts_daniel/stuff_01_take1.wav,t ʌ f
+data/recordings/tts_daniel/stuff_02_take1.wav,s ʌ f
+data/recordings/tts_daniel/nice_00_take1.wav,n a ʌ s
+data/recordings/tts_daniel/nice_01_take1.wav,n ɛ tʃ
+data/recordings/tts_daniel/nice_02_take1.wav,n a
+data/recordings/tts_daniel/any_00_take1.wav,æ n i
+data/recordings/tts_daniel/any_01_take1.wav,æ ŋ i
+data/recordings/tts_daniel/very_00_take1.wav,v ɛ ɹ i
+data/recordings/tts_daniel/very_01_take1.wav,l i ɹ i
+data/recordings/tts_daniel/parrot_00_take1.wav,p aɪ ɹ ʌ t
+data/recordings/tts_daniel/parrot_01_take1.wav,p ɛ ɹ o l t
+data/recordings/tts_daniel/parrot_02_take1.wav,h ɑ o
+data/recordings/tts_daniel/monkey_00_take1.wav,m ʌ ŋ ɡ l i
+data/recordings/tts_daniel/monkey_01_take1.wav,m ʌ ŋ k ɛ l
+data/recordings/tts_daniel/tiger_00_take1.wav,s aɪ ɡ ɚ
+data/recordings/tts_daniel/tiger_01_take1.wav,p aɪ ɡ ɚ
+data/recordings/tts_daniel/apple_00_take1.wav,æ p ʌ l
+data/recordings/tts_daniel/apple_01_take1.wav,ʌ p a
+data/recordings/tts_daniel/pizza_00_take1.wav,p i t s ɚ
+data/recordings/tts_daniel/pizza_01_take1.wav,h ɛ tʃ ʌ
+data/recordings/tts_daniel/rabbit_00_take1.wav,ɹ ɑ b ɚ t
+data/recordings/tts_daniel/rabbit_01_take1.wav,ɹ æ b a
+data/recordings/tts_daniel/rabbit_02_take1.wav,ɹ æ b b ɛ t
+data/recordings/tts_daniel/trouser_00_take1.wav,f ɹ a n z ɚ
+data/recordings/tts_daniel/trouser_01_take1.wav,t a n z ɚ
+data/recordings/tts_daniel/trouser_02_take1.wav,ɡ ɹ a z ɚ
+data/recordings/tts_daniel/laptop_00_take1.wav,l æ p t ɑ k
+data/recordings/tts_daniel/laptop_01_take1.wav,l æ p oʊ
+data/recordings/tts_daniel/laptop_02_take1.wav,l æ p k ɑ k
+data/recordings/tts_daniel/pencil_00_take1.wav,p ɛ n s ʌ l
+data/recordings/tts_daniel/pencil_01_take1.wav,p æ n t ʃ ʌ l
+data/recordings/tts_daniel/pencil_02_take1.wav,m æ n s ʌ l
+data/recordings/tts_daniel/pencil_03_take1.wav,p æ n s ɛ l
+data/recordings/tts_daniel/granny_00_take1.wav,ɡ ɹ æ n i
+data/recordings/tts_daniel/granny_01_take1.wav,ɡ ʌ n i
+data/recordings/tts_daniel/granny_02_take1.wav,n ʌ n i
+data/recordings/tts_daniel/earring_00_take1.wav,ɛ ɹ ɪ ŋ
+data/recordings/tts_daniel/earring_01_take1.wav,ɪ ɡ ɹ i
+data/recordings/tts_daniel/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/tts_daniel/english_01_take1.wav,æ ŋ ɡ ɪ ʃ
+data/recordings/tts_daniel/english_02_take1.wav,ɪ ŋ ɡ l ɪʃ
+data/recordings/tts_daniel/difficult_00_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/tts_daniel/difficult_01_take1.wav,d ɪ f ɪ k ʌ l
+data/recordings/tts_daniel/difficult_02_take1.wav,d ɪ f k aɪ l d
+data/recordings/tts_daniel/difficult_03_take1.wav,dʒ ɛ f ʌ k a l d
+data/recordings/tts_daniel/celebrate_00_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/tts_daniel/celebrate_01_take1.wav,s ɛ l ʌ b ʌ t
+data/recordings/tts_daniel/celebrate_02_take1.wav,s ɛ l ʌ b ɚ ɹ eɪ t
+data/recordings/tts_daniel/kangaroo_00_take1.wav,k æ n ɡ ɚ ɹ u
+data/recordings/tts_daniel/kangaroo_01_take1.wav,k æ n ɡ ɹ u
+data/recordings/tts_daniel/tomato_00_take1.wav,t ʌ m ɑ t oʊ
+data/recordings/tts_daniel/tomato_01_take1.wav,m ɑ t oʊ
+data/recordings/tts_daniel/tomato_02_take1.wav,k ʌ m æ t oʊ
+data/recordings/tts_daniel/tomato_03_take1.wav,n o m æ t oʊ
+data/recordings/tts_daniel/dinosaur_00_take1.wav,d aɪ n ʌ s ɔ
+data/recordings/tts_daniel/dinosaur_01_take1.wav,n ɪ n ʌ s ɔ
+data/recordings/tts_daniel/dinosaur_02_take1.wav,dʒ ɛ n ʌ s ɔ
+data/recordings/tts_daniel/potato_00_take1.wav,p ʌ t eɪ t oʊ
+data/recordings/tts_daniel/potato_01_take1.wav,t eɪ t oʊ
+data/recordings/tts_daniel/potato_02_take1.wav,p o l t eɪ t oʊ
+data/recordings/tts_daniel/potato_03_take1.wav,h oʊ k ɑ t oʊ
+data/recordings/tts_daniel/alphabet_00_take1.wav,æ l f ʌ b æ t
+data/recordings/tts_daniel/alphabet_01_take1.wav,æ l f eɪ b æ d
+data/recordings/tts_daniel/alphabet_02_take1.wav,æ l f eɪ m
+data/recordings/tts_daniel/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/tts_daniel/animal_01_take1.wav,ʌ n a m eɪ l
+data/recordings/tts_daniel/animal_02_take1.wav,æ n ʌ m ʌ n
+data/recordings/tts_daniel/animal_03_take1.wav,æ n ʌ m ʌ l
+data/recordings/tts_daniel/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_daniel/elephant_01_take1.wav,ɛ l f ʌ n d
+data/recordings/tts_daniel/elephant_02_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_daniel/banana_00_take1.wav,b ʌ n ɑ n ʌ
+data/recordings/tts_daniel/banana_01_take1.wav,n æ n ʌ
+data/recordings/tts_daniel/banana_02_take1.wav,m aʊ n t j ɑ n ʌ
+data/recordings/tts_daniel/banana_03_take1.wav,b ɛ l n o n ɑ
+data/recordings/tts_daniel/butterfly_00_take1.wav,b ʌ t ɚ f l a
+data/recordings/tts_daniel/butterfly_01_take1.wav,b ʌ t ɚ f l i ɪ
+data/recordings/tts_daniel/butterfly_02_take1.wav,b ʌ k f l a
+data/recordings/tts_daniel/caterpillar_00_take1.wav,k æ ʊ t ɚ p ɪ l ɚ
+data/recordings/tts_daniel/caterpillar_01_take1.wav,k ʌ k ɚ p ʌ n ʌ
+data/recordings/tts_daniel/caterpillar_02_take1.wav,k æ t ʌ p ɪ l ɚ
+data/recordings/tts_daniel/watermelon_00_take1.wav,w ɔ t ɚ m ɛ l ʌ n
+data/recordings/tts_daniel/watermelon_01_take1.wav,w ɛ l m ɪ l ʌ n
+data/recordings/tts_daniel/watermelon_02_take1.wav,w ʌ n d ɚ m ɪ l ʌ n
+data/recordings/tts_daniel/helicopter_00_take1.wav,h ɚ l ʌ k ɑ p t ɚ
+data/recordings/tts_daniel/helicopter_01_take1.wav,h ɚ l k ɑ p t ɚ
+data/recordings/tts_daniel/helicopter_02_take1.wav,h ɚ l ʌ k ʌ t ɚ
+data/recordings/tts_daniel/alligator_00_take1.wav,æ l ʌ ɡ eɪ t ɚ
+data/recordings/tts_daniel/alligator_01_take1.wav,æ l ɡ eɪ t ɚ
+data/recordings/tts_daniel/alligator_02_take1.wav,æ l ʌ ɡ ʌ k ɚ
+data/recordings/tts_daniel/television_00_take1.wav,s æ l ɚ v ɪ ʒ ʌ n
+data/recordings/tts_daniel/television_01_take1.wav,t ɪ l v ɪ ʒ ʌ n
+data/recordings/tts_daniel/television_02_take1.wav,s ʌ l ɛ v ʌ dʒ ʌ n
+data/recordings/tts_daniel/television_03_take1.wav,n ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/tts_daniel/avocado_00_take1.wav,æ v ɹ ʌ k ɑ d oʊ
+data/recordings/tts_daniel/avocado_01_take1.wav,æ m k æ d oʊ
+data/recordings/tts_daniel/avocado_02_take1.wav,æ v ʌ k ɑ ɡ oʊ
+data/recordings/tts_daniel/macaroni_00_take1.wav,m æ k ɚ ɹ oʊ n i
+data/recordings/tts_daniel/macaroni_01_take1.wav,m ʌ k ɹ oʊ n i
+data/recordings/tts_karen/cat_00_take1.wav,p æ d
+data/recordings/tts_karen/cat_01_take1.wav,p ɑ
+data/recordings/tts_karen/cat_02_take1.wav,p æ k
+data/recordings/tts_karen/dog_00_take1.wav,d ʒ ɑ ɡ
+data/recordings/tts_karen/dog_01_take1.wav,ʒ u
+data/recordings/tts_karen/dog_02_take1.wav,ɡ ɑ b
+data/recordings/tts_karen/up_00_take1.wav,ɡ æ b
+data/recordings/tts_karen/up_01_take1.wav,ʌ
+data/recordings/tts_karen/up_02_take1.wav,ɚ ʌ b
+data/recordings/tts_karen/run_00_take1.wav,ɹ ʌ n
+data/recordings/tts_karen/run_01_take1.wav,n ʌ n
+data/recordings/tts_karen/run_02_take1.wav,ɹ æ
+data/recordings/tts_karen/tab_00_take1.wav,t æ b
+data/recordings/tts_karen/tab_01_take1.wav,k æ b
+data/recordings/tts_karen/tab_02_take1.wav,t ʌ m ʌ
+data/recordings/tts_karen/sip_00_take1.wav,s ɪ b
+data/recordings/tts_karen/sip_01_take1.wav,tʃ ɪ b
+data/recordings/tts_karen/sip_02_take1.wav,s i b
+data/recordings/tts_karen/lit_00_take1.wav,l u d
+data/recordings/tts_karen/lit_01_take1.wav,l u k
+data/recordings/tts_karen/lit_02_take1.wav,l i d
+data/recordings/tts_karen/thin_00_take1.wav,f ɪ n
+data/recordings/tts_karen/thin_01_take1.wav,tʃ ɪ n
+data/recordings/tts_karen/bath_00_take1.wav,b æ d
+data/recordings/tts_karen/bath_01_take1.wav,b æ dʒ
+data/recordings/tts_karen/ear_00_take1.wav,ɪ ɹ
+data/recordings/tts_karen/ear_01_take1.wav,ɛ ɹ
+data/recordings/tts_karen/speech_00_take1.wav,s p i tʃ
+data/recordings/tts_karen/speech_01_take1.wav,p i tʃ
+data/recordings/tts_karen/speech_02_take1.wav,s i dʒ
+data/recordings/tts_karen/plant_00_take1.wav,p l æ n d
+data/recordings/tts_karen/plant_01_take1.wav,p æ n d
+data/recordings/tts_karen/plant_02_take1.wav,p l æ d
+data/recordings/tts_karen/make_00_take1.wav,m e ɡ
+data/recordings/tts_karen/make_01_take1.wav,m eɪ
+data/recordings/tts_karen/leave_00_take1.wav,l i v
+data/recordings/tts_karen/leave_01_take1.wav,l i
+data/recordings/tts_karen/leave_02_take1.wav,l ɪ v
+data/recordings/tts_karen/chief_00_take1.wav,tʃ i f
+data/recordings/tts_karen/chief_01_take1.wav,tʃ i
+data/recordings/tts_karen/stuff_00_take1.wav,s t æ f
+data/recordings/tts_karen/stuff_01_take1.wav,t æ f
+data/recordings/tts_karen/stuff_02_take1.wav,s ɚ v
+data/recordings/tts_karen/nice_00_take1.wav,n a s
+data/recordings/tts_karen/nice_01_take1.wav,n ɛ dʒ
+data/recordings/tts_karen/nice_02_take1.wav,n a
+data/recordings/tts_karen/any_00_take1.wav,ɛ n i
+data/recordings/tts_karen/any_01_take1.wav,ɡ eɪ n i
+data/recordings/tts_karen/very_00_take1.wav,v ɛ ɹ i
+data/recordings/tts_karen/very_01_take1.wav,v i ɹ i
+data/recordings/tts_karen/parrot_00_take1.wav,p æ ɹ ʌ d
+data/recordings/tts_karen/parrot_01_take1.wav,p ɛ ɹ ɑ d
+data/recordings/tts_karen/parrot_02_take1.wav,p ɛ ɹ ʌ m
+data/recordings/tts_karen/monkey_00_take1.wav,m ʌ ŋ k i
+data/recordings/tts_karen/monkey_01_take1.wav,m u n k eɪ
+data/recordings/tts_karen/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings/tts_karen/tiger_01_take1.wav,k ɑ dʒ ʌ
+data/recordings/tts_karen/apple_00_take1.wav,æ p ʌ l
+data/recordings/tts_karen/apple_01_take1.wav,ʌ p a
+data/recordings/tts_karen/pizza_00_take1.wav,p i t s ɚ
+data/recordings/tts_karen/pizza_01_take1.wav,p ɪ tʃ ɚ
+data/recordings/tts_karen/rabbit_00_take1.wav,ɹ æ b ɪ d
+data/recordings/tts_karen/rabbit_01_take1.wav,ɹ æ b a
+data/recordings/tts_karen/rabbit_02_take1.wav,ɹ æ b b ɪ d
+data/recordings/tts_karen/trouser_00_take1.wav,t ɹ a z ɚ
+data/recordings/tts_karen/trouser_01_take1.wav,t a z ɚ
+data/recordings/tts_karen/trouser_02_take1.wav,k ɹ a z ɚ
+data/recordings/tts_karen/laptop_00_take1.wav,l æ p dʒ ɑ p
+data/recordings/tts_karen/laptop_01_take1.wav,l æ p t oʊ
+data/recordings/tts_karen/laptop_02_take1.wav,l æ p p ɑ p
+data/recordings/tts_karen/pencil_00_take1.wav,p ɛ n s ʌ l
+data/recordings/tts_karen/pencil_01_take1.wav,p ɛ n tʃ ʌ l
+data/recordings/tts_karen/pencil_02_take1.wav,m ɛ n t ʌ l
+data/recordings/tts_karen/pencil_03_take1.wav,p ɛ n s ɪ l
+data/recordings/tts_karen/granny_00_take1.wav,ɡ ɹ æ n i
+data/recordings/tts_karen/granny_01_take1.wav,ɡ æ n i
+data/recordings/tts_karen/granny_02_take1.wav,n æ n i
+data/recordings/tts_karen/earring_00_take1.wav,ɛ ɹ ɪ ŋ
+data/recordings/tts_karen/earring_01_take1.wav,θ i ɹ i
+data/recordings/tts_karen/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/tts_karen/english_01_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/tts_karen/english_02_take1.wav,ɪ ŋ ɡ l ɪ tʃ
+data/recordings/tts_karen/difficult_00_take1.wav,d ɪ f ɪ k ʌ l t
+data/recordings/tts_karen/difficult_01_take1.wav,d ɪ f ɪ k ʌ l
+data/recordings/tts_karen/difficult_02_take1.wav,d ɪ f k aɪ l d
+data/recordings/tts_karen/difficult_03_take1.wav,dʒ ɪ f i k aɪ l d
+data/recordings/tts_karen/celebrate_00_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/tts_karen/celebrate_01_take1.wav,s ɛ l ʌ b ʌ t
+data/recordings/tts_karen/celebrate_02_take1.wav,s ɛ l b ɹ ɪ dʒ
+data/recordings/tts_karen/kangaroo_00_take1.wav,k æ ŋ ɡ ɚ ɹ u
+data/recordings/tts_karen/kangaroo_01_take1.wav,k æ ŋ ɡ ɹ u
+data/recordings/tts_karen/tomato_00_take1.wav,t ʌ m ɑ t oʊ
+data/recordings/tts_karen/tomato_01_take1.wav,m æ t oʊ
+data/recordings/tts_karen/tomato_02_take1.wav,k ʌ m æ t oʊ
+data/recordings/tts_karen/tomato_03_take1.wav,n o m æ t oʊ
+data/recordings/tts_karen/dinosaur_00_take1.wav,aɪ n ʌ s ɔ
+data/recordings/tts_karen/dinosaur_01_take1.wav,n ɪ n ʌ s ɔ
+data/recordings/tts_karen/dinosaur_02_take1.wav,dʒ ɛ n ʌ s ɔ
+data/recordings/tts_karen/potato_00_take1.wav,p ʌ t eɪ t oʊ m
+data/recordings/tts_karen/potato_01_take1.wav,t æ t oʊ
+data/recordings/tts_karen/potato_02_take1.wav,p oʊ t æ t oʊ m
+data/recordings/tts_karen/potato_03_take1.wav,p ɚ k æ t o m
+data/recordings/tts_karen/alphabet_00_take1.wav,æ l f ʌ b ɛ t
+data/recordings/tts_karen/alphabet_01_take1.wav,ɛ l f eɪ b ɛ d
+data/recordings/tts_karen/alphabet_02_take1.wav,æ l f eɪ b
+data/recordings/tts_karen/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/tts_karen/animal_01_take1.wav,ʌ n a m eɪ l
+data/recordings/tts_karen/animal_02_take1.wav,æ n i m ʌ n
+data/recordings/tts_karen/animal_03_take1.wav,æ n d m ɪ l
+data/recordings/tts_karen/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_karen/elephant_01_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_karen/elephant_02_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_karen/banana_00_take1.wav,b ʌ n ɑ n ʌ
+data/recordings/tts_karen/banana_01_take1.wav,n ɑ n ʌ
+data/recordings/tts_karen/banana_02_take1.wav,m ʌ n æ n ʌ
+data/recordings/tts_karen/banana_03_take1.wav,b æ n n n ɑ
+data/recordings/tts_karen/butterfly_00_take1.wav,b aʊ n t ʌ f ʌ l l aɪ
+data/recordings/tts_karen/butterfly_01_take1.wav,b a n t ʌ f i
+data/recordings/tts_karen/butterfly_02_take1.wav,ɡ ɑ d f ʌ l l a
+data/recordings/tts_karen/caterpillar_00_take1.wav,k æ t ɚ p ɪ l ɚ
+data/recordings/tts_karen/caterpillar_01_take1.wav,k ɚ k ɚ b j u l ɚ
+data/recordings/tts_karen/caterpillar_02_take1.wav,k æ p j u ʌ l ɚ
+data/recordings/tts_karen/watermelon_00_take1.wav,w ɔ t ɚ m ɛ l ʌ n
+data/recordings/tts_karen/watermelon_01_take1.wav,w æ ɹ m ɪ l ʌ n
+data/recordings/tts_karen/watermelon_02_take1.wav,w ɪ n o m ɪ l ʌ n
+data/recordings/tts_karen/helicopter_00_take1.wav,h ɛ l i k ɑ p t ɚ
+data/recordings/tts_karen/helicopter_01_take1.wav,h ɛ l k ɑ p t ɚ
+data/recordings/tts_karen/helicopter_02_take1.wav,h ɛ l i k ʌ tʃ ɚ
+data/recordings/tts_karen/alligator_00_take1.wav,æ l ʌ ɡ eɪ tɚ
+data/recordings/tts_karen/alligator_01_take1.wav,æ l ɡ eɪ dʒ ɚ
+data/recordings/tts_karen/alligator_02_take1.wav,æ l ʌ ɡ ʌ k ɚ
+data/recordings/tts_karen/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/tts_karen/television_01_take1.wav,t i l v ɪ ʒ ʌ n
+data/recordings/tts_karen/television_02_take1.wav,t i l ɛ v ʌ dʒ ʌ n
+data/recordings/tts_karen/television_03_take1.wav,n ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/tts_karen/avocado_00_take1.wav,æ v ʌ k ɑ d oʊ
+data/recordings/tts_karen/avocado_01_take1.wav,æ v k æ d ʌ m
+data/recordings/tts_karen/avocado_02_take1.wav,æ v ʌ k æ ɡ oʊ
+data/recordings/tts_karen/macaroni_00_take1.wav,m æ k ɚ oʊ n i
+data/recordings/tts_karen/macaroni_01_take1.wav,m ʌ k ɹ oʊ n i
+data/recordings/tts_samantha/cat_00_take1.wav,k æ d
+data/recordings/tts_samantha/cat_01_take1.wav,k ɑ
+data/recordings/tts_samantha/cat_02_take1.wav,k æ b
+data/recordings/tts_samantha/dog_00_take1.wav,d ɑ ɡ
+data/recordings/tts_samantha/dog_01_take1.wav,d u
+data/recordings/tts_samantha/dog_02_take1.wav,ɡ ɑ d
+data/recordings/tts_samantha/up_00_take1.wav,ɑ b
+data/recordings/tts_samantha/up_01_take1.wav,ɑ
+data/recordings/tts_samantha/up_02_take1.wav,h u m
+data/recordings/tts_samantha/run_00_take1.wav,ɹ ʌ n
+data/recordings/tts_samantha/run_01_take1.wav,n ʌ n
+data/recordings/tts_samantha/run_02_take1.wav,ɹ ʌ v
+data/recordings/tts_samantha/tab_00_take1.wav,t b
+data/recordings/tts_samantha/tab_01_take1.wav,k æ b
+data/recordings/tts_samantha/tab_02_take1.wav,t ɑ
+data/recordings/tts_samantha/sip_00_take1.wav,s ɪ p
+data/recordings/tts_samantha/sip_01_take1.wav,tʃ ɪ p
+data/recordings/tts_samantha/sip_02_take1.wav,s i d
+data/recordings/tts_samantha/lit_00_take1.wav,m æ d
+data/recordings/tts_samantha/lit_01_take1.wav,m æ k
+data/recordings/tts_samantha/lit_02_take1.wav,l i d
+data/recordings/tts_samantha/thin_00_take1.wav,ð ɛ n
+data/recordings/tts_samantha/thin_01_take1.wav,tʃ ɪ n
+data/recordings/tts_samantha/bath_00_take1.wav,b æ θ
+data/recordings/tts_samantha/bath_01_take1.wav,b æ dʒ
+data/recordings/tts_samantha/ear_00_take1.wav,i
+data/recordings/tts_samantha/ear_01_take1.wav,ɛ ɹ
+data/recordings/tts_samantha/speech_00_take1.wav,s p i tʃ
+data/recordings/tts_samantha/speech_01_take1.wav,p i dʒ
+data/recordings/tts_samantha/speech_02_take1.wav,s i dʒ
+data/recordings/tts_samantha/plant_00_take1.wav,p l æ n d
+data/recordings/tts_samantha/plant_01_take1.wav,p aʊ n d
+data/recordings/tts_samantha/plant_02_take1.wav,p l æ d
+data/recordings/tts_samantha/make_00_take1.wav,m eɪ d
+data/recordings/tts_samantha/make_01_take1.wav,m eɪ
+data/recordings/tts_samantha/leave_00_take1.wav,l i v
+data/recordings/tts_samantha/leave_01_take1.wav,l i
+data/recordings/tts_samantha/leave_02_take1.wav,l ɪ v
+data/recordings/tts_samantha/chief_00_take1.wav,tʃ i v
+data/recordings/tts_samantha/chief_01_take1.wav,tʃ i
+data/recordings/tts_samantha/stuff_00_take1.wav,s t ɑ v
+data/recordings/tts_samantha/stuff_01_take1.wav,t ɑ v
+data/recordings/tts_samantha/stuff_02_take1.wav,s aʊ θ
+data/recordings/tts_samantha/nice_00_take1.wav,n a s
+data/recordings/tts_samantha/nice_01_take1.wav,n æ tʃ
+data/recordings/tts_samantha/nice_02_take1.wav,n a
+data/recordings/tts_samantha/any_00_take1.wav,æ n i
+data/recordings/tts_samantha/any_01_take1.wav,ɛ n i
+data/recordings/tts_samantha/very_00_take1.wav,v ɛ ɹ i
+data/recordings/tts_samantha/very_01_take1.wav,v i ɹ i
+data/recordings/tts_samantha/parrot_00_take1.wav,p ɪ ɹ i ʌ d
+data/recordings/tts_samantha/parrot_01_take1.wav,p ɛ ɹ ɹ ɑ d
+data/recordings/tts_samantha/parrot_02_take1.wav,p ɛ ɹ ʌ l
+data/recordings/tts_samantha/monkey_00_take1.wav,m ʌ ŋ k i
+data/recordings/tts_samantha/monkey_01_take1.wav,m ɑ n k eɪ
+data/recordings/tts_samantha/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings/tts_samantha/tiger_01_take1.wav,k aɪ ɡ ɚ
+data/recordings/tts_samantha/apple_00_take1.wav,æ p ʌ l
+data/recordings/tts_samantha/apple_01_take1.wav,ʌ p a
+data/recordings/tts_samantha/pizza_00_take1.wav,p i t s ɚ
+data/recordings/tts_samantha/pizza_01_take1.wav,p ɪ tʃ ɚ
+data/recordings/tts_samantha/rabbit_00_take1.wav,ɹ æ ɡ ʌ t
+data/recordings/tts_samantha/rabbit_01_take1.wav,ɹ æ v a
+data/recordings/tts_samantha/rabbit_02_take1.wav,ɹ ʌ v b ɪ d
+data/recordings/tts_samantha/trouser_00_take1.wav,t ɹ a z ɚ
+data/recordings/tts_samantha/trouser_01_take1.wav,t a z ɚ
+data/recordings/tts_samantha/trouser_02_take1.wav,k ɹ aʊ z ɚ
+data/recordings/tts_samantha/laptop_00_take1.wav,l æ p t ɑ b
+data/recordings/tts_samantha/laptop_01_take1.wav,l æ p t oʊ
+data/recordings/tts_samantha/laptop_02_take1.wav,l æ p k ɑ b
+data/recordings/tts_samantha/pencil_00_take1.wav,p ɛ n s ʌ l
+data/recordings/tts_samantha/pencil_01_take1.wav,p æ n tʃ ʌ l
+data/recordings/tts_samantha/pencil_02_take1.wav,m æ n s ʌ l
+data/recordings/tts_samantha/pencil_03_take1.wav,p æ n s ɪ l
+data/recordings/tts_samantha/granny_00_take1.wav,ɡ ɹ æ n i
+data/recordings/tts_samantha/granny_01_take1.wav,ɡ ʌ n i
+data/recordings/tts_samantha/granny_02_take1.wav,n æ n i
+data/recordings/tts_samantha/earring_00_take1.wav,h ɪ ɹ ɪ ŋ
+data/recordings/tts_samantha/earring_01_take1.wav,f ɪ ɹ i
+data/recordings/tts_samantha/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/tts_samantha/english_01_take1.wav,æ ŋ ɡ l ɪ ʃ
+data/recordings/tts_samantha/english_02_take1.wav,ɪ ŋ ɡ l ɪ tʃ
+data/recordings/tts_samantha/difficult_00_take1.wav,d ɪ f ʌ k ʌ l d
+data/recordings/tts_samantha/difficult_01_take1.wav,d ɪ f ɪ k ʌ l
+data/recordings/tts_samantha/difficult_02_take1.wav,d ɪ f k o l d
+data/recordings/tts_samantha/difficult_03_take1.wav,dʒ ɛ f ɪ k ɑ l d
+data/recordings/tts_samantha/celebrate_00_take1.wav,s ɛ l ʌ b ɹ e d
+data/recordings/tts_samantha/celebrate_01_take1.wav,s ɛ l ʌ b ʌ t
+data/recordings/tts_samantha/celebrate_02_take1.wav,s ɛ l ʌ b ɹ ʌ n t
+data/recordings/tts_samantha/kangaroo_00_take1.wav,k æ ŋ ɡ ɚ ɹ u
+data/recordings/tts_samantha/kangaroo_01_take1.wav,k æ ŋ ɡ ɹ u
+data/recordings/tts_samantha/tomato_00_take1.wav,t ɹ ɚ m eɪ d ʌ l
+data/recordings/tts_samantha/tomato_01_take1.wav,m ɑ d o l
+data/recordings/tts_samantha/tomato_02_take1.wav,k ʌ m æ d o l
+data/recordings/tts_samantha/tomato_03_take1.wav,n o m æ d ʌ l
+data/recordings/tts_samantha/dinosaur_00_take1.wav,d aɪ n ʌ s ɔ ɹ
+data/recordings/tts_samantha/dinosaur_01_take1.wav,n ɪ n ʌ s ɔ ɹ
+data/recordings/tts_samantha/dinosaur_02_take1.wav,dʒ ɛ n ʌ s ɔ
+data/recordings/tts_samantha/potato_00_take1.wav,p ʌ t eɪ t oʊ
+data/recordings/tts_samantha/potato_01_take1.wav,t a d oʊ l
+data/recordings/tts_samantha/potato_02_take1.wav,p ɚ l t aɪ d ʌ l
+data/recordings/tts_samantha/potato_03_take1.wav,f ɚ k æ d ʌ l
+data/recordings/tts_samantha/alphabet_00_take1.wav,æ l f ʌ b æ t
+data/recordings/tts_samantha/alphabet_01_take1.wav,æ l f eɪ d b æ d
+data/recordings/tts_samantha/alphabet_02_take1.wav,æ l f eɪ b
+data/recordings/tts_samantha/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/tts_samantha/animal_01_take1.wav,ʌ n a m æ l
+data/recordings/tts_samantha/animal_02_take1.wav,æ l j ʌ m ʌ n
+data/recordings/tts_samantha/animal_03_take1.wav,æ n m ɑ
+data/recordings/tts_samantha/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/tts_samantha/elephant_01_take1.wav,æ l f ʌ n d
+data/recordings/tts_samantha/elephant_02_take1.wav,æ l ʌ f ʌ n
+data/recordings/tts_samantha/banana_00_take1.wav,b ʌ n æ n ʌ
+data/recordings/tts_samantha/banana_01_take1.wav,n æ n ʌ
+data/recordings/tts_samantha/banana_02_take1.wav,m a n j ɑ n ʌ
+data/recordings/tts_samantha/banana_03_take1.wav,b ɑ n æ n ɑ
+data/recordings/tts_samantha/butterfly_00_take1.wav,b ʌ t ɚ f l a
+data/recordings/tts_samantha/butterfly_01_take1.wav,b ʌ t ɚ f i
+data/recordings/tts_samantha/butterfly_02_take1.wav,b ʌ d f l aɪ
+data/recordings/tts_samantha/caterpillar_00_take1.wav,k æ t ɚ p ɪ l ɚ
+data/recordings/tts_samantha/caterpillar_01_take1.wav,k ʌ k ɚ p j ʌ l ɚ
+data/recordings/tts_samantha/caterpillar_02_take1.wav,k æ p j ʌ l ɚ
+data/recordings/tts_samantha/watermelon_00_take1.wav,w ɑ t ɚ m ɛ l ʌ n
+data/recordings/tts_samantha/watermelon_01_take1.wav,w ɑ m ɪ l ʌ n
+data/recordings/tts_samantha/watermelon_02_take1.wav,w ɪ n ɚ m ɪ l ʌ n
+data/recordings/tts_samantha/helicopter_00_take1.wav,h ɛ l ʌ k ɑ p tʃ ɚ
+data/recordings/tts_samantha/helicopter_01_take1.wav,h ɛ l k ɑ p tʃ ɚ
+data/recordings/tts_samantha/helicopter_02_take1.wav,h ɛ l ʌ k ʌ d ɚ
+data/recordings/tts_samantha/alligator_00_take1.wav,æ l ʌ ɡ eɪ t ɚ
+data/recordings/tts_samantha/alligator_01_take1.wav,æ l ɡ eɪ t ɚ
+data/recordings/tts_samantha/alligator_02_take1.wav,æ l ʌ ɡ ʌ k ɚ
+data/recordings/tts_samantha/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/tts_samantha/television_01_take1.wav,t i l v ɪ ʒ ʌ n
+data/recordings/tts_samantha/television_02_take1.wav,t ɪ l æ v ʌ dʒ ʌ n
+data/recordings/tts_samantha/television_03_take1.wav,n ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/tts_samantha/avocado_00_take1.wav,a v ɹ ɪ k ɑ d oʊ
+data/recordings/tts_samantha/avocado_01_take1.wav,æ m k æ d ʌ l
+data/recordings/tts_samantha/avocado_02_take1.wav,æ v ʌ k æ ɡ o l
+data/recordings/tts_samantha/macaroni_00_take1.wav,m æ k ɚ ɑ n i
+data/recordings/tts_samantha/macaroni_01_take1.wav,m ʌ k ɹ ɑ n i
+data/recordings/tts_tessa/elephant_03_take1.wav,ɪ l i f ʌ n t
+data/recordings/tts_daniel/elephant_03_take1.wav,ɛ l i f ʌ n t
+data/recordings/tts_karen/elephant_03_take1.wav,ɪ l i f ʌ n t
+data/recordings/tts_samantha/elephant_03_take1.wav,ɪ l i f ʌ n t
+data/recordings/speaker_1/cat_00_take1.wav,k ʌ t
+data/recordings/speaker_1/cat_01_take1.wav,k æ
+data/recordings/speaker_1/cat_02_take1.wav,k ɑ k
+data/recordings/speaker_1/dog_00_take1.wav,d ɑ ɡ
+data/recordings/speaker_1/dog_01_take1.wav,d ɑ
+data/recordings/speaker_1/dog_02_take1.wav,ɡ ɑ ɡ
+data/recordings/speaker_1/up_00_take1.wav,ʌ p
+data/recordings/speaker_1/up_01_take1.wav,ɑ
+data/recordings/speaker_1/up_02_take1.wav,w u p
+data/recordings/speaker_1/run_00_take1.wav,ɹ ʌ n
+data/recordings/speaker_1/run_01_take1.wav,n ʌ n
+data/recordings/speaker_1/run_02_take1.wav,ɹ ʌ
+data/recordings/speaker_1/tab_00_take1.wav,t æ b
+data/recordings/speaker_1/tab_01_take1.wav,k æ b
+data/recordings/speaker_1/tab_02_take1.wav,t a
+data/recordings/speaker_1/sip_00_take1.wav,s ɪ p
+data/recordings/speaker_1/sip_01_take1.wav,tʃ ʌ p
+data/recordings/speaker_1/sip_02_take1.wav,s i p
+data/recordings/speaker_1/lit_00_take1.wav,l ɪ t
+data/recordings/speaker_1/lit_01_take1.wav,l ɪ k
+data/recordings/speaker_1/lit_02_take1.wav,l i d
+data/recordings/speaker_1/thin_00_take1.wav,θ ɪ m
+data/recordings/speaker_1/thin_01_take1.wav,tɪ n
+data/recordings/speaker_1/bath_00_take1.wav,b ɑ θ
+data/recordings/speaker_1/bath_01_take1.wav,b æ θ
+data/recordings/speaker_1/ear_00_take1.wav,i
+data/recordings/speaker_1/ear_01_take1.wav,ɛ
+data/recordings/speaker_1/speech_00_take1.wav,s p i tʃ
+data/recordings/speaker_1/speech_01_take1.wav,p i tʃ
+data/recordings/speaker_1/speech_02_take1.wav,s i tʃ
+data/recordings/speaker_1/plant_00_take1.wav,p l æ n t
+data/recordings/speaker_1/plant_01_take1.wav,p ɑ n d
+data/recordings/speaker_1/plant_02_take1.wav,p l ɑ t
+data/recordings/speaker_1/make_00_take1.wav,m eɪ k
+data/recordings/speaker_1/make_01_take1.wav,m eɪ
+data/recordings/speaker_1/leave_00_take1.wav,l i v
+data/recordings/speaker_1/leave_01_take1.wav,l i
+data/recordings/speaker_1/leave_02_take1.wav,l ɪ v
+data/recordings/speaker_1/chief_00_take1.wav,tʃ i f
+data/recordings/speaker_1/chief_01_take1.wav,tʃ i
+data/recordings/speaker_1/stuff_00_take1.wav,s t ʌ f
+data/recordings/speaker_1/stuff_01_take1.wav,t ʌ f
+data/recordings/speaker_1/stuff_02_take1.wav,s ɑ f
+data/recordings/speaker_1/nice_00_take1.wav,n a s
+data/recordings/speaker_1/nice_01_take1.wav,n aɪ tʃ
+data/recordings/speaker_1/nice_02_take1.wav,n a
+data/recordings/speaker_1/any_00_take1.wav,ɛ n i
+data/recordings/speaker_1/any_01_take1.wav,e n i
+data/recordings/speaker_1/very_00_take1.wav,v ɛ ɹ i
+data/recordings/speaker_1/very_01_take1.wav,v i ɹ i
+data/recordings/speaker_1/parrot_00_take1.wav,p æ ɹ ʌ t
+data/recordings/speaker_1/parrot_01_take1.wav,p aɪ ɹ ɑ t
+data/recordings/speaker_1/parrot_02_take1.wav,p æ ɹ o
+data/recordings/speaker_1/monkey_00_take1.wav,m ʌ ŋ k i
+data/recordings/speaker_1/monkey_01_take1.wav,m ʌ n k eɪ
+data/recordings/speaker_1/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings/speaker_1/tiger_01_take1.wav,k aɪ ɡ ɚ
+data/recordings/speaker_1/apple_00_take1.wav,æ p ʌ l
+data/recordings/speaker_1/apple_01_take1.wav,ʌ p ɚ
+data/recordings/speaker_1/pizza_00_take1.wav,p ɪ t s ɚ
+data/recordings/speaker_1/pizza_01_take1.wav,p ɪ tʃ ɚ
+data/recordings/speaker_1/rabbit_00_take1.wav,ɹ æ b ʌ t
+data/recordings/speaker_1/rabbit_01_take1.wav,ɹ ʌ b ɚ
+data/recordings/speaker_1/rabbit_02_take1.wav,ɹ æ b ʌ t
+data/recordings/speaker_1/trouser_00_take1.wav,k ɹ aʊ n z ɚ
+data/recordings/speaker_1/trouser_01_take1.wav,t aʊ z ɚ
+data/recordings/speaker_1/trouser_02_take1.wav,k ɹ aʊ z ɚ
+data/recordings/speaker_1/laptop_00_take1.wav,l ʌ p t ɑ p
+data/recordings/speaker_1/laptop_01_take1.wav,l æ b t ɑ
+data/recordings/speaker_1/laptop_02_take1.wav,l æ p k ɑ p
+data/recordings/speaker_1/pencil_00_take1.wav,p ɛ n s ʌ l
+data/recordings/speaker_1/pencil_01_take1.wav,p ɛ n tʃ ʌ l
+data/recordings/speaker_1/pencil_02_take1.wav,m ɛ n t ʌ l
+data/recordings/speaker_1/pencil_03_take1.wav,p ɛ n s ʌ l
+data/recordings/speaker_1/granny_00_take1.wav,ɡ ɹ æ n i
+data/recordings/speaker_1/granny_01_take1.wav,ɡ ʌ n i
+data/recordings/speaker_1/granny_02_take1.wav,n æ n i
+data/recordings/speaker_1/earring_00_take1.wav,j ɪ ɹ ɪ ŋ
+data/recordings/speaker_1/earring_01_take1.wav,j ɪ ɹ i
+data/recordings/speaker_1/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/speaker_1/english_01_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/speaker_1/english_02_take1.wav,ɪ ŋ ɡ l ɪ tʃ
+data/recordings/speaker_1/difficult_00_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/speaker_1/difficult_01_take1.wav,d ɪ f ʌ k ʌ l
+data/recordings/speaker_1/difficult_02_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/speaker_1/difficult_03_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/speaker_1/celebrate_00_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/speaker_1/celebrate_01_take1.wav,s ɛ l ʌ b eɪ t
+data/recordings/speaker_1/celebrate_02_take1.wav,s ɪ l ʌ b ɹ eɪ t
+data/recordings/speaker_1/kangaroo_00_take1.wav,k æ n ɡ ɚ u
+data/recordings/speaker_1/kangaroo_01_take1.wav,k æ n ɡ ɹ u
+data/recordings/speaker_1/tomato_00_take1.wav,t ʌ m ɑ ɹ t oʊ
+data/recordings/speaker_1/tomato_00_take2.wav,t ʌ m eɪ t oʊ
+data/recordings/speaker_1/tomato_01_take1.wav,m ɑ ɹ t oʊ
+data/recordings/speaker_1/tomato_01_take2.wav,m eɪ t oʊ
+data/recordings/speaker_1/tomato_02_take1.wav,k ʌ m ɑ t oʊ
+data/recordings/speaker_1/tomato_02_take2.wav,k ʌ m eɪ t oʊ
+data/recordings/speaker_1/tomato_03_take1.wav,n ʌ m ɑ t oʊ
+data/recordings/speaker_1/tomato_03_take2.wav,n ʌ m eɪ t oʊ
+data/recordings/speaker_1/dinosaur_00_take1.wav,d aɪ n ʌ s ɔ l
+data/recordings/speaker_1/dinosaur_01_take1.wav,n aɪ n ʌ s ɔ
+data/recordings/speaker_1/dinosaur_02_take1.wav,ɡ aɪ n s ɔ
+data/recordings/speaker_1/potato_00_take1.wav,p ʌ t eɪ t oʊ
+data/recordings/speaker_1/potato_01_take1.wav,t eɪ t oʊ
+data/recordings/speaker_1/potato_02_take1.wav,p oʊ t eɪ t oʊ
+data/recordings/speaker_1/potato_03_take1.wav,b ʌ k eɪ t oʊ
+data/recordings/speaker_1/alphabet_00_take1.wav,æ l f ʌ b ɛ t
+data/recordings/speaker_1/alphabet_01_take1.wav,ʌ l f eɪ b ɛ t
+data/recordings/speaker_1/alphabet_02_take1.wav,æ l f ʌ b ɛ
+data/recordings/speaker_1/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/speaker_1/animal_01_take1.wav,æ n aɪ m ʌ l
+data/recordings/speaker_1/animal_02_take1.wav,ʌ n ʌ m æ n
+data/recordings/speaker_1/animal_03_take1.wav,æ n ʌ m ʌ l
+data/recordings/speaker_1/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_1/elephant_01_take1.wav,ɛ l f ʌ n t
+data/recordings/speaker_1/elephant_02_take1.wav,ɛ l ʌ f ʌ n
+data/recordings/speaker_1/elephant_03_take1.wav,ʌ l l i f æ n t
+data/recordings/speaker_1/banana_00_take1.wav,b ʌ n ɔ n ʌ
+data/recordings/speaker_1/banana_01_take1.wav,n ɔ n ʌ
+data/recordings/speaker_1/banana_02_take1.wav,m ʌ n ɔ n ʌ
+data/recordings/speaker_1/banana_03_take1.wav,b ɑ n æ m ʌ
+data/recordings/speaker_1/butterfly_00_take1.wav,b ʌ t ɚ f l a
+data/recordings/speaker_1/butterfly_01_take1.wav,b ʌ t ɚ f a
+data/recordings/speaker_1/butterfly_02_take1.wav,b ʌ t f l a
+data/recordings/speaker_1/caterpillar_00_take1.wav,k æ t ɚ ʌ p ɪ l ɚ
+data/recordings/speaker_1/caterpillar_01_take1.wav,k æ k ɚ p ɪ l ɚ
+data/recordings/speaker_1/caterpillar_02_take1.wav,k æ t p ɪ l ɚ
+data/recordings/speaker_1/watermelon_00_take1.wav,w ɔ t ɚ m ɛ l ʌ n
+data/recordings/speaker_1/watermelon_01_take1.wav,w ʌ m ʌ n
+data/recordings/speaker_1/watermelon_02_take1.wav,w ɔ n ɚ m ɛ l ʌ n
+data/recordings/speaker_1/helicopter_00_take1.wav,h ɪ l i k ɑ p t ɚ
+data/recordings/speaker_1/helicopter_01_take1.wav,h ɛ l k ɑ p t ɚ
+data/recordings/speaker_1/helicopter_02_take1.wav,h ʌ l i k ɑ t ɚ
+data/recordings/speaker_1/alligator_00_take1.wav,æ l ʌ ɡ eɪ t ɚ
+data/recordings/speaker_1/alligator_01_take1.wav,æ l ʌ ɡ eɪ t ɚ
+data/recordings/speaker_1/alligator_02_take1.wav,æ l i ɡ eɪ k ɚ
+data/recordings/speaker_1/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/speaker_1/television_01_take1.wav,t ɛ l v ɪ ʒ ʌ n
+data/recordings/speaker_1/television_02_take1.wav,t ɛ l v ʌ dʒ ʌ n
+data/recordings/speaker_1/television_03_take1.wav,n ʌ n ʌ v ɪ ʒ ʌ n
+data/recordings/speaker_1/avocado_00_take1.wav,æ v ʌ k ɑ d ɚ
+data/recordings/speaker_1/avocado_01_take1.wav,æ v k ɑ d ɚ
+data/recordings/speaker_1/avocado_02_take1.wav,æ v ʌ k ɑ ɹ ɡ oʊ
+data/recordings/speaker_1/macaroni_00_take1.wav,m æ k ɚ ɹ oʊ n i
+data/recordings/speaker_1/macaroni_01_take1.wav,m æ k ɹ oʊ n i
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0339.wav,f ɔ ɹ ʌ n
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0365.wav,ɛ dʒ u k eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0066.wav,ɡ ɛ t i
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0531.wav,ʌ θ i n i ʌ n z
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0214.wav,ɛ l v ʌ s
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0306.wav,m æ s k t
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0117.wav,p ɹ ɛ z l i
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0517.wav,p ɑ k
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0215.wav,m ʌ z ɪ m ɚ m ʌ n
+data/raw/nchlt/nchlt_eng/audio/174/nchlt_eng_174m_0144.wav,w ɔ t ɚ
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0053.wav,l ʌ n d ʌ n
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0284.wav,ɹ ɪ b ɛ l i ʌ n
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0740.wav,s t u d ʌ n t s
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0605.wav,ɹ eɪ l ɹ oʊ d
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0540.wav,n d ɪ p ɑ ɹ t m ʌ n t
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0275.wav,p ʌ b l ɪ k eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0443.wav,f ɛ ɹ i
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_1047.wav,v ɪ k s b ɚ ɡ
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0125.wav,ɹ ɪ v ɚ s a d
+data/raw/nchlt/nchlt_eng/audio/031/nchlt_eng_031f_0099.wav,b ɚ θ ʌ
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0276.wav,h ɔ l
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0054.wav,ɔ ɹ k ʌ n i
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0118.wav,ɹ ɪ k ɹ i eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0315.wav,k æ ɹ ʌ l i n ʌ
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0344.wav,æ ɡ ɹ ʌ k ʌ l tʃ ɚ
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0224.wav,dʒ ɔ dʒ
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0100.wav,d aɪ ɹ ɛ k t ɚ z
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0032.wav,m eɪ
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0179.wav,dʒ u l a
+data/raw/nchlt/nchlt_eng/audio/008/nchlt_eng_008f_0046.wav,b eɪ
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0189.wav,d ɑ l i
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0063.wav,s t eɪ t
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0234.wav,l æ ŋ t ʌ n
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0169.wav,t w ɛ n t i
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0177.wav,w ɑ ɹ ʌ n z
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0124.wav,n ɔ ɹ ð ɚ n
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0258.wav,dʒ u p ʌ t ɚ
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0031.wav,m ɑ k
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0267.wav,b ɛ θ l ɪ h ɛ m
+data/raw/nchlt/nchlt_eng/audio/201/nchlt_eng_201m_0264.wav,s ʌ k j u ɹ ʌ t i
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0167.wav,k ʌ m p l eɪ n t s
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0067.wav,b ɛ l i
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0148.wav,k æ ɹ ʌ l aɪ n ʌ
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0091.wav,æ l f ɹ ʌ d
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0213.wav,ʃ w a z ɚ
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0158.wav,ɹ ɛ s t
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0231.wav,ʃ ɛ l i
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0193.wav,d ɪ v a n
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0125.wav,h ɔ l
+data/raw/nchlt/nchlt_eng/audio/075/nchlt_eng_075f_0263.wav,v æ n
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0321.wav,k æ θ ʌ l ɪ k
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0216.wav,ɹ æ n d
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0315.wav,k oʊ s t
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0174.wav,p ʌ b l ɪ k eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0548.wav,l i oʊ n eɪ
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0509.wav,ɹ ɪ v ɚ s a d
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0336.wav,l ʌ n d ʌ n
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0077.wav,ɚ v ɚ
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0085.wav,l oʊ k ʌ l
+data/raw/nchlt/nchlt_eng/audio/067/nchlt_eng_067f_0157.wav,æ l ʌ s
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0142.wav,ɡ ɹ i k
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0421.wav,h aʊ z ɪ ŋ
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0372.wav,p ɑ t ɚ z
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0241.wav,w ɪ t f i l d
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0240.wav,ɪ ŋ ɡ l ɪ ʃ
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0274.wav,w ɛ s t ɚ n
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0385.wav,l eɪ d i
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0581.wav,j ʊ ɹ ʌ p
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0592.wav,dʒ ɛ m ʌ s t ʌ n
+data/raw/nchlt/nchlt_eng/audio/061/nchlt_eng_061m_0012.wav,p ɑ ɹ k
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0306.wav,k ʌ m p l eɪ n t s
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0167.wav,æ l f ɹ ʌ d
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0345.wav,dʒ ɔ dʒ
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0367.wav,ʌ t l æ n t ɪ k
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0312.wav,æ n ʌ n d eɪ l
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0470.wav,b ɪ l i
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0243.wav,ɹ ɛ k ɹ i eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0341.wav,æ ɡ ɹ ʌ k ʌ l tʃ ɚ
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0362.wav,d ɪ v a n
+data/raw/nchlt/nchlt_eng/audio/039/nchlt_eng_039m_0265.wav,w i z ʌ l z
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0131.wav,s æ t a ɚ
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0403.wav,k ɪ m b ɚ l i
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0295.wav,p ɹ ɪ n t ɚ z
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0287.wav,k ɪ m b ɚ l i
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0464.wav,æ l ʌ s ʌ s
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0441.wav,ʒ u n ɑ d
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0100.wav,h æ n oʊ v ɚ
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0213.wav,dʒ ɑ n
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0058.wav,j u n i j ʌ n
+data/raw/nchlt/nchlt_eng/audio/200/nchlt_eng_200f_0424.wav,s ɚ v ʌ s
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0303.wav,ʃ ɛ l i
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0461.wav,k ʌ m p l eɪ n t
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0173.wav,b eɪ
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0308.wav,ʌ t l æ n t ɪ k
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0242.wav,s k oʊ f i l d
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0230.wav,m ɑ n ɑ ɹ k i
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0224.wav,dʒ u l a
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0099.wav,æ n ʌ n d eɪ l
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0045.wav,d aɪ ɹ ɛ k t ɚ z
+data/raw/nchlt/nchlt_eng/audio/029/nchlt_eng_029f_0411.wav,n aɪ dʒ ʌ l
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0258.wav,i s t ɚ n
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0021.wav,t a n
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0014.wav,p ɹ ɪ n t ɚ
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0023.wav,ɡ ɹ eɪ n d
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0061.wav,s m ɪ θ
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0063.wav,p ɹ i t ɔ ɹ i ʌ
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0230.wav,ɔ d ɹ i
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0180.wav,h ɪ s t ɚ i
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0082.wav,æ n ʌ
+data/raw/nchlt/nchlt_eng/audio/184/nchlt_eng_184f_0163.wav,h æ n d ʌ l
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0032.wav,k æ ɹ ʌ l aɪ n ʌ
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0341.wav,ɹ æ n d
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0481.wav,æ l ʌ s
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0369.wav,b l ʌ d
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0202.wav,k æ n b i
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0463.wav,k æ θ l ɪ k
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0011.wav,s k oʊ f i l d
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0276.wav,dʒ ʌ dʒ ʌ z
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0132.wav,k oʊ s t
+data/raw/nchlt/nchlt_eng/audio/148/nchlt_eng_148m_0172.wav,ɑ ɹ t s
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0176.wav,dʒ ɔ dʒ
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0079.wav,æ ɡ ɹ ʌ k ʌ l tʃ ɚ
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0173.wav,ɹ ɛ k ɹ i eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0243.wav,dʒ ɛ n ɚ ʌ l
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0131.wav,æ n ʌ n d eɪ l
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0154.wav,b u d ɪ z ʌ m
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0030.wav,h ɔ l
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0213.wav,ɛ v ɚ t ʌ n
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0241.wav,ɹ ɛ s t
+data/raw/nchlt/nchlt_eng/audio/025/nchlt_eng_025f_0081.wav,d a ɹ ɛ k t ɚ z
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0349.wav,p oʊ p
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0086.wav,m ɪ ʃ ʌ n ɛ ɹ i
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0430.wav,d aɪ ɹ ɛ k t ɚ eɪ t
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0045.wav,n ʌ t ɛ l
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0275.wav,ɛ n ɚ dʒ i
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0236.wav,ɑ k t oʊ b ɚ
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0418.wav,v ɪ k s b ɚ ɡ
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0315.wav,ɹ oʊ z k ɹ aʊ n z
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0029.wav,w ɪ l j ʌ m
+data/raw/nchlt/nchlt_eng/audio/161/nchlt_eng_161m_0127.wav,s t u d ʌ n t s
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0136.wav,d i s ɛ m b ɚ
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0386.wav,m æ n
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0335.wav,s p ɑ
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0050.wav,l eɪ d i
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0413.wav,ɪ n d ʌ s t ɹ i
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0203.wav,t aʊ n ʃ ɪ p
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0330.wav,j ɚ ɹ ʌ p
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0425.wav,eɪ p ɹ ʌ l
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0123.wav,ɪ ŋ ɡ l ɪ ʃ
+data/raw/nchlt/nchlt_eng/audio/113/nchlt_eng_113m_0304.wav,w ɪ ʃ ʌ z
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0266.wav,s k oʊ f i l d
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0247.wav,d aɪ ɹ ɛ k t ɚ z
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0198.wav,k ʌ m p l eɪ n t s
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0046.wav,d i v a n
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0408.wav,æ n ʌ n d eɪ l
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0305.wav,k æ ɹ ʌ l aɪ n ʌ
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0431.wav,m ɑ n ɑ ɹ k i
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0402.wav,ʃ w aɪ z ɚ
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0274.wav,m eɪ
+data/raw/nchlt/nchlt_eng/audio/010/nchlt_eng_010m_0372.wav,ɹ ɛ k ɹ i eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0464.wav,k æ θ ʌ l ɪ k
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0109.wav,l ʌ n d ʌ n
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0460.wav,p ʌ b l ɪ k eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0403.wav,k oʊ s t
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0123.wav,f ɛ ɹ i
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0417.wav,k æ n b i
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0365.wav,ɹ æ n d
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0404.wav,ɑ ɹ t s
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0458.wav,l oʊ k ʌ l
+data/raw/nchlt/nchlt_eng/audio/009/nchlt_eng_009m_0158.wav,ɡ ɹ ʌ m æ t ɪ k ʌ l
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0393.wav,k ɑ n ɡ ɹ ɛ s
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0149.wav,k æ m p
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0233.wav,f ɛ ɹ i
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0317.wav,k æ n b i
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0283.wav,æ l ʌ s
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0400.wav,p ʌ b l ɪ k eɪ ʃ ʌ n
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0152.wav,ɹ ɪ b ɛ l j ʌ n
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0172.wav,ɡ ɹ ʌ m æ t ɪ k ʌ l
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0155.wav,ɛ l d ɚ ɹ ɑ d ɚ
+data/raw/nchlt/nchlt_eng/audio/026/nchlt_eng_026m_0248.wav,l ʌ n d ʌ n
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0689.wav,ɹ ɪ tʃ
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0622.wav,ɪ ŋ ɡ l ɪ ʃ
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0609.wav,dʒ ɛ m ʌ s t ʌ n
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0157.wav,ʌ θ i n i ʌ n z
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0431.wav,p ɪ t s b ɚ ɡ
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0651.wav,k ɹ ɑ k ɚ
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0666.wav,k æ m t ʌ n
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0569.wav,dʒ ɚ m ʌ n i
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0006.wav,l eɪ d i
+data/raw/nchlt/nchlt_eng/audio/059/nchlt_eng_059m_0550.wav,w ɛ s t ɚ n
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0347.wav,m ɑ s ɛ l
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0185.wav,h ʌ m f ɹ i
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0349.wav,l eɪ d i
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0470.wav,f ɹ æ n s
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0027.wav,h aʊ z ɪ ŋ
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0106.wav,ɛ d w ɚ d z
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0058.wav,k oʊ ɔ ɹ d ʌ n ʌ t s
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0376.wav,p ɪ t s b ɚ ɡ
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0343.wav,tʃ æ n s ʌ l ɚ z
+data/raw/nchlt/nchlt_eng/audio/063/nchlt_eng_063m_0422.wav,d ɪ s ɛ m b ɚ
+data/recordings/speaker_2/cat_00_take1.wav,k ʌ t
+data/recordings/speaker_2/cat_01_take1.wav,t u k æ
+data/recordings/speaker_2/cat_02_take1.wav,k æ k
+data/recordings/speaker_2/dog_00_take1.wav,d ɑ ɡ
+data/recordings/speaker_2/dog_01_take1.wav,d ɑ
+data/recordings/speaker_2/dog_02_take1.wav,k w ɛ l
+data/recordings/speaker_2/up_00_take1.wav,ʌ p
+data/recordings/speaker_2/up_01_take1.wav,ʌ
+data/recordings/speaker_2/up_02_take1.wav,ɔ p
+data/recordings/speaker_2/run_00_take1.wav,ɹ ʌ n
+data/recordings/speaker_2/run_01_take1.wav,l æ n
+data/recordings/speaker_2/run_02_take1.wav,ɡ ɹ æ f
+data/recordings/speaker_2/tab_00_take1.wav,k æ b
+data/recordings/speaker_2/tab_01_take1.wav,k l æ b
+data/recordings/speaker_2/tab_02_take1.wav,t æ
+data/recordings/speaker_2/sip_00_take1.wav,s u p
+data/recordings/speaker_2/sip_01_take1.wav,tʃ æ p
+data/recordings/speaker_2/sip_02_take1.wav,s ɚ f
+data/recordings/speaker_2/lit_00_take1.wav,l ɚ t
+data/recordings/speaker_2/lit_01_take1.wav,l ɪ k
+data/recordings/speaker_2/lit_02_take1.wav,l i t
+data/recordings/speaker_2/thin_00_take1.wav,f ɪ m
+data/recordings/speaker_2/thin_01_take1.wav,tʃ ɪ m
+data/recordings/speaker_2/bath_00_take1.wav,b a θ
+data/recordings/speaker_2/ear_00_take1.wav,ɪ ɹ
+data/recordings/speaker_2/ear_01_take1.wav,ɛ ɹ
+data/recordings/speaker_2/speech_00_take1.wav,s p i tʃ
+data/recordings/speaker_2/speech_01_take1.wav,p i tʃ
+data/recordings/speaker_2/speech_02_take1.wav,s i dʒ
+data/recordings/speaker_2/plant_00_take1.wav,p l æ n t
+data/recordings/speaker_2/plant_01_take1.wav,h ʌ n t
+data/recordings/speaker_2/plant_02_take1.wav,p l æ t
+data/recordings/speaker_2/make_00_take1.wav,m eɪ k
+data/recordings/speaker_2/make_01_take1.wav,m ɛ n
+data/recordings/speaker_2/leave_00_take1.wav,l i v
+data/recordings/speaker_2/leave_01_take1.wav,n i
+data/recordings/speaker_2/leave_02_take1.wav,l u
+data/recordings/speaker_2/chief_00_take1.wav,tʃ i f
+data/recordings/speaker_2/chief_01_take1.wav,t tʃ i l
+data/recordings/speaker_2/stuff_01_take1.wav,t ʌ f
+data/recordings/speaker_2/stuff_02_take1.wav,s ʌ f
+data/recordings/speaker_2/nice_00_take1.wav,l aɪ s
+data/recordings/speaker_2/nice_01_take1.wav,l æ ʃ
+data/recordings/speaker_2/nice_02_take1.wav,n aɪ
+data/recordings/speaker_2/any_00_take1.wav,ɛ m i
+data/recordings/speaker_2/any_01_take1.wav,ɔ l n u
+data/recordings/speaker_2/very_00_take1.wav,v ɛ ɹ i ʌ ŋ
+data/recordings/speaker_2/parrot_00_take1.wav,p ɛ ɹ ʌ θ
+data/recordings/speaker_2/parrot_02_take1.wav,p æ ɹ oʊ
+data/recordings/speaker_2/monkey_00_take1.wav,m æ ŋ k u
+data/recordings/speaker_2/monkey_01_take1.wav,m ʌ n k ɛ
+data/recordings/speaker_2/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings/speaker_2/tiger_01_take1.wav,k aɪ ɡ ɚ
+data/recordings/speaker_2/apple_00_take1.wav,æ p ʌ l
+data/recordings/speaker_2/apple_01_take1.wav,æ p o
+data/recordings/speaker_2/pizza_00_take1.wav,p i t s æ m
+data/recordings/speaker_2/pizza_01_take1.wav,p i dʒ ʌ
+data/recordings/speaker_2/rabbit_00_take1.wav,ɹ æ b ʌ t
+data/recordings/speaker_2/rabbit_01_take1.wav,ɹ æ b ɚ
+data/recordings/speaker_2/rabbit_02_take1.wav,ɹ æ m p ʌ d
+data/recordings/speaker_2/trouser_00_take1.wav,k ɹ ɑ ð ɚ
+data/recordings/speaker_2/trouser_01_take1.wav,t aʊ z ɚ
+data/recordings/speaker_2/trouser_02_take1.wav,h ɑ z ʌ
+data/recordings/speaker_2/laptop_00_take1.wav,l æ p t ɑ p
+data/recordings/speaker_2/laptop_01_take1.wav,l æ p t ɑ p
+data/recordings/speaker_2/laptop_02_take1.wav,l æ p k ɑ p
+data/recordings/speaker_2/pencil_00_take1.wav,p ɛ n f ɪ l m
+data/recordings/speaker_2/pencil_01_take1.wav,p ɛ n tʃ ʌ l
+data/recordings/speaker_2/pencil_03_take1.wav,ɪ n s ɛ l
+data/recordings/speaker_2/granny_01_take1.wav,w ɚ m ʊ
+data/recordings/speaker_2/granny_02_take1.wav,m ʌ n i
+data/recordings/speaker_2/earring_00_take1.wav,ɪ ɹ ɪ ŋ
+data/recordings/speaker_2/earring_01_take1.wav,v ɛ ɹ i
+data/recordings/speaker_2/english_00_take1.wav,ɪ ŋ ɡ l ʌ n v
+data/recordings/speaker_2/english_01_take1.wav,ɛ ŋ ɡ ʌ l f
+data/recordings/speaker_2/english_02_take1.wav,ɪ ŋ ɡ l ɪʃ
+data/recordings/speaker_2/difficult_01_take1.wav,θ ɛ f ɚ k ɑ
+data/recordings/speaker_2/difficult_02_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/speaker_2/difficult_03_take1.wav,j ɛ b ɚ k w ɑ l k
+data/recordings/speaker_2/celebrate_00_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/speaker_2/celebrate_02_take1.wav,s o l b ɹ ɛ d
+data/recordings/speaker_2/kangaroo_00_take1.wav,k æ ŋ ɡ ɚ ɹ u
+data/recordings/speaker_2/kangaroo_01_take1.wav,k l ɑ ŋ ɡ ɚ ʊ
+data/recordings/speaker_2/tomato_00_take1.wav,t ʌ m a t oʊ
+data/recordings/speaker_2/tomato_01_take1.wav,m a ɹ t ɚ
+data/recordings/speaker_2/tomato_02_take1.wav,k ʌ m a t oʊ
+data/recordings/speaker_2/tomato_03_take1.wav,n u æ t ɚ ʌ
+data/recordings/speaker_2/dinosaur_00_take1.wav,d aɪ n ʌ s ɔ
+data/recordings/speaker_2/dinosaur_01_take1.wav,b eɪ l ʌ s ɔ
+data/recordings/speaker_2/dinosaur_02_take1.wav,ɡ aɪ n ʌ s ɔ
+data/recordings/speaker_2/potato_00_take1.wav,p ʌ t ɛ θ oʊ
+data/recordings/speaker_2/potato_01_take1.wav,k l eɪ t oʊ
+data/recordings/speaker_2/potato_02_take1.wav,p ɑ t ɪ d
+data/recordings/speaker_2/potato_03_take1.wav,p oʊ k eɪ t
+data/recordings/speaker_2/alphabet_01_take1.wav,ʌ l f ɛ m i
+data/recordings/speaker_2/alphabet_02_take1.wav,æ l f ʌ b ɛ t
+data/recordings/speaker_2/animal_02_take1.wav,æ n ʌ m ʌ
+data/recordings/speaker_2/animal_03_take1.wav,æ m ʌ n
+data/recordings/speaker_2/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_2/elephant_01_take1.wav,ɛ l f ʌ n
+data/recordings/speaker_2/elephant_02_take1.wav,ɛ l ʌ f o ŋ
+data/recordings/speaker_2/elephant_03_take1.wav,ɛ l i f ɹ ʌ n t
+data/recordings/speaker_2/banana_00_take1.wav,b ʌ n a n ʌ
+data/recordings/speaker_2/banana_01_take1.wav,l æ n ʌ
+data/recordings/speaker_2/banana_02_take1.wav,m ʌ l æ m ʌ
+data/recordings/speaker_2/banana_03_take1.wav,b ʌ n æ n ʌ
+data/recordings/speaker_2/butterfly_00_take1.wav,f ʌ ɹ ɚ f l aɪ z
+data/recordings/speaker_2/caterpillar_01_take1.wav,k æ k ɚ p ɪ l ɚ
+data/recordings/speaker_2/caterpillar_02_take1.wav,k æ p ʌ l ɚ
+data/recordings/speaker_2/watermelon_00_take1.wav,w ɔ t ɚ m ɛ l ʌ n
+data/recordings/speaker_2/watermelon_01_take1.wav,w m ʌ ʌ n
+data/recordings/speaker_2/watermelon_02_take1.wav,w ɑ n ʌ ɡ ʌ n ʌ
+data/recordings/speaker_2/helicopter_00_take1.wav,h ɛ l ʌ k ɑ p t ɚ
+data/recordings/speaker_2/helicopter_01_take1.wav,h ɛ l k ɑ p t ɚ
+data/recordings/speaker_2/helicopter_02_take1.wav,h ɛ l ʌ k æ θ ɚ
+data/recordings/speaker_2/alligator_01_take1.wav,æ l ɡ eɪ t ɚ
+data/recordings/speaker_2/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/speaker_2/television_01_take1.wav,t ɛ l v ɪ ʒ ʌ n
+data/recordings/speaker_2/television_02_take1.wav,t ɛ l v ɪ dʒ ɚ
+data/recordings/speaker_2/television_03_take1.wav,n ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/speaker_2/avocado_00_take1.wav,æ v ʌ k ɑ d o
+data/recordings/speaker_2/avocado_01_take1.wav,ʌ v k aɪ ɹ oʊ
+data/recordings/speaker_2/macaroni_00_take1.wav,m æ k ɚ oʊ n i
+data/recordings/speaker_2/macaroni_01_take1.wav,m ʌ k ɹ oʊ n i ʌ m
+data/recordings/speaker_3_shona/cat_00_take1.wav,k æ t s
+data/recordings/speaker_3_shona/cat_01_take1.wav,k æ
+data/recordings/speaker_3_shona/cat_02_take1.wav,k ʌ k k
+data/recordings/speaker_3_shona/dog_00_take1.wav,d ɑ ɡ k
+data/recordings/speaker_3_shona/dog_01_take1.wav,d o
+data/recordings/speaker_3_shona/dog_02_take1.wav,ɡ ɑ ɡ
+data/recordings/speaker_3_shona/up_00_take1.wav,ʌ p
+data/recordings/speaker_3_shona/up_01_take1.wav,æ
+data/recordings/speaker_3_shona/up_02_take1.wav,u p
+data/recordings/speaker_3_shona/run_00_take1.wav,ɹ ʌ n
+data/recordings/speaker_3_shona/run_01_take1.wav,l ʌ n
+data/recordings/speaker_3_shona/run_02_take1.wav,ɹ ɑ
+data/recordings/speaker_3_shona/tab_00_take1.wav,t æ m
+data/recordings/speaker_3_shona/tab_01_take1.wav,k æ m p
+data/recordings/speaker_3_shona/tab_02_take1.wav,t ɛ
+data/recordings/speaker_3_shona/sip_00_take1.wav,s ɪ p
+data/recordings/speaker_3_shona/sip_01_take1.wav,tʃ ɪ p
+data/recordings/speaker_3_shona/sip_02_take1.wav,s i
+data/recordings/speaker_3_shona/lit_00_take1.wav,l ɪ d z
+data/recordings/speaker_3_shona/lit_01_take1.wav,l ɪ k
+data/recordings/speaker_3_shona/lit_02_take1.wav,l i t
+data/recordings/speaker_3_shona/thin_00_take1.wav,θ ɪ n
+data/recordings/speaker_3_shona/thin_01_take1.wav,dʒ ɪ n
+data/recordings/speaker_3_shona/bath_00_take1.wav,p æ s
+data/recordings/speaker_3_shona/bath_01_take1.wav,b æ tʃ
+data/recordings/speaker_3_shona/ear_00_take1.wav,i ɚ
+data/recordings/speaker_3_shona/ear_01_take1.wav,ɛ ɹ
+data/recordings/speaker_3_shona/speech_00_take1.wav,s p i tʃ
+data/recordings/speaker_3_shona/speech_01_take1.wav,p i tʃ
+data/recordings/speaker_3_shona/speech_02_take1.wav,s i t ʃ
+data/recordings/speaker_3_shona/plant_00_take1.wav,p l æ ɪ n t
+data/recordings/speaker_3_shona/plant_02_take1.wav,p l ɑ t
+data/recordings/speaker_3_shona/make_00_take1.wav,m ɪ k
+data/recordings/speaker_3_shona/make_01_take1.wav,m i
+data/recordings/speaker_3_shona/leave_00_take1.wav,l i v
+data/recordings/speaker_3_shona/leave_01_take1.wav,l i
+data/recordings/speaker_3_shona/leave_02_take1.wav,l ɪ v
+data/recordings/speaker_3_shona/chief_00_take1.wav,tʃ i f
+data/recordings/speaker_3_shona/chief_01_take1.wav,tʃ i
+data/recordings/speaker_3_shona/stuff_00_take1.wav,s t ʌ f
+data/recordings/speaker_3_shona/stuff_01_take1.wav,t ʌ f
+data/recordings/speaker_3_shona/stuff_02_take1.wav,s ʌ f
+data/recordings/speaker_3_shona/nice_00_take1.wav,n aɪ s
+data/recordings/speaker_3_shona/nice_01_take1.wav,n aɪ tʃ
+data/recordings/speaker_3_shona/nice_02_take1.wav,n a
+data/recordings/speaker_3_shona/any_00_take1.wav,ɛ m i
+data/recordings/speaker_3_shona/any_01_take1.wav,o n m i
+data/recordings/speaker_3_shona/very_00_take1.wav,t f ɛ ɹ i
+data/recordings/speaker_3_shona/very_01_take1.wav,v ɪ ɹ i
+data/recordings/speaker_3_shona/parrot_00_take1.wav,p ɛ ɹ ʌ t
+data/recordings/speaker_3_shona/parrot_01_take1.wav,p æ ɹ ɔ t
+data/recordings/speaker_3_shona/parrot_02_take1.wav,p ɛ ɹ ʌ l
+data/recordings/speaker_3_shona/monkey_00_take1.wav,m ʌ ŋ k i
+data/recordings/speaker_3_shona/monkey_01_take1.wav,m ɑ n k eɪ
+data/recordings/speaker_3_shona/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings/speaker_3_shona/tiger_01_take1.wav,k æ ɡ ɚ
+data/recordings/speaker_3_shona/apple_00_take1.wav,æ b ʌ l
+data/recordings/speaker_3_shona/apple_01_take1.wav,ɛ p ɚ
+data/recordings/speaker_3_shona/pizza_00_take1.wav,p i t ɚ
+data/recordings/speaker_3_shona/pizza_01_take1.wav,p i tʃ ɚ
+data/recordings/speaker_3_shona/rabbit_00_take1.wav,æ b ʌ t
+data/recordings/speaker_3_shona/rabbit_01_take1.wav,ɹ æ b ɪ
+data/recordings/speaker_3_shona/rabbit_02_take1.wav,ɹ æ b b ɪ t
+data/recordings/speaker_3_shona/trouser_00_take1.wav,t ɹ a z ɚ
+data/recordings/speaker_3_shona/trouser_01_take1.wav,t æ l z ʌ
+data/recordings/speaker_3_shona/trouser_02_take1.wav,k ɹ a z ɚ
+data/recordings/speaker_3_shona/laptop_00_take1.wav,l æ p t ɑ p
+data/recordings/speaker_3_shona/laptop_01_take1.wav,l æ p t o
+data/recordings/speaker_3_shona/laptop_02_take1.wav,æ b k ɑ p
+data/recordings/speaker_3_shona/pencil_00_take1.wav,k æ n t s ʌ l
+data/recordings/speaker_3_shona/pencil_01_take1.wav,p ɛ n tʃ ʌ l
+data/recordings/speaker_3_shona/pencil_02_take1.wav,m ɛ n t ʌ l
+data/recordings/speaker_3_shona/pencil_03_take1.wav,p ɪ n d s ɪ l
+data/recordings/speaker_3_shona/granny_00_take1.wav,ɡ ɹ æ m i
+data/recordings/speaker_3_shona/granny_01_take1.wav,ɡ æ m i
+data/recordings/speaker_3_shona/granny_02_take1.wav,m ɛ n i
+data/recordings/speaker_3_shona/earring_00_take1.wav,ɪ ɹ i
+data/recordings/speaker_3_shona/earring_01_take1.wav,ɪ ɹ i
+data/recordings/speaker_3_shona/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/speaker_3_shona/english_01_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/speaker_3_shona/english_02_take1.wav,ɪ ŋ ɡ l ɪ t
+data/recordings/speaker_3_shona/difficult_00_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/speaker_3_shona/difficult_01_take1.wav,d ɪ f ʌ k ʌ l
+data/recordings/speaker_3_shona/difficult_02_take1.wav,d ɪ f k ɔ ɹ ɹ t s
+data/recordings/speaker_3_shona/difficult_03_take1.wav,d ʒ ɪ f ɪ k ʌ l t
+data/recordings/speaker_3_shona/celebrate_00_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/speaker_3_shona/celebrate_01_take1.wav,s ɛ l ʌ b e t
+data/recordings/speaker_3_shona/celebrate_02_take1.wav,s ɛ l b ɹ ɪ d
+data/recordings/speaker_3_shona/kangaroo_00_take1.wav,k æ ŋ ɡ ɚ ɹ u
+data/recordings/speaker_3_shona/kangaroo_01_take1.wav,k æ ŋ ɡ ɚ u
+data/recordings/speaker_3_shona/tomato_00_take1.wav,t ɚ m i t ʌ l
+data/recordings/speaker_3_shona/tomato_01_take1.wav,ɡ ɹ e t o l
+data/recordings/speaker_3_shona/tomato_02_take1.wav,k ʌ m e t ʌ l
+data/recordings/speaker_3_shona/tomato_03_take1.wav,n ɚ m eɪ t ʌ l
+data/recordings/speaker_3_shona/dinosaur_00_take1.wav,d aɪ n ʌ s ɔ
+data/recordings/speaker_3_shona/dinosaur_01_take1.wav,n eɪ m ʌ s ɔ
+data/recordings/speaker_3_shona/dinosaur_02_take1.wav,ɡ eɪ m ʌ s ʌ l
+data/recordings/speaker_3_shona/potato_00_take1.wav,p ʌ t i d ʌ l
+data/recordings/speaker_3_shona/potato_01_take1.wav,k eɪ t o
+data/recordings/speaker_3_shona/potato_02_take1.wav,p ɔ l k eɪ t o
+data/recordings/speaker_3_shona/potato_03_take1.wav,p o k eɪ t o l
+data/recordings/speaker_3_shona/alphabet_00_take1.wav,æ l f ʌ b ɪ t
+data/recordings/speaker_3_shona/alphabet_01_take1.wav,æ l f e b ɪ t s
+data/recordings/speaker_3_shona/alphabet_02_take1.wav,æ l f ʌ d b i
+data/recordings/speaker_3_shona/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/speaker_3_shona/animal_01_take1.wav,ɛ m n eɪ m ʌ l
+data/recordings/speaker_3_shona/animal_02_take1.wav,æ n ʌ m ʌ n
+data/recordings/speaker_3_shona/animal_03_take1.wav,æ n ʌ m ʌ l
+data/recordings/speaker_3_shona/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_3_shona/elephant_01_take1.wav,ɛ l f ʌ n t
+data/recordings/speaker_3_shona/elephant_02_take1.wav,ɛ l ʌ f ʌ n
+data/recordings/speaker_3_shona/elephant_03_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_3_shona/banana_00_take1.wav,b ɚ n ɑ n
+data/recordings/speaker_3_shona/banana_02_take1.wav,m ʌ n ɑ n ʌ
+data/recordings/speaker_3_shona/banana_03_take1.wav,b o n n ʌ n ʌ
+data/recordings/speaker_3_shona/butterfly_00_take1.wav,b ʌ t ɚ f l a
+data/recordings/speaker_3_shona/butterfly_01_take1.wav,b ʌ t ɚ f a
+data/recordings/speaker_3_shona/butterfly_02_take1.wav,b ʌ d f l a
+data/recordings/speaker_3_shona/caterpillar_00_take1.wav,k æ t ɚ p ɪ l ɚ
+data/recordings/speaker_3_shona/caterpillar_01_take1.wav,k æ k ʌ p ɪ l ɚ
+data/recordings/speaker_3_shona/caterpillar_02_take1.wav,k æ t p ɪ l ɚ
+data/recordings/speaker_3_shona/watermelon_00_take1.wav,w ɔ t ɚ m ɛ d ʌ n
+data/recordings/speaker_3_shona/watermelon_01_take1.wav,w ɛ m ɪ l ʌ n
+data/recordings/speaker_3_shona/watermelon_02_take1.wav,w ʌ n ɚ m ɪ l ʌ n
+data/recordings/speaker_3_shona/helicopter_00_take1.wav,ɛ l ʌ k ɑ p t ɚ
+data/recordings/speaker_3_shona/helicopter_01_take1.wav,h ɛ l k ɑ p t ɚ
+data/recordings/speaker_3_shona/helicopter_02_take1.wav,h ɛ l ɪ k ɔ t ɚ
+data/recordings/speaker_3_shona/alligator_00_take1.wav,æ l ʌ ɡ eɪ t ɚ
+data/recordings/speaker_3_shona/alligator_01_take1.wav,æ l ɡ eɪ t ɚ
+data/recordings/speaker_3_shona/alligator_02_take1.wav,æ l ʌ ɡ e k ʌ
+data/recordings/speaker_3_shona/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/speaker_3_shona/television_01_take1.wav,t ɛ l v ɪ ʒ ʌ n
+data/recordings/speaker_3_shona/television_03_take1.wav,n ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/speaker_3_shona/avocado_00_take1.wav,æ v ʌ k æ d ʌ l
+data/recordings/speaker_3_shona/avocado_01_take1.wav,æ f k ɛ d ʌ l
+data/recordings/speaker_3_shona/avocado_02_take1.wav,æ v ɚ k ɛ ɡ ʌ l
+data/recordings/speaker_3_shona/macaroni_00_take1.wav,m æ k ɚ oʊ n i
+data/recordings/speaker_3_shona/macaroni_01_take3.wav,m æ k ɚ oʊ n i
+data/recordings/speaker_4_zulu/cat_00_take1.wav,k æ t
+data/recordings/speaker_4_zulu/cat_01_take1.wav,k æ
+data/recordings/speaker_4_zulu/cat_02_take1.wav,k æ k
+data/recordings/speaker_4_zulu/dog_00_take1.wav,d ɑ ɡ
+data/recordings/speaker_4_zulu/dog_01_take1.wav,d ɑ
+data/recordings/speaker_4_zulu/dog_02_take1.wav,ɡ ɑ ɡ
+data/recordings/speaker_4_zulu/up_00_take1.wav,ʌ p
+data/recordings/speaker_4_zulu/up_01_take1.wav,ɑ
+data/recordings/speaker_4_zulu/up_02_take1.wav,u p
+data/recordings/speaker_4_zulu/up_02_take2.wav,u p
+data/recordings/speaker_4_zulu/run_00_take1.wav,ɹ ʌ n
+data/recordings/speaker_4_zulu/run_01_take1.wav,n ʌ n b
+data/recordings/speaker_4_zulu/run_02_take1.wav,ɹ ɑ
+data/recordings/speaker_4_zulu/tab_00_take1.wav,k æ b
+data/recordings/speaker_4_zulu/tab_01_take1.wav,k æ m b
+data/recordings/speaker_4_zulu/tab_02_take1.wav,t æ
+data/recordings/speaker_4_zulu/sip_00_take1.wav,s ɪ p
+data/recordings/speaker_4_zulu/sip_01_take1.wav,tʃ ɪ p
+data/recordings/speaker_4_zulu/sip_02_take1.wav,s i p
+data/recordings/speaker_4_zulu/lit_00_take1.wav,l ɛ t
+data/recordings/speaker_4_zulu/lit_01_take1.wav,l eɪ k
+data/recordings/speaker_4_zulu/lit_02_take1.wav,l i t
+data/recordings/speaker_4_zulu/thin_00_take1.wav,ɛ n
+data/recordings/speaker_4_zulu/thin_01_take1.wav,tʃ ɪ n
+data/recordings/speaker_4_zulu/bath_00_take1.wav,b ɑ θ
+data/recordings/speaker_4_zulu/bath_01_take1.wav,b æ tʃ
+data/recordings/speaker_4_zulu/ear_00_take1.wav,i ɹ
+data/recordings/speaker_4_zulu/ear_01_take1.wav,ɛ ɹ
+data/recordings/speaker_4_zulu/speech_00_take1.wav,s p i tʃ
+data/recordings/speaker_4_zulu/speech_01_take1.wav,p i tʃ
+data/recordings/speaker_4_zulu/speech_02_take1.wav,s i tʃ
+data/recordings/speaker_4_zulu/plant_00_take1.wav,p l æ n t
+data/recordings/speaker_4_zulu/plant_01_take1.wav,p ɑ n t
+data/recordings/speaker_4_zulu/plant_02_take1.wav,p l ɑ t
+data/recordings/speaker_4_zulu/make_00_take1.wav,m ɪ k
+data/recordings/speaker_4_zulu/make_01_take1.wav,m e
+data/recordings/speaker_4_zulu/leave_00_take1.wav,l i v
+data/recordings/speaker_4_zulu/leave_01_take1.wav,l i l ʌ l ɪ ŋ k
+data/recordings/speaker_4_zulu/leave_02_take1.wav,l ɪ v
+data/recordings/speaker_4_zulu/leave_02_take2.wav,l ɪ v
+data/recordings/speaker_4_zulu/chief_00_take1.wav,tʃ i f
+data/recordings/speaker_4_zulu/chief_01_take1.wav,tʃ i
+data/recordings/speaker_4_zulu/stuff_00_take1.wav,s t ʌ f
+data/recordings/speaker_4_zulu/stuff_01_take1.wav,t ʌ f
+data/recordings/speaker_4_zulu/stuff_02_take1.wav,s ʌ f
+data/recordings/speaker_4_zulu/nice_00_take1.wav,n aɪ s
+data/recordings/speaker_4_zulu/nice_01_take1.wav,n aɪ tʃ
+data/recordings/speaker_4_zulu/nice_02_take1.wav,n o
+data/recordings/speaker_4_zulu/any_00_take1.wav,æ n i
+data/recordings/speaker_4_zulu/any_01_take1.wav,eɪ n i
+data/recordings/speaker_4_zulu/very_00_take1.wav,v ɛ ɹ i
+data/recordings/speaker_4_zulu/very_01_take1.wav,v ɛ ɹ i
+data/recordings/speaker_4_zulu/parrot_00_take1.wav,p æ ɹ ʌ t
+data/recordings/speaker_4_zulu/parrot_01_take1.wav,p ɛ ɹ ɑ k t
+data/recordings/speaker_4_zulu/parrot_02_take1.wav,p ɛ ɹ o
+data/recordings/speaker_4_zulu/monkey_00_take1.wav,m ʌ ŋ k i
+data/recordings/speaker_4_zulu/monkey_01_take1.wav,m ɔ n k i
+data/recordings/speaker_4_zulu/tiger_00_take1.wav,t aɪ ɡ ɚ
+data/recordings/speaker_4_zulu/tiger_01_take1.wav,d aɪ ɡ ɚ
+data/recordings/speaker_4_zulu/apple_00_take1.wav,æ p ʌ l
+data/recordings/speaker_4_zulu/apple_01_take1.wav,æ p ʌ l
+data/recordings/speaker_4_zulu/pizza_00_take1.wav,p i t ɚ
+data/recordings/speaker_4_zulu/pizza_01_take1.wav,p ɪ tʃ ɚ
+data/recordings/speaker_4_zulu/rabbit_00_take1.wav,ɡ ɹ æ b ʌ t
+data/recordings/speaker_4_zulu/rabbit_01_take1.wav,ɹ æ b i
+data/recordings/speaker_4_zulu/rabbit_02_take1.wav,ɹ æ b ʌ t
+data/recordings/speaker_4_zulu/trouser_00_take1.wav,t ɹ a z ɚ
+data/recordings/speaker_4_zulu/trouser_01_take1.wav,t a z ɚ
+data/recordings/speaker_4_zulu/trouser_02_take1.wav,k ɹ a z ɚ
+data/recordings/speaker_4_zulu/laptop_00_take1.wav,l æ p t ɑ p
+data/recordings/speaker_4_zulu/laptop_01_take1.wav,l æ p t ɚ
+data/recordings/speaker_4_zulu/laptop_02_take1.wav,l æ p ɡ ɑ p
+data/recordings/speaker_4_zulu/pencil_00_take1.wav,p ɛ n s ʌ l
+data/recordings/speaker_4_zulu/pencil_01_take1.wav,p ɛ n ʃ ʌ l
+data/recordings/speaker_4_zulu/pencil_02_take1.wav,m ɛ n t ʌ l
+data/recordings/speaker_4_zulu/pencil_03_take1.wav,p ɛ n s ɪ l
+data/recordings/speaker_4_zulu/granny_00_take1.wav,ɡ ɹ æ n i
+data/recordings/speaker_4_zulu/granny_01_take1.wav,ɡ æ n i
+data/recordings/speaker_4_zulu/granny_02_take1.wav,n æ n i
+data/recordings/speaker_4_zulu/earring_00_take1.wav,ɪ ɹ ɪ ŋ
+data/recordings/speaker_4_zulu/earring_01_take1.wav,j ɪ ɹ i
+data/recordings/speaker_4_zulu/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/speaker_4_zulu/english_01_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/speaker_4_zulu/english_02_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/speaker_4_zulu/difficult_00_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/speaker_4_zulu/difficult_01_take1.wav,d ɪ f ʌ k ʌ l
+data/recordings/speaker_4_zulu/difficult_02_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/speaker_4_zulu/difficult_03_take1.wav,ɡ ɛ f ɪ k ɡ ʌ l t
+data/recordings/speaker_4_zulu/celebrate_00_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/speaker_4_zulu/celebrate_01_take1.wav,s ɛ l ʌ b ɹ eɪ t
+data/recordings/speaker_4_zulu/celebrate_02_take1.wav,s ɛ l b ɹ i t
+data/recordings/speaker_4_zulu/kangaroo_00_take1.wav,ɡ æ ŋ ɡ ʌ ɹ u
+data/recordings/speaker_4_zulu/kangaroo_01_take1.wav,k æ ŋ ɡ ɹ u
+data/recordings/speaker_4_zulu/tomato_00_take1.wav,t ʌ m ɑ ɹ t o
+data/recordings/speaker_4_zulu/tomato_01_take1.wav,m ɑ t ʌ l
+data/recordings/speaker_4_zulu/tomato_02_take1.wav,ɡ ʌ m ɑ ɹ t oʊ
+data/recordings/speaker_4_zulu/tomato_03_take1.wav,n u m a t o
+data/recordings/speaker_4_zulu/dinosaur_00_take1.wav,d aɪ n ʌ s ɔ
+data/recordings/speaker_4_zulu/dinosaur_01_take1.wav,n æ n ʌ ʃ ɔ ɹ
+data/recordings/speaker_4_zulu/dinosaur_02_take1.wav,ɡ aɪ n ʌ s ɔ
+data/recordings/speaker_4_zulu/potato_00_take1.wav,p ʌ t ɑ ɹ t o
+data/recordings/speaker_4_zulu/potato_01_take1.wav,t ɑ ɹ t ɚ
+data/recordings/speaker_4_zulu/potato_02_take1.wav,p ɔ t aɪ t ʌ l
+data/recordings/speaker_4_zulu/potato_03_take1.wav,b ɔ k a d o
+data/recordings/speaker_4_zulu/alphabet_00_take1.wav,æ l f ʌ b ɛ t
+data/recordings/speaker_4_zulu/alphabet_01_take1.wav,æ l f ʌ d b ɛ t
+data/recordings/speaker_4_zulu/alphabet_02_take1.wav,æ l f ʌ b ɪ
+data/recordings/speaker_4_zulu/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/speaker_4_zulu/animal_01_take1.wav,æ n ʌ m ʌ l
+data/recordings/speaker_4_zulu/animal_02_take1.wav,æ n ʌ m ʌ n
+data/recordings/speaker_4_zulu/animal_03_take1.wav,æ n ʌ m ʌ l
+data/recordings/speaker_4_zulu/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_4_zulu/elephant_01_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_4_zulu/elephant_02_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_4_zulu/elephant_03_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/speaker_4_zulu/banana_00_take1.wav,b ʌ n æ n ʌ
+data/recordings/speaker_4_zulu/banana_01_take1.wav,n æ n ʌ
+data/recordings/speaker_4_zulu/banana_02_take1.wav,m ʌ n æ n ʌ
+data/recordings/speaker_4_zulu/banana_03_take1.wav,b ɑ n ɑ n ʌ
+data/recordings/speaker_4_zulu/butterfly_00_take1.wav,b ʌ t ɚ f l a
+data/recordings/speaker_4_zulu/butterfly_01_take1.wav,b ʌ t ɚ f a
+data/recordings/speaker_4_zulu/butterfly_02_take1.wav,b ʌ t f l a
+data/recordings/speaker_4_zulu/caterpillar_00_take1.wav,k æ t ʌ p ɪ l ɚ
+data/recordings/speaker_4_zulu/caterpillar_01_take1.wav,k æ k ɚ p ɪ l ɚ
+data/recordings/speaker_4_zulu/caterpillar_02_take1.wav,k æ t p ɪ l ɚ
+data/recordings/speaker_4_zulu/watermelon_00_take1.wav,w ɔ t ɚ m ɛ l ʌ n
+data/recordings/speaker_4_zulu/watermelon_01_take1.wav,w ɔ ɹ m ɛ l ʌ n
+data/recordings/speaker_4_zulu/watermelon_02_take1.wav,w ɑ n ɚ m ɛ l ʌ n
+data/recordings/speaker_4_zulu/helicopter_00_take1.wav,h ɛ l ʌ k ɑ p t ɚ
+data/recordings/speaker_4_zulu/helicopter_01_take1.wav,h ɛ l ʌ k ɑ p t ɚ
+data/recordings/speaker_4_zulu/helicopter_02_take1.wav,h ɛ l i k ɑ p t ɚ
+data/recordings/speaker_4_zulu/alligator_00_take1.wav,æ l ʌ ɡ eɪ t ɚ
+data/recordings/speaker_4_zulu/alligator_01_take1.wav,æ l ɡ eɪ t ɚ
+data/recordings/speaker_4_zulu/alligator_02_take1.wav,æ l ʌ ɡ ɪ ɡ ɚ
+data/recordings/speaker_4_zulu/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/speaker_4_zulu/television_01_take1.wav,t ɛ l v ɪ ʒ ʌ n
+data/recordings/speaker_4_zulu/television_02_take1.wav,t ɛ l ʌ v ɪ dʒ ʌ n
+data/recordings/speaker_4_zulu/television_03_take1.wav,n æ n ʌ v ɪ dʒ ʌ n
+data/recordings/speaker_4_zulu/avocado_00_take1.wav,æ v ʌ k ɑ d o
+data/recordings/speaker_4_zulu/avocado_01_take1.wav,ʌ v k ɑ ɹ d o
+data/recordings/speaker_4_zulu/avocado_02_take1.wav,ʌ v ʌ k ɑ ɹ ɡ oʊ
+data/recordings/speaker_4_zulu/macaroni_00_take1.wav,m æ k ɚ oʊ n i
+data/recordings/speaker_4_zulu/macaroni_01_take1.wav,m æ k ɹ oʊ n i
+data/recordings/jon/cat_00_take1.wav,k ʌ t
+data/recordings/jon/cat_01_take1.wav,k ʌ
+data/recordings/jon/dog_00_take1.wav,d ɑ ɡ
+data/recordings/jon/dog_02_take1.wav,d ɑ ɡ
+data/recordings/georgian/cat_00_take1.wav,k æ t
+data/recordings/georgian/cat_01_take1.wav,k ʌ
+data/recordings/georgian/cat_02_take1.wav,ɡ ɛ ɹ ʌ k
+data/recordings/georgian/dog_00_take1.wav,d ɑ ɡ
+data/recordings/georgian/dog_01_take1.wav,d ɔ l t
+data/recordings/georgian/dog_02_take1.wav,ɡ oʊ l d
+data/recordings/georgian/up_00_take1.wav,t ɑ t t
+data/recordings/georgian/up_01_take1.wav,b ɔ
+data/recordings/georgian/up_02_take1.wav,t s ɔ p
+data/recordings/georgian/run_00_take1.wav,ɹ ʌ ŋ f ɪ ɹ ʌ
+data/recordings/georgian/run_01_take1.wav,n o
+data/recordings/georgian/run_02_take1.wav,ɹ ɑ ŋ tt
+data/recordings/georgian/tab_00_take1.wav,k æ b
+data/recordings/georgian/tab_01_take1.wav,l oʊ b d
+data/recordings/georgian/tab_02_take1.wav,k o
+data/recordings/georgian/sip_00_take1.wav,s ʌ p p u p t
+data/recordings/georgian/sip_02_take1.wav,ʃ i p
+data/recordings/georgian/lit_00_take1.wav,l ɪ k
+data/recordings/georgian/lit_01_take1.wav,l ɪ k ʌ v t p ɔ t
+data/recordings/georgian/lit_02_take1.wav,l i ɡ t ɹ u t i t
+data/recordings/georgian/thin_00_take1.wav,f ɪ n d
+data/recordings/georgian/thin_01_take1.wav,d tʃ ʌ n
+data/recordings/georgian/bath_00_take1.wav,k ɹ ʌ v ɑ l sʃ t
+data/recordings/georgian/bath_01_take1.wav,v ɑ d ɪ dʒ
+data/recordings/georgian/ear_00_take1.wav,ɡ i ɹ ʌ p
+data/recordings/georgian/ear_01_take1.wav,t ɪ s k l ɪ ɹ ɚ t t
+data/recordings/georgian/speech_00_take1.wav,s p i tʃ
+data/recordings/georgian/speech_01_take1.wav,p i tʃ
+data/recordings/georgian/speech_02_take1.wav,s i dʒ
+data/recordings/georgian/plant_00_take1.wav,p l ɑ d
+data/recordings/georgian/plant_01_take1.wav,p ɔɪ n t f
+data/recordings/georgian/plant_02_take1.wav,p l ɑ t
+data/recordings/georgian/make_00_take1.wav,m eɪ k t
+data/recordings/georgian/make_01_take1.wav,m eɪ
+data/recordings/georgian/leave_00_take1.wav,l i v
+data/recordings/georgian/leave_01_take1.wav,l i
+data/recordings/georgian/leave_02_take1.wav,l ɪ f
+data/recordings/georgian/chief_00_take1.wav,k ʊ k tʃ i f b
+data/recordings/georgian/chief_01_take1.wav,tʃ i
+data/recordings/georgian/stuff_00_take1.wav,s t ʌ f
+data/recordings/georgian/stuff_01_take1.wav,k ʌ f
+data/recordings/georgian/stuff_02_take1.wav,s ɔ f
+data/recordings/georgian/nice_00_take1.wav,n aɪ s
+data/recordings/georgian/nice_02_take1.wav,n o
+data/recordings/georgian/any_00_take1.wav,b ɪ n i
+data/recordings/georgian/any_01_take1.wav,eɪ n i
+data/recordings/georgian/very_00_take1.wav,v ɛ ɹ i ŋ
+data/recordings/georgian/very_01_take1.wav,v ɛ ɹ i
+data/recordings/georgian/parrot_00_take1.wav,b ɛ ɹ ʌ t
+data/recordings/georgian/parrot_01_take1.wav,l o ɹ ɑ t
+data/recordings/georgian/parrot_02_take1.wav,b æ ɹ o
+data/recordings/georgian/monkey_00_take1.wav,m ʌ l k i
+data/recordings/georgian/tiger_01_take1.wav,k w eɪ ɡ ʌ n
+data/recordings/georgian/apple_00_take1.wav,æ p ʌ l z
+data/recordings/georgian/apple_01_take1.wav,ɡ ʌ p ɚ
+data/recordings/georgian/pizza_00_take1.wav,b i z ʒ ʌ
+data/recordings/georgian/pizza_01_take1.wav,b i tʃ ɚ
+data/recordings/georgian/rabbit_00_take1.wav,ɹ ɑ b ɚ t
+data/recordings/georgian/rabbit_01_take1.wav,ɹ ʌ b ɚ
+data/recordings/georgian/rabbit_02_take1.wav,ɹ æ b ʌ t
+data/recordings/georgian/trouser_00_take2.wav,t ɹ a z ɚ
+data/recordings/georgian/trouser_01_take1.wav,t aʊ n ʃ ʌ m
+data/recordings/georgian/trouser_02_take1.wav,ɡ ɹ a s ɚ
+data/recordings/georgian/laptop_00_take1.wav,l æ p d ɑ p
+data/recordings/georgian/laptop_01_take1.wav,l æ p t ɑ f
+data/recordings/georgian/laptop_02_take1.wav,l æ p k ɑ p
+data/recordings/georgian/pencil_00_take1.wav,b ɪ ŋ s ʌ l
+data/recordings/georgian/pencil_01_take1.wav,b ɪ n tʃ ʌ l
+data/recordings/georgian/pencil_02_take1.wav,m ɛ n t ʌ l
+data/recordings/georgian/pencil_03_take1.wav,b i ʃ ɑ t
+data/recordings/georgian/granny_00_take1.wav,ɡ ɹ æ n i
+data/recordings/georgian/granny_01_take1.wav,ɡ ʌ n i
+data/recordings/georgian/granny_02_take1.wav,d ʌ n i
+data/recordings/georgian/earring_00_take1.wav,i ɹ b ɹ ɪ ŋ p
+data/recordings/georgian/earring_01_take1.wav,j u ɹ ɪ
+data/recordings/georgian/english_00_take1.wav,ɪ ŋ ɡ l ɪ ʃ
+data/recordings/georgian/english_01_take1.wav,ɪ ŋ l ɪ ʃ
+data/recordings/georgian/english_02_take1.wav,ɪ ŋ l ɪ tʃ
+data/recordings/georgian/difficult_00_take1.wav,d ɪ f ɪ k ʌ l t
+data/recordings/georgian/difficult_01_take1.wav,d ɪ f ɪ k ʌ l
+data/recordings/georgian/difficult_02_take1.wav,d ɪ f ʌ k ʌ l t
+data/recordings/georgian/difficult_03_take1.wav,d ɪ f ɪ k ʌ l t
+data/recordings/georgian/celebrate_00_take1.wav,s ɪ l ʌ b ɹ eɪ t
+data/recordings/georgian/celebrate_01_take1.wav,ɪ n ɚ b ɹ ɛ k t
+data/recordings/georgian/celebrate_02_take1.wav,s i l b ɹ ɪ d
+data/recordings/georgian/kangaroo_00_take1.wav,k æ ŋ ɡ ɚ ɹ u
+data/recordings/georgian/kangaroo_01_take1.wav,k æ ŋ d ʌ ɹ u p
+data/recordings/georgian/tomato_00_take1.wav,d ʌ m ɔ ɹ t ɚ
+data/recordings/georgian/tomato_01_take1.wav,m ɑ k ʌ m
+data/recordings/georgian/tomato_02_take1.wav,ɡ m ɑ t o
+data/recordings/georgian/tomato_03_take1.wav,n o m ɑ t u
+data/recordings/georgian/dinosaur_00_take1.wav,d aɪ n ʌ z ɔ ɹ b
+data/recordings/georgian/dinosaur_01_take1.wav,n oʊ n ɚ ʃ ɔ ɹ z
+data/recordings/georgian/dinosaur_02_take1.wav,tʃ aɪ n ʌ ʃ ɔ ɹ
+data/recordings/georgian/potato_00_take1.wav,w ɪ d d eɪ t ɚ
+data/recordings/georgian/potato_01_take1.wav,f eɪ t oʊ
+data/recordings/georgian/potato_02_take1.wav,h ɔ l d eɪ d o
+data/recordings/georgian/potato_03_take1.wav,b ɔ k ɑ t t ʌ m
+data/recordings/georgian/alphabet_00_take1.wav,æ l f ʌ b ɪ t
+data/recordings/georgian/alphabet_01_take1.wav,ɪ l f ɔ ɹ b ɪ t
+data/recordings/georgian/alphabet_02_take1.wav,ɛ l f ɑ m b i
+data/recordings/georgian/animal_00_take1.wav,æ n ʌ m ʌ l
+data/recordings/georgian/animal_01_take1.wav,ʌ n u b ɔ ɹ t
+data/recordings/georgian/animal_02_take1.wav,p ʌ n ɪ m ʌ n
+data/recordings/georgian/animal_03_take1.wav,p æ n l ɔ l
+data/recordings/georgian/elephant_00_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/georgian/elephant_01_take1.wav,ɪ l f ʌ n t
+data/recordings/georgian/elephant_02_take1.wav,ɛ l ʌ f ʌ n t
+data/recordings/georgian/elephant_03_take1.wav,ɪ l i f ʌ n t
+data/recordings/georgian/banana_00_take1.wav,w ʌ n ɔ ɹ m ʌ l
+data/recordings/georgian/banana_01_take1.wav,n ɔ ʊ n ɔ ɹ
+data/recordings/georgian/banana_02_take1.wav,m ʌ n n o l n ʊ
+data/recordings/georgian/banana_03_take1.wav,b ɑ ɛ l ʌ n ɚ
+data/recordings/georgian/butterfly_00_take1.wav,b ʌ t ɚ f l a
+data/recordings/georgian/butterfly_01_take1.wav,b ʌ t ɚ f l a
+data/recordings/georgian/butterfly_02_take1.wav,b ʌ t f l aɪ
+data/recordings/georgian/caterpillar_00_take1.wav,k æ t ʌ p ɪ l ɚ
+data/recordings/georgian/caterpillar_01_take1.wav,k ʌ k ɚ p ɪ l ɚ
+data/recordings/georgian/caterpillar_02_take1.wav,k ʌ p p ʌ l ɚ
+data/recordings/georgian/watermelon_00_take1.wav,w ɔ l t ɚ m ɪ l ʌ n
+data/recordings/georgian/watermelon_01_take1.wav,w ɔ m ɪ l ʌ n
+data/recordings/georgian/watermelon_02_take1.wav,w ɔ n ɚ m ɪ l ʌ n
+data/recordings/georgian/helicopter_00_take1.wav,h ɛ l i k ɑ p t ɚ
+data/recordings/georgian/helicopter_01_take1.wav,l o k ɑ p t ɚ ɹ
+data/recordings/georgian/helicopter_02_take1.wav,ɛ l i k ɑ t ɚ
+data/recordings/georgian/alligator_00_take1.wav,æ l ɪ ɡ eɪ t t ɹ u
+data/recordings/georgian/alligator_01_take1.wav,p ɛ l ɡ ɹ eɪ t ʌ n
+data/recordings/georgian/alligator_02_take1.wav,æ l ʌ ɡ e ɡ ɚ
+data/recordings/georgian/television_00_take1.wav,t ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/georgian/television_01_take1.wav,d ʌ l v ɪ ʒ ʌ n
+data/recordings/georgian/television_02_take1.wav,d ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/georgian/television_03_take1.wav,n ɛ l ʌ v ɪ ʒ ʌ n
+data/recordings/georgian/avocado_00_take1.wav,ɔ f ʊ k o l d ʌ
+data/recordings/georgian/avocado_01_take1.wav,ɑ f k ɑ d u
+data/recordings/georgian/avocado_02_take1.wav,oʊ v ʌ k ɑ ɹ ɡ oʊ
+data/recordings/georgian/macaroni_00_take1.wav,m ʌ k ɚ oʊ n i
+data/recordings/georgian/macaroni_01_take1.wav,m ʌ ɡ ɹ oʊ n i
+data/recordings/speaker_2833_afrikaans/cat_00_take1.wav,k æ t
+data/recordings/speaker_37495_afrikaans/cat_00_take1.wav,k æ t
+data/recordings/speaker_37495_afrikaans/cat_01_take1.wav,k æ
+data/recordings/speaker_37495_afrikaans/cat_02_take1.wav,tʃ æ k
+data/recordings/speaker_37495_afrikaans/dog_00_take1.wav,d ɑ ɡ
+data/recordings/speaker_37495_afrikaans/dog_01_take1.wav,d ɑ
+data/recordings/speaker_37495_afrikaans/up_00_take1.wav,ʌ p
+data/recordings/speaker_37495_afrikaans/up_01_take1.wav,b ʌ
+data/recordings/speaker_37495_afrikaans/up_02_take1.wav,b u k
+data/recordings/speaker_37495_afrikaans/run_00_take1.wav,b ɹ ʌ n
+data/recordings/speaker_37495_afrikaans/run_01_take1.wav,n ʌ n
+data/recordings/speaker_37495_afrikaans/run_02_take1.wav,ɹ ʌ
+data/recordings/speaker_37495_afrikaans/tab_00_take1.wav,t æ b
+data/recordings/speaker_37495_afrikaans/tab_01_take1.wav,k æ b
+data/recordings/speaker_37495_afrikaans/tab_02_take1.wav,k æ
+data/recordings/speaker_37495_afrikaans/sip_00_take1.wav,s ɛ m
+data/recordings/speaker_37495_afrikaans/sip_01_take1.wav,tʃ ʌ m p
+data/recordings/a_rakow/cat_01_take1.wav,k æ
+data/recordings/a_rakow/cat_02_take1.wav,k æ
+data/recordings/a_rakow/dog_00_take1.wav,d ɑ l
+data/recordings/a_rakow/dog_01_take1.wav,d ɑ
+data/recordings/a_rakow/dog_02_take1.wav,ɡ ɑ m
+data/recordings/a_rakow/up_00_take1.wav,ʌ p
+data/recordings/a_rakow/up_01_take1.wav,ʌ
+data/recordings/a_rakow/up_02_take1.wav,b u
+data/recordings/a_rakow/run_00_take1.wav,b æ n d
+data/recordings/a_rakow/run_01_take1.wav,ʌ n
+data/recordings/a_rakow/run_02_take1.wav,ɹ m m ʌ m
+data/recordings/a_rakow/tab_00_take1.wav,ɡ æ b
+data/recordings/a_rakow/tab_01_take1.wav,æ b
+data/recordings/a_rakow/tab_02_take1.wav,t ɑ
+data/recordings/a_rakow/sip_00_take1.wav,ʌ f
+data/recordings/a_rakow/sip_01_take1.wav,ʃ ɪ p
+data/recordings/a_rakow/sip_02_take1.wav,ʃ i p
+data/recordings/a_rakow/lit_00_take1.wav,l ɪ t
+data/recordings/a_rakow/lit_01_take1.wav,b l æ k
+data/recordings/a_rakow/lit_02_take1.wav,l e ʌ t
+data/recordings/a_rakow/thin_00_take1.wav,f ɛ n
+data/recordings/a_rakow/thin_01_take1.wav,ɚ n i
+data/recordings/a_rakow/bath_01_take1.wav,b ɑ dʒ
+data/recordings/a_rakow/ear_00_take1.wav,i
+data/recordings/a_rakow/ear_01_take1.wav,ɪ ŋʒ ɚ
+data/recordings/a_rakow/speech_00_take1.wav,s p i tʃ
+data/recordings/a_rakow/speech_01_take1.wav,l i n tʃ
+data/recordings/a_rakow/speech_02_take1.wav,θ i m ŋ ʃ
+data/recordings/a_rakow/plant_00_take1.wav,b l ɑ n d
+data/recordings/a_rakow/plant_01_take1.wav,æ t
+data/recordings/a_rakow/make_00_take1.wav,m eɪ k
+data/recordings/a_rakow/make_01_take1.wav,m e
+data/recordings/a_rakow/leave_00_take1.wav,l i v
+data/recordings/a_rakow/leave_01_take1.wav,l i
