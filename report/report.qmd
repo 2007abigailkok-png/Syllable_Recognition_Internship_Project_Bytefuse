@@ -1723,10 +1723,6 @@ show_model("exp-mrrubino-cpt-head")
 
 ## Continued Pre-Training Modified Experiment Models
 
-### Higher head-only CTC Learning Rate
-
-The head learning rate is raised from 3e-4 to 2e-3 for head-only fine-tuning. The plot below compares the four models in this group against the lv60 and mrrubino baselines.
-
 #### lv60, no CPT, head-only fine-tuning, head lr 2e-3 (`exp-hlr2e-3-lv60-base-head`)
 
 ```{python}
@@ -1967,32 +1963,6 @@ Each bar below sums the errors that each Wav2Vec2 model made across all recordin
 
 ## The Impact of Continued Pre-Training and Fine-Tuning Models
 
-The graph below compares the head-only fine-tuning models at a head learning rate of 2e-3 (lenient vowels, all speakers, no noise), with the lv60 and mrrubino baselines.
-
-```{python}
-#| label: fig-cpt-head-lr-2e-3
-#| echo: false
-display(Image(FIG_DIR / "cpt_head-lr-2e-3.png"))
-```
-
-The graph below compares the full fine-tuning models at a head learning rate of 2e-3, with and without CPT, for both backbones (lenient vowels, all speakers, no noise).
-
-```{python}
-#| label: fig-hlr-full
-#| echo: false
-HLR_FULL = ["exp-hlr2e-3-lv60-base-full", "exp-hlr2e-3-lv60-cpt-full",
-            "exp-hlr2e-3-mrrubino-base-full", "exp-hlr2e-3-mrrubino-cpt-full"]
-hlr_scores = [(score(find(m)["rows"]) if find(m) else None) or EMPTY for m in HLR_FULL]
-fig, ax = plt.subplots(figsize=(9, 0.6 * len(HLR_FULL) + 2))
-hbars(ax, HLR_FULL, [
-    ("Catch rate", [s["catch"] for s in hlr_scores]),
-    ("False alarm rate", [s["false_alarm"] for s in hlr_scores]),
-    ("Overall accuracy", [s["accuracy"] for s in hlr_scores]),
-], [BLUE, ORANGE, AQUA], xlabel="Share of syllables", legend=True)
-ax.set_title("Full fine-tuning at head lr 2e-3: CPT vs no CPT", loc="left")
-plt.show()
-```
-
 ### Procedure
 To investigate the impact of continued pre-training and fine-tuning models, two phoneme-recognition models, mrrubino (`wav2vec2-large-xlsr-53-l2-arctic-phoneme`) and lv60 (`wav2vec2-lv-60-espeak-cv-ft
 `) were used. These models performed best during initial testing, and were therefore used in this comparison.
@@ -2091,9 +2061,12 @@ CPT_GROUPS = [
      ["exp-lv60-base-full", "exp-lv60-cpt-full", "exp-mrrubino-base-full", "exp-mrrubino-cpt-full"]),
     ("head-aggressive", "Head-only fine-tuning: CPT (aggressive) vs no CPT",
      ["exp-lv60-base-head", "exp-lv60-cpt-head", "exp-mrrubino-base-head", "exp-mrrubino-cpt-head"]),
-    ("head-lr-2e-3", "Head-only fine-tuning at head learning rate 2e-3",
+    ("head-lr-2e-3-head", "Head-only fine-tuning at head learning rate 2e-3",
      ["exp-hlr2e-3-lv60-base-head", "exp-hlr2e-3-lv60-cpt-head",
       "exp-hlr2e-3-mrrubino-base-head", "exp-hlr2e-3-mrrubino-cpt-head"]),
+    ("head-lr-2e-3-full", "Full fine-tuning at head learning rate 2e-3",
+     ["exp-hlr2e-3-lv60-base-full", "exp-hlr2e-3-lv60-cpt-full",
+      "exp-hlr2e-3-mrrubino-base-full", "exp-hlr2e-3-mrrubino-cpt-full"]),
     ("full-gentle", "Full fine-tuning: gentle CPT recipe vs no CPT",
      ["exp-lv60-base-full", "exp-gentle-lv60-cpt-full-s300",
       "exp-mrrubino-base-full", "exp-gentle-mrrubino-cpt-full-s300"]),
@@ -2103,7 +2076,6 @@ CPT_GROUPS = [
     ("cnn-freezing", "Gentle CPT on lv60: CNN frozen vs not frozen",
      ["exp-gentle-lv60-cpt-head-s300", "exp-gentle-nofreeze-lv60-cpt-full-s300", "exp-gentle-nofreeze-mrrubino-cpt-head-s300", "exp-gentle-nofreeze-lv60-cpt-full-s300"]),
 ]
-
 
 def cpt_group_plot(key, title, models):
     names = BASELINE + models
@@ -2164,22 +2136,63 @@ fig.savefig(FIG_DIR / name, bbox_inches="tight")
 plt.close(fig)
 print(f"![CPT checkpoint performance]({(FIG_DIR / name).as_posix()})\n")
 ```
+### CPT checkpoint analysis during Pre-Training:
+- When inspecting the SSL checkpoints of the lv60 and mrrubino model, very little change in accuracy (1% increase for lv60 and 1% decrease for mrrubino) was observed.
+- For mrrubino in particular, this decrease in accuracy may indicate that CPT on realitively sparse data (the NCHLT dataset) may destroy some underlying representations in the Transformer.
+- However, strangely enough, both
 
 ### Impact of Pre-Training on Unlabelled NCHLT Data on Model Performace:
+| Model | Backbone | Condition under test | Final validation CTC loss |
+|---|---|---|---|
+| `exp-lv60-base-full` | lv60 | No CPT, full fine-tuning | 0.277 |
+
+| Model | Fine-tuning | Accuracy difference (cpt - base) | False alarm rate difference (cpt - base) |
+|---|---|---|
+| `exp-lv60-head` | Head-only | Base accuracy: 63%, cpt degenerate | Base false alarm rate: 49%, cpt degenerate |
+| `exp-hlr2e-3-lv60-head` | Head-only | Base accuracy: 65%, cpt degenerate | Base false alarm rate: 46%, cpt degenerate |
+| `exp-lv60-full` | Full | Base accuracy: 77%, cpt degenerate | Base false alarm rate: 28%, cpt degenerate |
+| `exp-hlr2e-3-lv60-full` | Full | -3% | 3% |
+| `exp-mrrubino-head` | Head-only | -24% | 34% |
+| `exp-mrrubino2e-3--head` | Head-only | -16% | 22% |
+| `exp-mrrubino-full` | Full | -1% | 0% |
+| `exp-mrrubino2e-3-full` | Full | -1% | 1% |
+
+- Unexpectedly, pre-training on unlabelled NCHLT data was not beneficial for model perfomance, as seen in the table below.
+- All models experienced a reduction in accuracy, and either no effect or an increase in false alarm rate.
+- This observation is further supported by inspecting the SSL checkpoints of the lv60 and mrrubino model.
+- For the lv60 model, the validation loss on the gentle SSL checkpoints went from 2655.22 (100 steps) to 2624.14 (300 steps).
+- For the mrrubino model, this validation loss went from 2616.57 (100 steps) to 2490.27 (300 steps).
+- These validation loss figures show that validation loss changes relatively slowly for both models during CPT.
+- When the lv60 and mrrubino model were then fine-tuned (head-only) using each of the three base checkpoints, lv60 showed a 1% increase and mrrubino a 1% decrease in accuracy from checkpoint 100 to 300.
+- This limited effect of increasing the number of continued pretraining steps, as well as the overall reduction in accuracy and increase in false positive rate from base to full models seen in the table above, may indicate that,
+for mrrubino in particular, that CPT on relatively sparse data (the NCHLT dataset) may destroy underlying representations in the encoder.
+- This may be especially because some components of the encoder, including the quantizer and SSL projection layers are randomly initialised and must be 'repaired' to their original informative state.
+
+- This may indicate ** What can this show??? Read up on something called catastrophic forgetting. Also, read up. What exactly is a Quantizer???????**
 
 ### Impact of Fine-tuning Scope on Model Performance:
 - Full fine-tuning as opposed to head-only fine tuning appears to have had a greatly beneficial impact on model performance in the above plots.
-- When comparing agressive CPT, head-only fine-tuning models to aggressive CPT, full-fine-tuning models, I saw that exp-lv-60-base-full achived a 21% reduction in false positive rate, and a 14% increase in overall accuracy.
-- Similarly, exp-mrrubino-base-head and exp-mrrubino-cpt-head's accuracy increased by 14% and 37% and their false alarm rate decreased by 19% and 53% respectively.
+- For example, exp-lv-60-base-full and exp-lv60-cpt-full achieved a 21% reduction in false positive rate, and a 14% increase in overall accuracy compared to exp-lv60-base-head.
+- exp-lv60-cpt-base and exp-lv60-cpt-full have been excluded from this discussion, as both models were degenerate.
+- Furthermore, exp-mrrubino-base-head and exp-mrrubino-cpt-head's accuracy increased by 14% and 37% and their false alarm rate decreased by 19% and 53% respectively when run with full-fine-tuning instead.
+- This same trend held for the higher head learning rate of 2e-3.
+- In this case, exp-hlr2e-3-lv60-base-head saw a 20% decrease in false alarm rate and 14% increase in accuracy.
+- exp-hlr2e-3-lv60-cpt-head is again not compared, as it was also degenerate.
+- However, exp-hlr2e-3 was a functional modeel with a relatively high accuracy (29%), showing that the full fine-tuning actually allowed it to escape the learning plateau caused by the CPT.
+- Finally, exp-hlr2e-3-mrrubino-base-head and exp-hlr2e-3-mrrubino-cpt-head also saw a 19% and 40% reduction in false alarm rate and a 28% increase in accuracy respectively when full fine-tuning was applied.
 
-
-**TODO**: Have a look at lv when the higher lr models have finished running
+- In all of the above cases, full-fine tuning as opposed to head-only fine-tuning had a positive effect on model performance (at least 19% reduction in false postive rate, and 14% increase in accuracy).
+- For these models, full fine-tuning allowed them to better predict phoneme patterns specific to South African data.
 
 ### Impact of a Higher Head Learning Rate on Model Performance:
 - Increasing the head learning rate from 3e-4 to 2e-3 seemed to benefit model performance for both the mrrubino model and the lv60 model.
 - For exp-lv-60-base-head, exp-mrrubino-base-head and exp-mrrubino-cpt-head, the increase in learning rate led to improvements in both overall accuracy and false alarm rate.
 - For exp-mrrubino-cpt-head in particular, increasing the learning rate led to a reduction in false alarm rate from 83% to 70% and improvement in accuracy from 39% to 48%.
-- This suggests that the original learning rate fo 3e-4 was not optimised, and the 2e-3 learning rate may be more suited to the models.
+- However, for models on which full fine-tuning was applied, the higher head-learning made far less of an impact.\
+- For exp-lv60-base-full saw a 2% decrease in false positive rate and 2% increase in accuracy.
+- exp-mrrubino-base-full and exp-mrrubino-cpt-full, false alarm rate decreased by 1% and 0% respectively and accuracy stayed constant for both models.
+- This shows that, although the original head learning rate fo 3e-4 led to great improvements in head-only fine-tuned models, this improvement is only visible up to a point.
+It may help to account for any bias built into the Transformer during CPT or its original pre-training (in the case of base models). However, if the Transformer can be fine-tuned later on, this correction becomes far less neccessary.
 
 ### Impact of Freezing CNN on Model Performance:
 - When comparing exp-gentle-lv60-cpt-head-s300 to exp-gentle-nofreeze-lv60-cpt-head-s300, the model with the frozen CNN performed slighly better (accuracy of 70%, false alarm rate of 38%, in comparison to accuracy of 69% and false alram rate of 40%).
@@ -2190,9 +2203,6 @@ print(f"![CPT checkpoint performance]({(FIG_DIR / name).as_posix()})\n")
 - The limited size of the NCHLT dataset (only around 62897 unlabelled recordings used), may have led to the breakdown of underlying representions in the model Transformer.
 - This may explain the drastic improvement in models like exp-lv60-cpt-head, which had a validation loss of 4.14 after agressive CPT, but 0.447 after 300 gentle SSL steps.
 - That being said, the validation loss of both exp-gentle-lv60-cpt-head and exp-gentle-mrrubino-cpt-head increased slightly from 100 to 200 to 300 steps of CPT. **TODO, check whether this applies to all models? Is CPT really that great?
-
-### CPT checkpoint analysis during Pre-Training:
-ASK CLAUDE: INSERT A GRAPH SHOWING MODEL PERFORMANCE AT THE DIFFERENT CHECKPOINTS HERE
 
 ### Possible Hypotheses for increased Sensitivity to CPT in lv60
 - **Different pre-training datasets**:\
@@ -2510,6 +2520,8 @@ Their investigation found that, when using multi-accent models for phone predict
 - Cape Flats English (CE): 66.34%
 - White South African English (EE): 73.79%
 - Indian South African English (IE):64.66%
+
+** ADD THE WHY HERE, HERMAN KAMPER ARTICLE !!! **
 
 Although my investigation was too small to make claims about accent-specific model performance, the above results show that ASR models are significantly more likely to struggle with phone recognition for Black South African English (also speaker_3_shona's accent) and least likely to struggle for White South African English (also speaker_1's accent).
 
@@ -2862,3 +2874,7 @@ Posted at 8 months ago
 
 Multi-accent acoustic modelling of South African English
 Herman Kamper, Félicien Jeje Muamba Mukanya, Thomas Niesler
+
+Overtrained Language Models Are Harder to Fine-Tune
+Jacob Mitchell Springer 1 Sachin Goyal 1 Kaiyue Wen 2 Tanishq Kumar 3 Xiang Yue 1
+Sadhika Malladi 4 Graham Neubig 1 Aditi Raghunathan 1
