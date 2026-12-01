@@ -13,61 +13,63 @@ execute:
 ## Experiment and Model Overview
 
 ### Introduction
-During Bytefuse's development of the reading tutor, Baobab Reader, the development team felt the need to include a game where children could read words and their pronounciation be assessed.
+While building the reading tutor, Baobab Reader, the development team felt the need to include a game where children could read words and their pronounciation be assessed.
 
-This report investigates the performance of different publicly-available Speech Recognition Models on South African Speech Data. This investigation holds various unexpected nuances, and explores the impact of accents, noise, pronounciation error types, and continued-pretraining of ASR Models.
-It is structured into three parts: Overviw, Overall Performance, Results per Model, Investigative Questions, and Final Remarks.
+This report investigates the performance of different publicly-available Speech Recognition Models on South African Speech Data. It explores the impact of accents, noise, pronounciation error types, and continued-pretraining of ASR Models.
+It is structured into five parts: Overview, Overall Performance, Results per Model, Investigative Questions, and Final Remarks.
 
 
 ### Syllable Error Classification System
-For this investigation, the list of errors used in classification are:
-The importance levels (low, medium and high) are based on the expected ages for children to overcome the errors. If children were predicted to overcome the error by age:
+
+In this investigation, children's pronounciation errors are classified as specific phonological processes (predictable sound-change patterns used by children to simplify speech). The list of phonological processes was taken from: <https://therapyworks.com/wp-content/uploads/2022/12/Phonological_Processes.pdf>.\
+The importance levels (low, medium and high) of specific processes are based on the expected ages for children to overcome the errors. The investigation treats errors that children are meant to overcome at an earlier age as high-priority.
+If children were predicted to overcome the error by age:
 - three : High priority error
 - four: Medium priority error
 - five/ six: Low priority error
-- By my logic, if a child still makes an error they were meant to have outgrown, it should be high-priority)
-(The following figures and defintions were taken from <https://therapyworks.com/wp-content/uploads/2022/12/Phonological_Processes.pdf>)
+
+For this investigation, the list of errors used in classification are:
 
 1. **Syllable Structure**:
 - **Cluster reduction**: 'When a child simplifies a cluster of consonant sounds into a single sound or a more manageable combination of sounds.(e.g. “poon” for “spoon”, “tuck” for “truck”).'\
-Medium importance
+*Medium importance*
 - **Final Consonant Deletion**: 'Deletion of a final consonant sound in a word (e.g. “cuh” for “cup”, “dah” for “dog”).'\
-High importance
+*High importance*
 - **Weak syllable Deletion**: 'Deletion of a weak syllable in a word (e.g. “nana” for “banana”, “puter” for “computer”.'\
-Medium importance
+*Medium importance*
 
 
-2. **Assimilation**:
+2. **Assimilation**:\
 When children change the sounds in words so that they are more similar to each other
 
 - **Velar Assimilation**: When a consonant sounds like another sound in the word (e.g. 'guck' for 'duck')\
-High importance
+*High importance*
 - **Nasal Assimilation**: When a non-nasal sound changes to a nasal sound dure to a nasal sound in the word (e.g. 'nanny' for 'candy').\
-High importance
+*High importance*
 - **Coalescence**: When two phonemes are substituted with a different phoneme that still has similar features (e.g. “foon” for “spoon”).\
-Low importance
+*Low importance*
 
 
-3. Substitution:
+3. **Substitution**:\
 When one sound is substituted for another
 
-- **Backing**: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”).\High importance
+- **Backing**: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”).\*High importance*
 (Note: Backing is meant to resolve by age four , but is nevertheless considered atypical and a big 'red flag', so has been classified as high importance)
-- **Fronting**: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”). \Medium importance
-- **Gliding**: Substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”).\Low importance
-- **Stopping** : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”).\Medium importance
-- **Vowelization**: Substitution of a vowel sound for a liquid (l, r) sound (e.g. “bay-uh” for “bear”). \Low importance
-- **Affrication**: Substitution of an affricate (ch, j) sound for an nonaffricate sound (e.g. “choe” for “shoe”).\High importance
-- **Deaffrication**: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”). \Medium importance
-- **Alveolarization**: Substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”)\Medium importance
-- **Depalatalization**: Substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”)\Medium importance
-- **Labialization**: Substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth).\Medium importance
+- **Fronting**: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”). \*Medium importance*
+- **Gliding**: Substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”).\*Low importance*
+- **Stopping** : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”).\*Medium importance*
+- **Vowelization**: Substitution of a vowel sound for a liquid (l, r) sound (e.g. “bay-uh” for “bear”). \*Low importance*
+- **Affrication**: Substitution of an affricate (ch, j) sound for an nonaffricate sound (e.g. “choe” for “shoe”).\*High importance*
+- **Deaffrication**: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”). \*Medium importance*
+- **Alveolarization**: Substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”)\*Medium importance*
+- **Depalatalization**: Substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”)\*Medium importance*
+- **Labialization**: Substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth).\*Medium importance*
 
-4. Reading-specific errors (not part of speech-therapy publication)
-- **Vowel errors**: Over or under-pronouncing vowels (e.g.  'schwa')\Medium importance
-- **Voicing errors**: (also a speech deveopment process) (e.g. d for t, b for p)\Medium importance
+4. **Reading-specific errors** (not part of speech-therapy publication)
+- **Vowel errors**: Over or under-pronouncing vowels (e.g.  'schwa')\*Medium importance*
+- **Voicing errors**: (also a speech deveopment process) (e.g. d for t, b for p)\*Medium importance*
 
-**Important SNR Terminology**
+**Important Phonetic and Technical Terminology**
 
 - **IPA**: International Phonetic Alphabet. A standardised phonetic notation system that uses symbols to represent phonemes\
 - **ARPABet**: ASCII-based phone transcription sysem\
@@ -87,24 +89,24 @@ When one sound is substituted for another
 - **Noisy**: the recording had Gaussian noise added at a set signal-to-noise ratio (SNR). A lower SNR means more noise.
 
 ### Model Overview
-1) **Wave2Vec 2.0**
+#### Wave2Vec 2.0
 - Developed by Meta AI
 - Self-supervised development, then fine-tuned
-- Architecture:
+- Architecture:\
     * **Feature encoder**: Convert audio into numerical representation. Uses Convolutional Neural Network (CNN)
     * **Context network/ Transformer**: Look at features in relation to each other
     * **Quantisation module**: Convert features into discrete representations to act as learning targets
     * **Classification layer**: Make predictions
     * **CTC decoding (Connectionist Temporal Classification)**: Combine frame-by-frame phoneme predictions into final prediction
-*Sub-models:*
-- **wave2vec2-xlsr-53-espeak**: Trained on multilingual data
-- **wav2vec2-lv-60-espeak**: Pre-trained on English data
-- **vitouphy/wav2vec2-xls-r-300m-timit-phoneme**: Fine-tuned using English TIMT dataset
-- **mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme**: Fine-tuned on speech from non-native English speakers
+- *Sub-models:*\
+    * `wave2vec2-xlsr-53-espeak`: Pre-trained on multilingual data from 53 languages, fine-tuned on Common Voice data
+    * `wav2vec2-lv-60-espeak`: Pre-trained on English LibriVox data, fine-tuned on Common Voice Data
+    * `vitouphy`/ `wav2vec2-xls-r-300m-timit-phoneme`: Pre-trained on multilingual data from 128 languages, fine-tuned on English TIMT dataset
+    * `mrrubino`/ `wav2vec2-large-xlsr-53-l2-arctic-phoneme`: Pre-trained on multilingual data from 53 languages, fine-tuned on CMU's L2 Arctic dataset (speech from non-native English speakers)
 
-2) **Allosaurus**
+#### Allosaurus
 - Researchers from Carnegie Mellon University
-- Recognise speech sounds across languages. Therecfore, output PHONES.
+- Recognise speech sounds across languages. Outputs phones.
 - Supervised training
 - Architecture:
     * **Language-independent encoder**: Extract info from audio without immediately commiting to the phoneme system of a particular language
@@ -141,7 +143,7 @@ FIG_DIR = Path("figures")
 FIG_DIR.mkdir(exist_ok=True)
 MANIFEST = FIG_DIR / "manifest.json"
 LV60 = "wav2vec2-lv-60-espeak-cv-ft"
-PLOT_VERSION = "11"  # bump when the plotting code changes, to force a rebuild
+PLOT_VERSION = "12"  # bump when the plotting code changes, to force a rebuild
 # Noise condition used by the cross-model noise plots and tables: "gaussian", or a real-noise
 # label from the results file names, e.g. "real_48307_paris_porte_maillot_traff"
 NOISE = "gaussian"
@@ -721,7 +723,7 @@ def build_speaker_error_plot():
     for r_i, s in enumerate(speakers):
         for c_i, m in enumerate(models):
             ax = axes[r_i][c_i]
-            top = top_phoneme_changes([r for r in rows_by_model[m] if r["speaker"] == s], k=10)
+            top = top_phoneme_changes([r for r in rows_by_model[m] if r["speaker"] == s], k=4)
             ax.grid(False)
             if top:
                 labels = [change for change, _ in top]
@@ -1589,8 +1591,8 @@ def show_model(m):
     if not files:
         print(f"No results files found for `{m}`.\n")
         return
-    print(f"{len(files)} results file{'s' if len(files) != 1 else ''}: "
-          + ", ".join(f"`{i['path'].name}`" for i in files) + "\n")
+    # print(f"{len(files)} results file{'s' if len(files) != 1 else ''}: "
+    #      + ", ".join(f"`{i['path'].name}`" for i in files) + "\n")
     print(f"![]({(FIG_DIR / model_fig_name(m)).as_posix()})\n")
     print(table_for(files) + "\n")
 ```
@@ -1644,7 +1646,7 @@ show_model("wav2vec2-xlsr-53-espeak-cv-ft")
 ```
 
 
-## Continued Pre-Training Original Experiment Models
+## CPT Original Agressive Experiment Models
 
 The eight models below come from the continued pre-training experiment. Each one crosses a backbone (lv60 or mrrubino) with a condition: continued pre-training (CPT) or none, and full or head-only fine-tuning.
 The basic training metrics implemented for all are as follows:
@@ -1721,7 +1723,9 @@ show_model("exp-mrrubino-cpt-full")
 show_model("exp-mrrubino-cpt-head")
 ```
 
-## Continued Pre-Training Modified Experiment Models
+## CPT Modified Experiment Models
+
+### Higher Head Learning Rate (2e-3)
 
 #### lv60, no CPT, head-only fine-tuning, head lr 2e-3 (`exp-hlr2e-3-lv60-base-head`)
 
@@ -1870,35 +1874,9 @@ for m in ALL_MODELS:
 # Investigative Questions
 
 ## The Imapact of Pre-training Language Diversity and Fine-tuning Data on Model Performance
-For this investigative question, the Wave2Vec family was inspected.
+For this investigative question, the Wav2Vec 2.0 family was inspected.
 
-* **wave2vec2-xlsr-53-espeak**: Pre-trained on multilingual data from 53 languages. Fine-tuned using multilingual Common Voice data. Outputs phonemes.
-* **wav2vec2-lv-60-espeak**: Pre-trained on English data (Librivox), fine-tuned on multilingual Common Voice data. Outputs phonemes.
-* **vitouphy/wav2vec2-xls-r-300m-timit-phoneme**: Pre-trained on multilingual unlabelled speech from 128 languages. Fine-tuned using English-only data from DARPA TIMIT dataset. Outputs phonemes.
-* **mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme**: Fine-tuned on speech from non-native English speakers using L2-Arctic dataset.
-* **mrrubino_cont_pre**: Xlsr-53 as base model. Pre-training continued on unlabelled NCHLT data, and new CTC head created from labelled NCHLT data
-(Note: The above mrrubino_cont_pre model is referred to as the XLSR-53 L2-ARCTIC + NCHLT model in the below graphs).
-
-Interestingly, of the baseline models, the wav2vec2-lv-60-espeak had the highest overall accuracy (60.4%), followed by the mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (59.5%).
-The wave2vec2-xlsr-53-espeak model achieved a 57% accuracy, followed by the vitouphy/wav2vec2-xls-r-300m-timit-phoneme model with 54% accuracy.
-Furthermore, the wav2vec2-lv-60-espeak model also had the lowest false alarm rate (53.6%) of all the baseline models, followed by mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme, wave2vec2-xlsr-53-espeak and vitouphy/wav2vec2-xls-r-300m-timit-phoneme.
-This was unexpected, as multilingual models are generally expected to outperform monolingual ones. According to the article, 'Automated phonetic transcription for varieties of English: wav2vec 2.0 fine-tuned on the Buckeye Corpus', Partrige et. al (2025).tates 'Conneau et al. (2021) found that a single wav2vec 2.0 model pre-trained on audio from 53 languages, XLSR-532, outperformed monolingual pre-trained wav2vec 2.0 models when fine-tuned for phone recognition on data in 10 languages, even when the monolingual pre-training language matched the target language.'
-Here, the wav2vec2-lv-60-espeak model pre-trained on English only outperformed the wave2vec2-xlsr-53-espeak model (pre-trained on 53 languages), although they had identical fine-tuning data.
-The wav2vec2-lv-60-espeak model also outperformed the mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme, although this result is inconclusive, as they were fine-tuned with different datasets.
-
-A possible contribution to the unexpected performance of wave2vec2-xlsr-53-espeak my be explained in the papaer, 'MAGIC DUST FOR CROSS-LINGUAL ADAPTATION OF MONOLINGUAL WAV2VEC-2.0', by Sameer Khurana, Antoine Laurent, and James Glass.
-In it, they state: 'In this work we show that xlsr’s ASR performance is quite poor if there is a domain mismatch between the target language speech and the speech data used to Pre-Train xlsr.' Afrikaans, isiXhosa, Shona and many other prominent South African languages were not included in the pre-training dataset of wav2vec2-large-xlsr-53-l2-arctic-phoneme. This may lead to a domain mismatch between the target language speech (South African English) and the speech data used to pre-train xlsr.
-
-Also interesting to note is that, when comparing the error types made by the different Wav2Vec2 models, the proportion and number of insertion errors increased significantly from the wave2vec2-xlsr-53-espeak (260, 8.1149%) to the mrrubino_cont_pre (309, 13.5884%) and mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (506, 15,0955%) models.
-This may suggest that, as the models are trained more specifically on non-native or South African English accents, they learn to predict certain accent-specific patterns and apply them to predictions, thereby inserting more additional syllables.
-
-The below graph also shows the vast improvement of model performance when the model is pre-trained on accented data. The mrrubino_cont_pre model achieved an accuracy of 74.5% on the test data, significantly outperforming all other models. It also had a significantly lower syllable false alarm rate (32.3%), although its' catch rate of 94% is lower than that of the other models (all at least 97.0%).
-The improvement following continued pre-training of the model and subsequent fine-tuning on NCHLT data agrees with the the results of Audrey Mbogho and Michelle Katz in their paper, 'The Impact of Accents on Automatic Recognition of South African English Speech: A Preliminary Investigation'.
-In their investigation, they trained Hidden Markov Models in two ways- on the accents of native English speakers and on the accents of speakers from 5 South African Accent groups (Afrikaans, African, Cape Coloured, English, Indian).
-They stated: 'We found that recognition rates of accented test utterances improved when using the accented model versus the English model.'
-Although their approach differs from the methodology employed in this experiment, both findings suggest that adapting acoustic mdoels to the characteristics of their target speech domain can improve recognition performance.
-Further investigation into the method of pre-training models on South African accents will be discussed under 'The Impact of Continued Pre-Training and Fine-Tuning Models'.
-
+Each bar below sums the errors that each Wav2Vec2 model made across all recordings in its lenient, no-noise, all-speakers file. A substitution replaces an expected sound with another sound, a deletion drops an expected sound, and an insertion adds a sound that was not expected.
 
 ```{python}
 #| label: multilingual-comparison
@@ -1959,7 +1937,41 @@ save(fig, 'multilingual_comparison.png')
 display(Image(FIG_DIR / 'multilingual_comparison.png'))
 ```
 
-Each bar below sums the errors that each Wav2Vec2 model made across all recordings in its lenient, no-noise, all-speakers file. A substitution replaces an expected sound with another sound, a deletion drops an expected sound, and an insertion adds a sound that was not expected.
+### Overall Analysis
+
+#### Models Tested
+- **wave2vec2-xlsr-53-espeak**: Pre-trained on multilingual data from 53 languages. Fine-tuned using multilingual Common Voice data. Outputs phonemes.
+- **wav2vec2-lv-60-espeak**: Pre-trained on English data (Librivox), fine-tuned on multilingual Common Voice data. Outputs phonemes.
+- **vitouphy/wav2vec2-xls-r-300m-timit-phoneme**: Pre-trained on multilingual unlabelled speech from 128 languages. Fine-tuned using English-only data from DARPA TIMIT dataset. Outputs phonemes.
+- **mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme**: Fine-tuned on speech from non-native English speakers using L2-Arctic dataset.
+- **mrrubino_cont_pre**: Xlsr-53 as base model. Pre-training continued on unlabelled NCHLT data, and new CTC head created from labelled NCHLT data.\
+(Note: The above mrrubino_cont_pre model is referred to as the XLSR-53 L2-ARCTIC + NCHLT model in the above graphs).
+
+#### Analysis of Results
+- Of the baseline models, the wav2vec2-lv-60-espeak had the highest overall accuracy (62%), followed by the mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (60%).
+- The wave2vec2-xlsr-53-espeak model achieved a 59% accuracy, followed by the vitouphy/wav2vec2-xls-r-300m-timit-phoneme model with 55% accuracy.
+- The wav2vec2-lv-60-espeak model also had the lowest false alarm rate (51%) of all the baseline models, followed by mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme, wave2vec2-xlsr-53-espeak and vitouphy/wav2vec2-xls-r-300m-timit-phoneme.
+- This was unexpected, as multilingual models are generally expected to outperform monolingual ones. According to the article, 'Automated phonetic transcription for varieties of English: wav2vec 2.0 fine-tuned on the Buckeye Corpus', Partrige et. al (2025). states 'Conneau et al. (2021) found that a single wav2vec 2.0 model pre-trained on audio from 53 languages, XLSR-532, outperformed monolingual pre-trained wav2vec 2.0 models when fine-tuned for phone recognition on data in 10 languages, even when the monolingual pre-training language matched the target language.'
+- Here, the wav2vec2-lv-60-espeak model pre-trained on English only outperformed the wave2vec2-xlsr-53-espeak model (pre-trained on 53 languages), although they had identical fine-tuning data.
+- The wav2vec2-lv-60-espeak model also outperformed the mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme, although this result is inconclusive, as they were fine-tuned with different datasets.
+- A possible contribution to the unexpected performance of wave2vec2-xlsr-53-espeak my be explained in the paper, 'MAGIC DUST FOR CROSS-LINGUAL ADAPTATION OF MONOLINGUAL WAV2VEC-2.0', by Sameer Khurana, Antoine Laurent, and James Glass.
+In it, they state: 'In this work we show that xlsr’s ASR performance is quite poor if there is a domain mismatch between the target language speech and the speech data used to Pre-Train xlsr.' Afrikaans, isiXhosa, Shona and many other prominent South African languages were not included in the pre-training dataset of wav2vec2-large-xlsr-53-l2-arctic-phoneme. Furthermore, the English speech data used to train the model was mostly the MLS (LibriVox) speech data, which contains primarily British and American English accents. This may lead to a domain mismatch between the target language speech (South African English) and the speech data used to pre-train xlsr.
+
+### Error Types
+
+- When comparing the error types made by the different Wav2Vec2 models, the proportion and number of insertion errors increased significantly from the wave2vec2-xlsr-53-espeak (260, 8.1149%) to the mrrubino_cont_pre (309, 13.5884%) and mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (506, 15,0955%) models.
+- This may suggest that the mrrubino baseline model may be have somewhat over-confident language model priors, particularly when predicting South African speech where the speech data differs from its training data and acousitc signal may be weaker.
+
+### Pre-training Comparison
+
+- The above graph also shows the vast improvement of model performance when the model is pre-trained on accented data.
+- The mrrubino_cont_pre model achieved an accuracy of 76% on the test data, significantly outperforming all other models. It also had a significantly lower syllable false alarm rate (31%), although its' catch rate of 94% is lower than that of the other models (all at least 97.0%).
+- The improvement following continued pre-training of the model and subsequent fine-tuning on NCHLT data agrees with the the results of Audrey Mbogho and Michelle Katz in their paper, 'The Impact of Accents on Automatic Recognition of South African English Speech: A Preliminary Investigation'.
+- In their investigation, they trained Hidden Markov Models in two ways- on the accents of native English speakers and on the accents of speakers from 5 South African Accent groups (Afrikaans, African, Cape Coloured, English, Indian).
+- They stated: 'We found that recognition rates of accented test utterances improved when using the accented model versus the English model.'
+- Although their approach differs from the methodology employed in this experiment, both findings suggest that adapting acoustic mdoels to the characteristics of their target speech domain can improve recognition performance.
+- Further investigation into the method of pre-training models on South African accents will be discussed under 'The Impact of Continued Pre-Training and Fine-Tuning Models'.
+
 
 ## The Impact of Continued Pre-Training and Fine-Tuning Models
 
@@ -1970,7 +1982,7 @@ To investigate the impact of continued pre-training and fine-tuning models, two 
 Two variables were investigated simoultanously:
 
 - The presence of continued pretraining on unlabelled NCHILT audio
-- The extent of fine-tuning the CTC head (training only the output layer ("head") or the whole encoder ("full"))
+- The degree of fine-tuning the CTC head (training only the output layer ("head") or the whole encoder ("full"))
 
 To ensure a fair comparison, the following parameters were kept constant:
 
@@ -1998,7 +2010,18 @@ However, this experiment led to an unexpected outcome. With the same CTC recipe 
 For lv60, the same CPT stage produced an an encoder that neither condition could turn into a working recogniser. The loss stayed at 3.22 (full), 3.68 (head, lr 2e-3)  and 4.14 (head, lr 3e-4), close to the 3.7 uniform guess over 40 outputs, while lv60 without CPT reached 0.44 (head lr: 2e-3) to 0.62 (head lr: 3e-4). The resulting lv60 CPT models emit only blanks, so evaluation produced empty transcripts.
 
 This pattter isolates the CPT stage as the cause, since the same code, vocabulary and training recipe work for the other model and lv60 without CPT. Layer-wise cosine similarity between the original and pretrained encoders showed large changes to the top layers for both models (layer 24: 0.60 for lv60, 0.51 for mrrubino), so the size of the drift does not by itself explain the difference. I therefore repeated CPT with
-a gentler recipe (learing rate 1e-5, 300 steps, frozen CNN) for both models. Both results are reported below.
+a gentler recipe for both models. Both results are reported below.
+
+**Note**: Meanings of certain terms used the below:
+
+- lv60: `wav2vec2-lv-60-espeak-cv-ft` model
+- mrrubino: `wav2vec2-large-xlsr-53-l2-arctic-phoneme`
+- gentle: SSL Learing Rate of 1e-5, 300 CPT steps
+- aggressive: SSL Learning Rate of 5e-05, 1000 SSL steps
+- frozen: CNN frozen during CPT
+- non-frozen: CNN not frozen during CPT
+
+CTC steps, batch size, CTC Learning Rate Encoder were kept constant for all experiments.
 
 **Variables investigated**:
 
@@ -2012,7 +2035,6 @@ a gentler recipe (learing rate 1e-5, 300 steps, frozen CNN) for both models. Bot
 | Head learning rate | 3e-4 / 2e-3 | Tests whether head-only training was underfitting. |
 | CPT checkpoint | steps 100 / 200 / 300 | Tests whether the damage grows with more CPT steps. |
 | Baseline | mrrubino_cont_pre | The reference every graph is compared against. |
-
 
 
 **Models Produced**
@@ -2047,7 +2069,7 @@ a gentler recipe (learing rate 1e-5, 300 steps, frozen CNN) for both models. Bot
 
 Table: every model tested, the condition it evaluates, and its final validation CTC loss (lower is better).
 
-### Model performance in each Continued pre-training sub-experiment
+### Model Performance in each Continued pre-training Sub-experiment
 
 Each graph compares one sub-experiment's models against the lv60 and mrrubino models as baselines (lenient vowels, all speakers, no noise).
 
@@ -2055,7 +2077,7 @@ Each graph compares one sub-experiment's models against the lv60 and mrrubino mo
 #| label: cpt-comparison-plots
 #| echo: false
 #| output: asis
-BASELINE = ["wav2vec2-lv-60-espeak-cv-ft", "wav2vec2-large-xlsr-53-l2-arctic-phoneme"]
+BASELINE = ["wav2vec2-lv-60-espeak-cv-ft", "wav2vec2-large-xlsr-53-l2-arctic-phoneme", "mrrubino_cont_pre"]
 CPT_GROUPS = [
     ("full-aggressive", "Full fine-tuning: CPT (aggressive) vs no CPT",
      ["exp-lv60-base-full", "exp-lv60-cpt-full", "exp-mrrubino-base-full", "exp-mrrubino-cpt-full"]),
@@ -2074,7 +2096,7 @@ CPT_GROUPS = [
      ["exp-hlr2e-3-lv60-base-head", "exp-gentle-lv60-cpt-head-s300",
       "exp-hlr2e-3-mrrubino-base-head", "exp-gentle-mrrubino-cpt-head-s300"]),
     ("cnn-freezing", "Gentle CPT on lv60: CNN frozen vs not frozen",
-     ["exp-gentle-lv60-cpt-head-s300", "exp-gentle-nofreeze-lv60-cpt-full-s300", "exp-gentle-nofreeze-mrrubino-cpt-head-s300", "exp-gentle-nofreeze-lv60-cpt-full-s300"]),
+     ["exp-gentle-nofreeze-lv60-cpt-head-s300", "exp-gentle-nofreeze-lv60-cpt-full-s300", "exp-gentle-nofreeze-mrrubino-cpt-head-s300", "exp-gentle-nofreeze-lv60-cpt-full-s300"]),
 ]
 
 def cpt_group_plot(key, title, models):
@@ -2136,52 +2158,52 @@ fig.savefig(FIG_DIR / name, bbox_inches="tight")
 plt.close(fig)
 print(f"![CPT checkpoint performance]({(FIG_DIR / name).as_posix()})\n")
 ```
-### CPT checkpoint analysis during Pre-Training:
-- When inspecting the SSL checkpoints of the lv60 and mrrubino model, very little change in accuracy (1% increase for lv60 and 1% decrease for mrrubino) was observed.
+### CPT checkpoint analysis during Pre-Training
+- When inspecting the SSL checkpoints of the lv60 and mrrubino model, very little change in accuracy (1 pp increase for lv60 and 1 pp decrease for mrrubino) was observed.
 - For mrrubino in particular, this decrease in accuracy may indicate that CPT on realitively sparse data (the NCHLT dataset) may destroy some underlying representations in the Transformer.
-- However, strangely enough, both
 
-### Impact of Pre-Training on Unlabelled NCHLT Data on Model Performace:
-| Model | Backbone | Condition under test | Final validation CTC loss |
+### Impact of Pre-Training on Unlabelled NCHLT Data on Model Performance
+
+| Model | Fine-tuning | Accuracy difference (cpt - base) (percentage points) | False alarm rate difference (cpt - base) (percentage points) |
 |---|---|---|---|
-| `exp-lv60-base-full` | lv60 | No CPT, full fine-tuning | 0.277 |
-
-| Model | Fine-tuning | Accuracy difference (cpt - base) | False alarm rate difference (cpt - base) |
-|---|---|---|
 | `exp-lv60-head` | Head-only | Base accuracy: 63%, cpt degenerate | Base false alarm rate: 49%, cpt degenerate |
 | `exp-hlr2e-3-lv60-head` | Head-only | Base accuracy: 65%, cpt degenerate | Base false alarm rate: 46%, cpt degenerate |
 | `exp-lv60-full` | Full | Base accuracy: 77%, cpt degenerate | Base false alarm rate: 28%, cpt degenerate |
-| `exp-hlr2e-3-lv60-full` | Full | -3% | 3% |
-| `exp-mrrubino-head` | Head-only | -24% | 34% |
-| `exp-mrrubino2e-3--head` | Head-only | -16% | 22% |
-| `exp-mrrubino-full` | Full | -1% | 0% |
-| `exp-mrrubino2e-3-full` | Full | -1% | 1% |
+| `exp-hlr2e-3-lv60-full` | Full | -3 pp | 3 pp |
+| `exp-mrrubino-head` | Head-only | -24 pp | 34 pp |
+| `exp-mrrubino2e-3--head` | Head-only | -16 pp | 22 pp |
+| `exp-mrrubino-full` | Full | -1 pp | 0 pp |
+| `exp-mrrubino2e-3-full` | Full | -1 pp | 1 pp |
 
-- Unexpectedly, pre-training on unlabelled NCHLT data was not beneficial for model perfomance, as seen in the table below.
-- All models experienced a reduction in accuracy, and either no effect or an increase in false alarm rate.
+(**Note**: pp is Percentage Points)
+
+- Unexpectedly, pre-training on unlabelled NCHLT data was not beneficial for model performance, as seen in the table above.
+- All non-degenerate CPT models experienced a reduction in accuracy realtive to their base models. False-alarm rates remained approximately unchanged or increased.
 - This observation is further supported by inspecting the SSL checkpoints of the lv60 and mrrubino model.
 - For the lv60 model, the validation loss on the gentle SSL checkpoints went from 2655.22 (100 steps) to 2624.14 (300 steps).
-- For the mrrubino model, this validation loss went from 2616.57 (100 steps) to 2490.27 (300 steps).
-- These validation loss figures show that validation loss changes relatively slowly for both models during CPT.
-- When the lv60 and mrrubino model were then fine-tuned (head-only) using each of the three base checkpoints, lv60 showed a 1% increase and mrrubino a 1% decrease in accuracy from checkpoint 100 to 300.
-- This limited effect of increasing the number of continued pretraining steps, as well as the overall reduction in accuracy and increase in false positive rate from base to full models seen in the table above, may indicate that,
-for mrrubino in particular, that CPT on relatively sparse data (the NCHLT dataset) may destroy underlying representations in the encoder.
-- This may be especially because some components of the encoder, including the quantizer and SSL projection layers are randomly initialised and must be 'repaired' to their original informative state.
+- For the mrrubino model, this SSL validation loss went from 2616.57 (100 steps) to 2490.27 (300 steps), although these figures were calculated with a small subset of the NCHLT dataset (10 speakers).
+- When the lv60 and mrrubino model were then fine-tuned (head-only) using each of the three SSL base checkpoints, lv60 showed a 1 pp increase and mrrubino a 1 pp decrease in accuracy from checkpoint 100 to 300.
+- The limited effect of increasing the number of CPT steps on downstream accuracy, as well as the overall reduction in accuracy and increase in false positive rates relative to the baseline models, suggests that CPT did not consistently produce more useful representations for phoneme recognition. This may indicate that CPT, particularly for the mrrubino model udner the head-only fine-tuning, negatively affected the usefulness of teh encoder's representations. However, the experiments do not establish whether previously learned capabilites were lost.
+- Possible explanations for why this is the case include:\
+    * Objective mismatch: Even though SSL validation loss decreased as pre-training continued, this did not lead to improved downstream performance (all models). The SSL Validation loss measures how well the model identifies the correct quantised representations of masked segments in the NCHLT data, while the downstream objective of predicting phonemes in South African speech is very different. An objective mismatch may therefore exist.
+    * Pre-training data: The NCHLT dataset was used for CPT. This dataset (approximately 56 hours of audio, of which some is held out in this experiment) is significantly smaller than the datasets used to originally pre-train models (60,000 and 56,000 hours of unlablled data for lv60 and mrrubino respectively). There may also be a domain mismatch between NCHLT and the data used to pre-train the base models. Both these factors may lead to CPT adaptations not being sufficiently robust.
+    * Random Initialisation: Some components of the SSL architecture, including the quantizer and SSL projection layers are randomly initialised. They therefore had to learn their parameters from scratch. This may have led to them not being able to optimise these parameters using the NCHLT data.
+    * Unsuitable learning rate and number of training steps: If the SSL learning rate was still too high or too many SSL steps used, even under the gentle setting, then substantial parameter updates which disrupted useful encoder representations may have occured. Conversely, a too low SSL learing rate or too few SSL steps may also have prevented the newly initialised SSL components from learning effective parameters.
+    * Catastrophic overtraining: Springer et al. (2025) describe catastrophic overtraining as a phenomenon in which modifications to a pre-trained model's parameters cause it to forget previously acquired capabilites. The extent of forgetting depends partly on the magintde of the parameter modifications and the model's sensitivity to further changes. Catastrophic overtraining occurs when the resulting loss of previously learned capabilliteis outweighs the improvements gained through additional training.
+    \The reduction in downstream performance following CPT may be consistent with this possibility. However, catastrophic overtraining cannot be established from these results alone, as the orginal models' performacnce was not established before and after CPT. Furthermore, experiments did not establish whether further CPT steps progressively worsened downstream performance. Therefore, catastrophic forgetting remains only a possible explanation.
 
-- This may indicate ** What can this show??? Read up on something called catastrophic forgetting. Also, read up. What exactly is a Quantizer???????**
-
-### Impact of Fine-tuning Scope on Model Performance:
+### Impact of Fine-tuning Scope on Model Performance
 - Full fine-tuning as opposed to head-only fine tuning appears to have had a greatly beneficial impact on model performance in the above plots.
-- For example, exp-lv-60-base-full and exp-lv60-cpt-full achieved a 21% reduction in false positive rate, and a 14% increase in overall accuracy compared to exp-lv60-base-head.
+- For example, exp-lv-60-base-full and exp-lv60-cpt-full achieved a 21 pp reduction in false positive rate, and a 14% increase in overall accuracy compared to exp-lv60-base-head.
 - exp-lv60-cpt-base and exp-lv60-cpt-full have been excluded from this discussion, as both models were degenerate.
-- Furthermore, exp-mrrubino-base-head and exp-mrrubino-cpt-head's accuracy increased by 14% and 37% and their false alarm rate decreased by 19% and 53% respectively when run with full-fine-tuning instead.
+- Furthermore, exp-mrrubino-base-head and exp-mrrubino-cpt-head's accuracy increased by 14 pp and 37 pp and their false alarm rate decreased by 19% and 53% respectively when run with full-fine-tuning instead.
 - This same trend held for the higher head learning rate of 2e-3.
-- In this case, exp-hlr2e-3-lv60-base-head saw a 20% decrease in false alarm rate and 14% increase in accuracy.
+- In this case, exp-hlr2e-3-lv60-base-head saw a 20 pp decrease in false alarm rate and 14 pp increase in accuracy.
 - exp-hlr2e-3-lv60-cpt-head is again not compared, as it was also degenerate.
-- However, exp-hlr2e-3 was a functional modeel with a relatively high accuracy (29%), showing that the full fine-tuning actually allowed it to escape the learning plateau caused by the CPT.
-- Finally, exp-hlr2e-3-mrrubino-base-head and exp-hlr2e-3-mrrubino-cpt-head also saw a 19% and 40% reduction in false alarm rate and a 28% increase in accuracy respectively when full fine-tuning was applied.
+- However, exp-hlr2e-3 was a functional model with a relatively high accuracy (29%), showing that the full fine-tuning actually allowed it to escape the learning plateau caused by the CPT.
+- Finally, exp-hlr2e-3-mrrubino-base-head and exp-hlr2e-3-mrrubino-cpt-head also saw a 19 pp and 40 pp reduction in false alarm rate and a 28 pp increase in accuracy respectively when full fine-tuning was applied.
 
-- In all of the above cases, full-fine tuning as opposed to head-only fine-tuning had a positive effect on model performance (at least 19% reduction in false postive rate, and 14% increase in accuracy).
+- In all of the above cases, full-fine tuning as opposed to head-only fine-tuning had a positive effect on model performance (at least 19 pp reduction in false postive rate, and 14 pp increase in accuracy).
 - For these models, full fine-tuning allowed them to better predict phoneme patterns specific to South African data.
 
 ### Impact of a Higher Head Learning Rate on Model Performance:
@@ -2189,29 +2211,37 @@ for mrrubino in particular, that CPT on relatively sparse data (the NCHLT datase
 - For exp-lv-60-base-head, exp-mrrubino-base-head and exp-mrrubino-cpt-head, the increase in learning rate led to improvements in both overall accuracy and false alarm rate.
 - For exp-mrrubino-cpt-head in particular, increasing the learning rate led to a reduction in false alarm rate from 83% to 70% and improvement in accuracy from 39% to 48%.
 - However, for models on which full fine-tuning was applied, the higher head-learning made far less of an impact.\
-- For exp-lv60-base-full saw a 2% decrease in false positive rate and 2% increase in accuracy.
-- exp-mrrubino-base-full and exp-mrrubino-cpt-full, false alarm rate decreased by 1% and 0% respectively and accuracy stayed constant for both models.
+- For exp-lv60-base-full saw a 2 pp decrease in false positive rate and 2 pp increase in accuracy.
+- exp-mrrubino-base-full and exp-mrrubino-cpt-full, false alarm rate decreased by 1 pp and 0 pp respectively and accuracy stayed constant for both models.
 - This shows that, although the original head learning rate fo 3e-4 led to great improvements in head-only fine-tuned models, this improvement is only visible up to a point.
 It may help to account for any bias built into the Transformer during CPT or its original pre-training (in the case of base models). However, if the Transformer can be fine-tuned later on, this correction becomes far less neccessary.
 
 ### Impact of Freezing CNN on Model Performance:
-- When comparing exp-gentle-lv60-cpt-head-s300 to exp-gentle-nofreeze-lv60-cpt-head-s300, the model with the frozen CNN performed slighly better (accuracy of 70%, false alarm rate of 38%, in comparison to accuracy of 69% and false alram rate of 40%).
-- This may imply that it is better to freeze the CNN during pre-training in the case of the lv60 model.
+| | | Non-froze | Frozen |
+
+| Model | Fine-tuning | Non-frozen False Alarm Rate | Non-frozen Accuracy | Frozen False Alarm Rate | Frozen Accuracy |
+|---|---|---|---|---|---|
+| `exp-gentle-lv60-cpt-head-s300` | Head-only | 40% | 69% | 38% | 70% |
+| `exp-gentle-lv60-cpt-full-s300` | Full | 28% | 77% | 27% | 78% |
+| `exp-gentle-mrrubino-cpt-head-s300` | Head-only | 51% | 62% | 51% | 62% |
+| `exp-gentle-mrrubino-cpt-full-s300` | Full | 28% | 77% | 30% | 76% |
+
+- Both exp-gentle-lv60-cpt-head-s300, exp-gentle-lv60-cpt-full-s300 improved when the CNN was frozen during pre-training.
+- However, this improvement was minimal (False alarm rate decreased by between 1 pp and 2 pp, and accuracy increased by 1 pp in both cases).
+- exp-gentle-mrrubino-cpt-head-s300's performance was unchanged, while exp-gentle-mrrubino-cpt-full-s300 performed slightly worse (False alarm rate increase of 2 pp, accuracy decrease of 1 pp).
+- This suggests that keeping the CNN unfrozen during CPT has a limited effect on final model performance (perhaps slightly beneficial to the lv60 model and detrimental to mrrubino model).
+- This is unlikely to be the reason why the lv60 model was originally degenerate under aggressive CPT.
 
 ### Impact of Agressive vs Gentle CPT on Model Performance:
 - In the investigation, gentle CPT seemed to outperform Aggressive CPT on both models.
 - The limited size of the NCHLT dataset (only around 62897 unlabelled recordings used), may have led to the breakdown of underlying representions in the model Transformer.
 - This may explain the drastic improvement in models like exp-lv60-cpt-head, which had a validation loss of 4.14 after agressive CPT, but 0.447 after 300 gentle SSL steps.
-- That being said, the validation loss of both exp-gentle-lv60-cpt-head and exp-gentle-mrrubino-cpt-head increased slightly from 100 to 200 to 300 steps of CPT. **TODO, check whether this applies to all models? Is CPT really that great?
 
-### Possible Hypotheses for increased Sensitivity to CPT in lv60
 - **Different pre-training datasets**:\
-The mrrubino model was pre-trained on data from 53 languages, while the lv60 model was pre-trained on English data from the Libri-Light Dataset.\
+The mrrubino model was pre-trained on data from 53 languages, while the lv60 model was pre-trained on English data from the Libri-Light (LibriVox) Dataset.\
 This broader pre-training lead to the mrrubino model to be less sensitive to CPT using South African accent data from the NCHLT dataset.
 - **lv60 a Slower Learner**:\
 Even without CPT, the lv60 seems to be slower to leave the plateau, so may be more likely to get stuck after being perturbed. When training lv60-base-full, the validation loss was 3.44 after 200 CTC steps, in comparison to murribino-base-full's validation loss of 0.94 after 200 steps.
-
-
 
 ## Impact of Word Length on Model Performance
 
@@ -2228,7 +2258,7 @@ display(Image(FIG_DIR / "word_length_grouped.png"))
 ### Phoneme Error Rate around Syllable Boundaries
 **General Investigation**
 
-- A possible explanation for the model performance (accuracy, F1 score and precision) worsening with word length was that models may become inaccurate at syllable boundares.\
+- A possible explanation for the model performance (accuracy, F1 score and precision) worsening with word length was that models may become inaccurate at syllable boundaries.\
 - This hypothesis did not hold, as, all models had a Mantel-Haenszel Risk Ratio (adjusted for syllable count) below one.\
 - Furthermore, all models except mrrubino_cont_pre had a 95% CI interval below 1, indicating that phoneme errors are slightly more likely to occur inside syllables than at syllable boundaries.\
 
@@ -2253,45 +2283,55 @@ display(Image(FIG_DIR / "word_length_grouped.png"))
 ### Performance Accross Models
 **Syllable False Negatives and Positives by World Length**
 
-- The Wav2Vec2 models missed very few actual positives at any of the word lengths (roughtly 0-8%, although mrrubino_cont_pre misses 8.87% and 9.6% of positives at 2 and 3 syllables respectively)\
-- All wave2vec2 models exept wav2vec2-xls-r-300m-timit-phoneme had the highest false positive rate on 1-syllable words (ranging from 42.18% for mrrubino_cont_pre to 71.09% for av2vec2-xlsr-53-espeak-cv-ft)\
+- The Wav2Vec2 models very low false negative rates at any of the word lengths (roughly 0-8%, although mrrubino_cont_pre misses 8.87% and 9.6% of positives at 2 and 3 syllables respectively).\
+- All Wav2Vec 2.0 models exept wav2vec2-xls-r-300m-timit-phoneme had the highest false positive rate on 1-syllable words (ranging from 42.18% for mrrubino_cont_pre to 71.09% for av2vec2-xlsr-53-espeak-cv-ft).\
 - In general, the false positive rate decreased from 1 to 4 syllables, a trend which corresponds to the PER decreasing.\
 
 **Syllable Precision and Accuracy**
 
 - Both precision and accuracy decrease across as a trend across all models from 1 to 4 syllables.\
 - However, this result is easily misinterpreted. As the number of syllables in the word increases, the number of actual incorrect syllables per word gernerally remains constant (one phoneme is often incorrect in a single syllable of the word).\
-- This, by implication, means the number of false positives in comparison to the number of true positives will increase drastically, causing the precision and accuracy to decrease.\
+- This, by implication, means the number of false positives in comparison to the number of true positives will increase drastically, causing the precision (TP/ (TP + FP)) to decrease.\
+- Accuracy is also seen to decrease with word length.
+- This can be explained by its mathematical formula ((TP + TN) / (TP + TN + FP + FN)).
+- As stated above, the drastic increase in false positives heavily weights accuracy's denominator as word length increases.
+- The number of true negatives also increases quickly, but true negatives are in both the denominator and the numerator, lessening their impact on the accuracy ratio.
+- The number of false negatives remains low throughout, as the cacth rate for all the models is fairly high.
 
 ### Phoneme Error Rate with Syllable Count
 
-- For all seven models testd, the overall Phoneme Error Rate (PER slope is negative), as also seen in Figure 7, plot e.\
+- For all seven models tested, the overall Phoneme Error Rate (PER slope is negative), as also seen in Figure 7, plot e.\
 - This suggests that, as word length increases, the PER decreases.\
 
 **Possible causes**:
 
-- **Less Acoustic reduction**:\
-According to Goldwater, Jurafsky, and Manning (2010), 'longer words have slightly lower error rates than shorter words. The small size of the word length effect may be explained by the fact that word length is correlated with duration, but anti-correlated with probability.'
-The duration of a word was found to have significant impact on error rates, with 'above-average duration... associated with the lowest error rates.' Furthermore, a higher speech rate was assciated higher error rates.
-These two variables have a strong effect on shorter words, whichch are often subject of 'massively reuced pronounciatons', thereby shortening their duration and increasing their speech rate.\
-Unlike the whole-word model in Goldwater et al., which struggled with rare whole words, the Wav2Vec2 models also have the advantage of only predicting phonemes. Their predictions are therefore unaffected by rare words, and benefit even more from word length.
-All these factors may contribute to the PER decreasing with word length.
+**Less Acoustic reduction**:\
 
-- **More temporal context**\
-Longer words span more 20ms audio frames, giving Wav2Vec 2.0's models' Transformers in particular a wider window of surrounding audio to resolve overlapping sounds and predict likely phoneme sequences. (Baevski et al. (2020))
+- According to Goldwater, Jurafsky, and Manning (2010), 'longer words have slightly lower error rates than shorter words. The small size of the word length effect may be explained by the fact that word length is correlated with duration, but anti-correlated with probability.'
+- The duration of a word was found to have significant impact on error rates, with 'above-average duration... associated with the lowest error rates.'
+- Furthermore, a higher speech rate was assciated higher error rates.
+- These two variables have a strong effect on shorter words, whichch are often subject of 'massively reuced pronounciatons', thereby shortening their duration and increasing their speech rate.\
+- Unlike the whole-word model in Goldwater et al., which struggled with rare whole words, the Wav2Vec2 models also have the advantage of only predicting phonemes.
+- Their predictions are therefore unaffected by rare words, and benefit even more from word length.
+- All these factors may contribute to the PER decreasing with word length.
 
-- **Error dilution**:\
-Due to the mathematical formula for PER (PER = (S + D + I) / N), a single phoneme error on a short word will neccessarily lead to a higher PER than on a long word. This ultimately contributes to the overall PER decreasing as word length increases.
+**More temporal context**:\
+
+- Longer words span more 20ms audio frames, giving Wav2Vec 2.0's models' Transformers in particular a wider window of surrounding audio to resolve overlapping sounds and predict likely phoneme sequences. (Baevski et al., 2020)
+
+**Error dilution**:\
+
+- Due to the mathematical formula for PER (PER = (S + D + I) / N), a single phoneme error on a short word will neccessarily lead to a higher PER than on a long word.
+- This ultimately contributes to the overall PER decreasing as word length increases.
 
 ### Vowel and Consonant Susceptibility to Phoneme Errors
-- The vowel error rate did not rise with length. Most of the vowel slopes were not significant, apart from wav2vec2-xls-r-300m-timit-phoneme which showed a signicant rise (5.939, CI +3.996 to +7.364)
-- Consonant error rates fell with length. The consonant slope is negative for every model, typically -5 to -9 points per syllable (CIs exclude 0).
+- The vowel error rate did not rise with length.
+- Most of the vowel slopes were not significant, apart from wav2vec2-xls-r-300m-timit-phoneme which showed a signicant rise (5.939, CI +3.996 to +7.364)
+- Consonant error rates fell with length.
+- The consonant slope is negative for every model, typically -5 to -9 percentage points per syllable (CIs exclude 0).
 
 
-## Model performance variance accross certain phonemes
-Have a look at position of errer, surronds of error, some models more suited ot children's speech, potential false alarms/ missed detections
-
-
+## Model performance variance across certain phonemes
 ### Phoneme error counts
 
 The most frequent false alarms: phoneme changes a model flagged on correctly pronounced words, with lenient (left) and strict (right) vowels. The eight experiment models are excluded.
@@ -2308,8 +2348,14 @@ The ten most frequent phoneme errors for each speaker, for three models (no nois
 display(Image(FIG_DIR / "top_errors_by_speaker.png"))
 ```
 
-**Why mrrubino_cont_pre makes only one error type for nchlt_010 and nchlt_063.**\
-Both NCHLT speakers have 10 correct recordings each and no deliberate mistakes. Across those recordings, mrrubino_cont_pre makes exactly one error per speaker, both vowel errors: *carolina* (aɪ heard as a) for nchlt_010 and *marcel* (ɛ heard as oʊ) for nchlt_063. A likely explanation (a hypothesis, not tested) is that this model was continued-pre-trained on unlabelled NCHLT audio and given a CTC head trained on labelled NCHLT data. It has therefore learned these South African speakers' voices and accent, so almost every word matches the expected pronunciation. The one remaining mismatch is a vowel realisation that differs from the dictionary's expected vowel, so the bar chart shows a single error type. The other two models have more varied errors on the same speakers.
+**Why mrrubino_cont_pre makes only one error type for nchlt_010 and nchlt_063:**\
+
+- Both NCHLT speakers have 10 correct recordings each and no deliberate mistakes.
+- Across those recordings, mrrubino_cont_pre makes exactly one error per speaker, both vowel errors: *carolina* (aɪ heard as a) for nchlt_010 and *marcel* (ɛ heard as oʊ) for nchlt_063.
+- A likely explanation (a hypothesis, not tested) is that this model was continued-pre-trained on unlabelled NCHLT audio and given a CTC head trained on labelled NCHLT data.
+- It has therefore learned these South African speakers' voices and accent, so almost every word matches the expected pronunciation.
+- The one remaining mismatch is a vowel realisation that differs from the dictionary's expected vowel, so the bar chart shows a single error type.
+- The other two models have more varied errors on the same speakers.
 
 ### Most frequent phoneme errors by word length
 For each model (row) and word length (column), the three most frequent phoneme changes between the expected and the heard sounds, counted over all recordings in that group, as in the phoneme error rate.
@@ -2371,14 +2417,14 @@ for m in ALL_MODELS:
 
 ## Effect of Noise Level
 
-In th below plot, each level is scored only on the speakers present at every level for that model, so a change along a line is not caused by a different set of speakers.
+In the below plot, each level is scored only on the speakers present at every level for that model, so a change along a line is not caused by a different set of speakers.
 
-```
+```{python}
 #| label: fig-noise-levels
 if SNRS:
-    # display(Image(FIG_DIR / "noise_levels.png"))
+    display(Image(FIG_DIR / "noise_levels.png"))
 else:
-    # display(Markdown("*No noisy results files found yet.*"))
+    display(Markdown("*No noisy results files found yet.*"))
 ```
 
 ### Average performance by noise category
@@ -2426,26 +2472,29 @@ else:
     display(Markdown("*No Gaussian noisy results files found yet.*"))
 ```
 ### In which Environments do Models Struggle Most?
-According to the above graphs, noise certainly had a detrimental effect on model performance.
-All models experienced at least a 7% reduction in accuracy from their no-noise recordings to any of their noisy recordings. They did not struggle significantly more with any specific category, although, apart from wave2vec2-lv-60-espeak-cv-ft (which still showed its lowest accuracy of 43% with Gaussian data), models performed the poorest on Gaussian, Classroom and Conversation recordings.
+- According to the above graphs, noise certainly had a detrimental effect on model performance.
+- All models experienced at least a 7 pp reduction in accuracy from their no-noise recordings to any of their noisy recordings.
+- They did not struggle significantly more with any specific category, although, apart from wave2vec2-lv-60-espeak-cv-ft (which still showed its lowest accuracy of 43% with Gaussian data), models performed the poorest on Gaussian, Classroom and Conversation recordings.
 
 ### The Impact of Filtering Recordings
-The application of a Butterworth Band-pass filter to the recordings had a mixed impact.
-
-All Wav2Vec2 expeept wav2vec2-large-xlsr-53-12-l2-arctic-phoneme models saw an improvement in accuracy of at least 5%. However, accuracy on all of the recordings to which real noise was added worsened. This may suggest that my basic filter helped remove very low- or very high-frequency sounds in clean audio, while still allowing models enough information to predict the recording phonemes. However, when mixed with real-world data, the filtering fell flat. As it is only a band-pass filter, it likely did not remove much of the real-world noise added to the recording. Therefore, although it 'cleaned' extreme sounds, it may have removed information that would have allowed the model to make a reasonably accurate phoneme prediction.
-
-For the allosaurus-eng model, accuracy worsened or stayed constant across all environments. This may suggest that the model is perhaps more noise-resistant, and information lost during the filtering process removed some of the information it originally used to make predictions.
-
-However, the Wav2Vec2 models all experienced an increase in accuracy on 'no noise' recordings
+- The application of a Butterworth Band-pass filter to the recordings had a mixed impact.
+- All Wav2Vec2 expcept wav2vec2-large-xlsr-53-12-l2-arctic-phoneme models saw an improvement in no-noise accuracy of at least 5 pp.
+- However, accuracy on all of the recordings to which real noise was added worsened.
+- This may suggest that my basic filter helped remove very low- or very high-frequency sounds in clean audio, while still allowing models enough information to predict the recording phonemes.
+- However, when mixed with real-world data, the filtering fell flat.
+- As it is only a band-pass filter, it likely did not remove much of the real-world noise added to the recording.
+- Therefore, although it 'cleaned' extreme sounds, it may have removed information that would have allowed the model to make a reasonably accurate phoneme prediction.
+- For the allosaurus-eng model, accuracy worsened or stayed constant across all environments.
+- This may suggest that the model is perhaps less noise-resistant, and information lost during the filtering process removed some of the information it originally used to make predictions.
 
 ### The Issue with Children's speech
 According to Langdon Holmes in his article, 'How Speech Recognition Systems Struggle With Children's Voices', childrens' speech remains very difficult to transcribe using ASR.
-For example, in his reference to an evaluation of OpenAI's Whisper Model in 2022, ' Under ideal circumstances, where an adult is reading prepared speech without background noise, Whisper achieves an average word error rate (WER) as low as 3 percent. But the same model scores a not-so-great 25 percent WER when transcribing child voices in similar conditions, or a gap of 22 percentage points.'
+For example, in his reference to an evaluation of OpenAI's Whisper Model in 2022, 'Under ideal circumstances, where an adult is reading prepared speech without background noise, Whisper achieves an average word error rate (WER) as low as 3 percent. But the same model scores a not-so-great 25 percent WER when transcribing child voices in similar conditions, or a gap of 22 percentage points.'
 
 This challenge is caused by a variety of factors, including:
 
 - Higher-pitched voices, which may mix with high-pitched background noises\
-- Varying speech rates: If children speak rapidly when excited or slowly when concentrating, for example, the predictable rhythyms defining adult speech are lost\
+- Varying speech rates. If children speak rapidly when excited or slowly when concentrating, for example, the predictable rhythyms defining adult speech are lost\
 - High spectral and temporal variability in speech (Fabio Brugnara, 2007), which may make it difficult to isolate the true form of a child's speech\
 
 Apart from the speech being inherently difficult to transcribe, these factors also make noise filtering a greater challenge.
@@ -2464,14 +2513,16 @@ display(Image(FIG_DIR / "error_types_by_model.png"))
 **Vowel Error**:
 
 - Vowel Errors had the lowest catch rate on average.
-- Vowels are heavily influenced by accent, particularly within the context of South Africa. Furthermore, their pronounciation is heavily influenced by neighbouring consonants.
+- Vowels are heavily influenced by accent, particularly within the context of South Africa.
+- Furthermore, their pronounciation is heavily influenced by neighbouring consonants.
 - Both of these factors may lead to poor recognition of Vowel Errors in the dataset.
 
 **Velar Assimilation**:
 
 - Of all pronounciation error types tested, Velar Assimilation had the second lowest catch rate on average.\
 - Velar Assimilation occurs when a non-velar sound changes to become a velar (back of tongue against soft palate) sound due to the influence of a surrounding velar sound (e.g. 'dog' becomes 'gog').\
-- In natural speech, neighbouring phonemes may overlap, particularly when people are speaking quickly. Therefore, neighbouring velar and non-velar sounds may overlap, causing partial velar assimilation.\
+- In natural speech, neighbouring phonemes may overlap, particularly when people are speaking quickly.
+- Therefore, neighbouring velar and non-velar sounds may overlap, causing partial velar assimilation.\
 - These partially assimilated sounds may be very difficult for ASR models to classify accurately.\
 
 **Weak Syllable Deletion**:
@@ -2482,7 +2533,7 @@ display(Image(FIG_DIR / "error_types_by_model.png"))
 
 **Important Note**:
 
-- allosaurus-eng had caught at least 96% of errors in all pronounciation error categories.
+- allosaurus-eng caught at least 96% of errors in all pronounciation error categories.
 - This does not imply that the model is well-suited to the task of children's speech recognition, as it is coupled with a very low accuracy (39%).
 
 ## Model Performance Across Speakers
@@ -2501,29 +2552,45 @@ display(Image(FIG_DIR / "per_speaker.png"))
 ```
 
 ### Synthetic vs Human Speech
-In the above plots, there was no extreme differenece between model performance on synthetic vs human speech. Across all tested models, there was no more than a 3% difference in accuracy and a 1% difference in precision. However, it must be noted that mrrubino_cont_pre showed an 8% reduction in catch rate from synthetic to human speech, which is 4% more than any of the other models. Furthermore, although all the Wav2Vec2 models achieved similiar Phoneme Error Rates for synthetic and human speech (no more than a 3% difference), allosaurus-eng showed a 21% increase in PER from sythetic to human voices. This may indicate that is does not generalise as well to realistic settings and speaker-specific speech patterns.
-Furthermore, this realitively small difference between model performance on synthetic vs human data may not generalise. According to the article, 'What ASR Still Gets Wrong: A Closer Look at Real-World Failures',
-'Synthetic children’s speech yields only 3.7% error, whereas real data increases to 21.7%, significantly underestimating real-world risk.'
+- In the above plots, there was no extreme difference between model performance on synthetic vs human speech.
+- Across all tested models, there was no more than a 3 pp difference in accuracy and a 1 pp difference in precision.
+- However, it must be noted that mrrubino_cont_pre showed an 8 pp reduction in catch rate from synthetic to human speech, which is 4 pp more than any of the other models.
+- Furthermore, although all the Wav2Vec2 models achieved similiar Phoneme Error Rates for synthetic and human speech (no more than a 3 pp difference), allosaurus-eng showed a 21 pp increase in PER from sythetic to human voices.
+- This may indicate that is does not generalise as well to realistic settings and speaker-specific speech patterns.
+- Furthermore, this relatively small difference between model performance on synthetic vs human data may not generalise.
+- According to the article, 'What ASR Still Gets Wrong: A Closer Look at Real-World Failures', 'Synthetic children’s speech yields only 3.7% error, whereas real data increases to 21.7%, significantly underestimating real-world risk.'
 
 
 ### Performance Variation Between Speakers
-The graphs above also show the profound variation of model performance on different speakers. In all the graphs showing the model performance on synthetic vs human speech, all models performed better on speaker_1's speech than on the all the human recordings pooled together. This difference was especially noticeable in mrrubino_cont_pre (accuracy of 82% on speaker_1, 74% on all human speakers) and wave2vec2-xlsr-53-espeake-cv-ft (accuracy of 68% on speaker_1, 59% on all human speakers). This finding may
-suggest that these models are most senstive to accent variations in speakers.
-Furthermore, when looking just at the wav2vec2-lv-60-espeak-cv-ft model, it is clear that, of the speakers with more than 120 recordings, the model struggled most with speaker_3_shona (false alarm rate of 65%) and far less with speaker_4_zulu and speaker_1 (42% and 45% false positive rate respectively).
-This strong evidence of accent-specific performance variation is discussed in the paper 'Multi-accent acoustic modelling of South African English
-'.
-In it, researchers from Stellenbosch University conducted experiments on ASR experiments on data from African Speech Technology Databases, which groups accents into five distinct groups: Afrikaans English (AE), Black South African English (BE), Cape Flats English (CE), White South African English (EE), and Indian South African English (IE).
-Their investigation found that, when using multi-accent models for phone prediction, the phone accuracies were as follows:
+- The graphs above also show the profound variation of model performance on different speakers.
+- In all the graphs showing the model performance on synthetic vs human speech, all models performed better on speaker_1's speech than on the all the human recordings pooled together.
+- This difference was especially noticeable in mrrubino_cont_pre (accuracy of 82% on speaker_1, 74% on all human speakers) and wave2vec2-xlsr-53-espeake-cv-ft (accuracy of 68% on speaker_1, 59% on all human speakers).
+- This finding may suggest that these models are most the senstive to accent variations in speakers.
+- Furthermore, when looking just at the wav2vec2-lv-60-espeak-cv-ft model, it is clear that, of the speakers with more than 120 recordings, the model struggled most with speaker_3_shona (false alarm rate of 65%) and far less with speaker_4_zulu and speaker_1 (42% and 45% false positive rate respectively).
+- These results suggest that model performance varies considerably between speakers, potentially reflecting differences in accent and individual pronounciation patterns.
+- Unfortunately, my number of speakers is too limited to make reliable conclusions about performance across specific accent groups.
+- However, my findings are still consistent with the findings in the paper 'Multi-accent acoustic modelling of South African English'.
+- In it, researchers from Stellenbosch University conducted experiments on ASR experiments on data from African Speech Technology Databases, which groups accents into five distinct groups: Afrikaans English (AE), Black South African English (BE), Cape Flats English (CE), White South African English (EE), and Indian South African English (IE).
+- Their investigation found that, when using multi-accent models for phone prediction, the phone accuracies were as follows:\
+    * Afrikaans English (AE): 66.48%
+    * Black South African English (BE): 56.69%
+    * Cape Flats English (CE): 66.34%
+    * White South African English (EE): 73.79%
+    * Indian South African English (IE):64.66%
 
-- Afrikaans English (AE): 66.48%
-- Black South African English (BE): 56.69%
-- Cape Flats English (CE): 66.34%
-- White South African English (EE): 73.79%
-- Indian South African English (IE):64.66%
+**Why the Performance Variation?**
+- According to Kamper et al. (2012), some South African accents are more closely related to each other than others.
+- In particular, White South African English (EE), Afrikaans English (AE) and Cape Flats English (CE) clearly appeared together in groupings when they constructed ASR models.
+- This similarity between EE and AE may be explained by the influence of Afrikaans on EE.
+- Furthermore, as many CE speakers use Afrikaans as a first language, this same influence extends to CE, thereby allowing the accents to group together.
+- Their investigation also found Black South African English to be the most dissimilar to other South African accents.
+- These results may help explain why speeach models may struggle most with Black South African English.
+- This accent is least similar to other South African accents, so when models are trained on equal amounts of South African speech data, EE, AE and CE predictions (and to a lesser extent IE predictions) may be benefitted by data from other accents.
+- The same may not apply to Black South African English.
+- This point is further emphasised in Kamper finding that Black South African English was the only accent for which a accent-specific model (data separated by accent) performed better than a multi-accent model (in which data is pooled together).
+- It can also be conjectured that White South African English is most similar to British English and international English variants often used to train ASR models.
+- This may give it a distinct advantage when predictions are made.
 
-** ADD THE WHY HERE, HERMAN KAMPER ARTICLE !!! **
-
-Although my investigation was too small to make claims about accent-specific model performance, the above results show that ASR models are significantly more likely to struggle with phone recognition for Black South African English (also speaker_3_shona's accent) and least likely to struggle for White South African English (also speaker_1's accent).
 
 ## Impact of using Different Dictionaries on Model Performance
 
@@ -2536,7 +2603,8 @@ The plots below depict four dictionary conditions:
 The Lwazi and CMU dictionary vary signigicantly in their mapping of certain sounds. In their paper, 'Data-driven Phonetic Comparison and Conversion between South African,
 British and American English Pronunciations', Loots, Niesler compared the allignment of the SAEDICT (South African English Dictionary, currently under development at Stellenbosch University) and the CMUdict, among others. They found that 'The phonemes of the accents differ most strongly in the
 vowels. This was clearly visible when comparing the alignments of the vowels and consonants separately.'
-Their research showed that the SAEDICT had a 81.6% phonemee allignment accuracy, 59.4% vowel allignment accuracy, and a 95.5% consonatn allignment accuracy. Although the SAEDICT and the Lwazi Dictionary are not identical, both represent dictionaries designed for South African accents.
+Their research showed that the SAEDICT had a 81.6% phonemee allignment accuracy, 59.4% vowel allignment accuracy, and a 95.5% consonatn allignment accuracy.
+Although the SAEDICT and the Lwazi Dictionary are not identical, both represent dictionaries designed for South African accents.
 
 ```{python}
 #| label: dictionary-comparison
@@ -2607,17 +2675,20 @@ dictionary_plot("catch", "Catch rate by model and dictionary (all speakers, no n
                 "Share of wrong syllables flagged (higher is better)", "dictionary_catch.png")
 ```
 
+# Passion Project: A Model for the game
+## Implement if there is time
+
 ### Impact of Using Different Dictionaries
-This comparison uses all recordings (human and synthetic, all speakers) with no added noise, scored once per dictionary setting (CMU lenient, CMU strict, Lwazi and Both).
-
-From the above investigation, it can be seen that the dictionary chosen to transcribe words has a significant impact on model performance, particularly when comparing performance on CMU (strict) to the other dictionaries.
-
-For example, acuracy by model increased between 5% (allosaurus and wav2vec2-xls-r-300m-timit-phoneme) and 14% (mrrubino-cont-pre) from the CMU (strict) to the Both dictionary.
-What should be noted, however, is that the Lwazi dictionary by itself did not allow much improvement. For example, in mrrubino-cont-pre, accuracy from CMU (strict) to Lwazi improved by only 4%. On wav2vec2-xls-r-300m-timit-phoneme, the accuracy actually decreased from 52% to 51% from CMU (strict) to Lwazi. Most accuracy increase came from allowing CMU (lenient) pronounciations.
-
-Furthermore, the ground truth of each word for each recording was also taken as the IPA pronounciation closest to the model's transcription, further improving accuracy. By allowing more correct translations, it was technically impossible for any of the models to achieve a worse performance when the lenient CMU or both dictionaries were used.
-
-However, the above results still show that considering the use of a South African Dictionary in the final app is a worthwhile investment.
+- This comparison uses all recordings (human and synthetic, all speakers) with no added noise, scored once per dictionary setting (CMU lenient, CMU strict, Lwazi and Both).
+- From the above investigation, it can be seen that the dictionary chosen to transcribe words has a significant impact on model performance, particularly when comparing performance on CMU (strict) to the other dictionaries.
+- For example, acuracy by model increased between 5 pp (allosaurus and wav2vec2-xls-r-300m-timit-phoneme) and 14 pp (mrrubino-cont-pre) from the CMU (strict) to the Both dictionary.
+- It should be noted however, that the Lwazi dictionary by itself did not allow much improvement.
+- For example, in mrrubino-cont-pre, accuracy from CMU (strict) to Lwazi improved by only 4 pp.
+- On wav2vec2-xls-r-300m-timit-phoneme, the accuracy actually decreased from 52% to 51% from CMU (strict) to Lwazi.
+- Most accuracy increase came from allowing CMU (lenient) pronounciations.
+- Furthermore, the ground truth of each word for each recording was also taken as the IPA pronounciation closest to the model's transcription, further improving accuracy.
+- By allowing more correct translations, it was technically impossible for any of the models to achieve a worse performance when the lenient CMU or both dictionaries were used.
+- However, the above results still show that considering the use of a South African Dictionary in the final app is a worthwhile investment.
 
 # Notes on Experimental Procedure
 ## Data Collection
@@ -2645,7 +2716,7 @@ The four available AI voices:
 - "Samantha": "American English"\
 
 ### NCHLT Data
-The publicly available dataset, the NCHLT Speech Corpus, was used to test the false positive rate of models. It 'contains wide-band speech from approximately (South African) 200 speakers' in English.
+The publicly available dataset, the NCHLT Speech Corpus, was used to test the false positive rate of models. It contains wide-band English speech from 210 South African speakers. 8 of the speakers are represented as test data in the original dataset. These speakers were not used in my experiment. Instead, of the remaining 202 speakers, 20 were used as test speakers, and another 10 were later used as validation speakers when training mrrubino and lv60 models.
 
 ### Noisy Data
 Noise was first added to human and synthetic data using a Guassian Distrobution. Noise was added at 5, 10, and 20 SNR.
@@ -2690,27 +2761,17 @@ For each of these models, four conditions were investigated:
 
 It is importanct to note, these new models were trained using an already CTC-fine-tuned acoustic encoder and newly initialised self-supervised components were added.
 
-### Claude Notes
-#### Splits and checkpoint selection
+Following these original experimental models, further models investigating the effect of continued pre-training, fine-tuning scope, head learning rate, freezing the CCN during CPT and a lower SSL Learning Rate were trained.
 
-- Test: the existing 20 speakers in data/nchlt_sample.csv. They are used only for evaluation.
-- Validation: 10 speakers, sampled with seed 42 from the remaining training transcript speakers.
-- Train: the other 172 speakers. There are 56,933 labelled and 62,897 unlabelled training recordings. Validation and test speakers are excluded from both SSL and CTC.
+Throughout all of the above experiments, the following was implemented:
+- **NCHLT English Dataset**: Used for Test, Validation and Training data. It consists of 210 speakers (202 'training' speakers and 8 'test' speakers). Only the 202 training speakers were used in this investigation.
+- **Test Data**: The 20 NCHLT speakers used in model evaluation thoughout the report were excluded from training and validation
+- **Validation Data**: 10 NCHLT speakers, sampled with a seed of 42 from the remaining speakers, were used to validate model performance at different SSL and CTC checkpoints.
+- **Training Data**: The remaining 172 NCHLT speakers were used to train the models. There are 56,933 labelled and 62,897 unlabelled recordings.
 - SSL: validation loss every --eval-every steps (default 200), on up to --val-max (default 64) validation recordings with fixed masks. Every interval checkpoint is saved, and the lowest-loss one feeds CTC.
 - CTC: validation CTC loss on the same schedule. The lowest-loss state is kept in memory and saved to final.
 
-#### Compatibility checks and fixes
-
-- Shared vocabulary: both models use the mrrubino tokenizer (40 outputs, [PAD]=33), so label ids are identical.
-- LV-60 CTC head: the cached checkpoint has 392 outputs, so its head is discarded on load and re-initialised to 40. Its encoder loads completely.
-- LV-60 SSL components: project_hid, project_q and the quantizer are randomly initialised; the CTC lm_head is unused. This matches the mrrubino checkpoint, so the two starting points are comparable. The LV-60 checkpoint is already CTC fine-tuned.
-
-#### Tests performed
-
-- Splits: 20 test, 10 validation, 172 train speakers. The sets are disjoint.
-- Freezing: in head-only conditions only lm_head is trainable. In full fine-tuning the encoder, projection and masked_spec_embed are trainable, and the CNN is frozen.
-- Smoke run: --ssl-steps 2 --ctc-steps 2 --eval-every 1 --val-max 4 --batch-size 2 for all 8 conditions, writing to /tmp/exp_smoke. Every run completed, and the final/ configs and metrics.json were written.
-
+**TODO: Read up on --val-max (default 64)? Also, what is a tokeniser again? And what is a quantiser? REVISE THIS CONCEPT!!**
 
 ## Dictionary Uses
 
@@ -2750,7 +2811,7 @@ It is importanct to note, these new models were trained using an already CTC-fin
 ## Use of Synthetic Data
 
 - Synthetic data was used to increase the size of the dataset. However, this is not representative of South African children's speech.
-- Originally, only the actual sample of the AI speaking was taken, with the recording clipped at the end. However, this resulted in a very high positive rate, so silence padding was added at the end
+- Originally, only the actual sample of the AI speaking was taken, with the recording clipped at the end. However, this resulted in a very high positive rate, so silence padding was added at the end.
 - Of the 564 AI smaples, 45 random samples were chosen and checked for correctness.
 - 98% of the samples matched their expected correct (or incorrect pronounciation). The incorrect sample was respelled, regenerated for all four voices and rechecked.
 - Accuracy after this change ('el ee fant' was respelled 'elleefant'), 45/ 45 accuracy was reached.
@@ -2786,7 +2847,8 @@ It is importanct to note, these new models were trained using an already CTC-fin
 
 - These models use a broader eSpeak-based output vocabulary than the English phoneme inventory. The LV-60 checkpoint, for example, has 392 output classes.
 - As the investigation focuses on English pronunciation, selected output symbols are normalised to equivalent symbols in the investigation's phonetic representation.
-- Symbols without an explicit mapping are retained rather than discarded. Consequently, some outputs may not correspond directly to the expected English phoneme representation.
+- Symbols without an explicit mapping are retained rather than discarded.
+- Consequently, some outputs may not correspond directly to the expected English phoneme representation.
 
 ### vitouphy/wav2vec2-xls-r-300m-timit-phoneme
 
@@ -2800,7 +2862,7 @@ It is importanct to note, these new models were trained using an already CTC-fin
 - The resulting phone symbols are normalised by the checker to make them more compatible with the expected phoneme representations.
 - However, phone-to-phoneme equivalences are not always one-to-one, and some output symbols may remain unmapped.
 
-# What I learned from this project
+# Reflection
 This internship project was most certainly a steep learning curve, but I have listed the main questions I worked through below.
 
 - What is a neural network?\
@@ -2814,7 +2876,15 @@ This internship project was most certainly a steep learning curve, but I have li
 - How to use a proper coffee machine?\
 
 # Conclusion
-**TODO**
+In this investigation, Wav2Vec2 (released by Meta AI), the allosaurus (released by by Xinjian Li and collaborators from Carnegie Mellon University) and the Whisper (released by OpenAI) models' performance on South African speech was evaluated.
+The Whisper model has been excluded from the final report, as its output of words was not suited to phoneme prediction.
+
+Various nuances in phoneme recognition were also explored. It was found that fine-tuning existing speech recognition models on South African data (such as the NCHLT speech corpus) greatly improved model performance. On the other hand, continued pre-training on unlabelled South African data was detrimental to model performance,
+as it likely destroyed underlying contextual representaions of data in the base model's encoder. This may have been due to the models being pretrained on limited South African data.
+Furthermore, models were found to struggle more with phoneme predictions in shorter words, with predicting vowels and with processing noisy recordings.
+Finally, it is noted that model performance varies significantly between various South African Accents, and that using different dictionaries to establish the 'ground truth' for a word's pronounciation can help lower the false positive rate of predictions.
+
+Across all investigative questions, the Wav2Vec 2.0 models generally performed best (specifically the wav2vec2-lv-60-espeak-cv-ft and /wav2vec2-large-xlsr-53-l2-arctic-phoneme) models. In particular, a variant of the wav2vec2-lv-60-espeak-cv-ft, exp-hlr2e-3-lv60-base-full, which is essentially the wav2vec2-lv-60-espeak-cv-ft model that has had full fine-tuning on labelled South African NCHLT data applied to it, performed best. It achieved an accuracy of 79% on tested words from all speakers and a false positve rate of 26%. This model will be implemented in the dummy version of the Baobab Reader Game.
 
 # Recommendations
 ## Further data collection
@@ -2828,53 +2898,36 @@ Benchmark English speech dataset collected form 1,100 children spanning Kinderga
 1,300+ American Children talkeing ot a ciertual science tutor across eight science topics
 
 ### PF-STAR Children's Speech Corpus
+Multilingual (English, German, Italian and Swedish speakers) which contains 8.1 hours of non-native English speech and 10 hours of native English read children's speech, and approximately 10 hours of spontaneous and emotional British English children's speech.
+
+### Noise-filtering Model
+The above investigation showed that noise is greatly detrimental to model performance. Experimenting with various more advanced noise filters is recommended.
 
 # References
-MAGIC DUST FOR CROSS-LINGUAL ADAPTATION OF MONOLINGUAL WAV2VEC-2.0
-Sameer Khurana, Antoine Laurent, James Glass
-MIT Computer Science and Artificial Intelligence Laboratory, Cambridge, MA, USA
-LIUM - Le Mans University, France
+Batliner, A., Blomberg, M., D’Arcy, S., Elenius, D., Giuliani, D., Gerosa, M., Hacker, C., Russell, M., Steidl, S. and Wong, M. (2005) ‘The PF-STAR children’s speech corpus’, in *Proceedings of Interspeech 2005*, Lisbon, Portugal, pp. 2761–2764. https://doi.org/10.21437/Interspeech.2005-705
 
-Automated phonetic transcription for varieties of English: wav2vec 2.0 fine-tuned on the Buckeye Corpus
-Virginia Partridge, Joe Pater, Parth Bhangla, Ali Nirheche & Brandon Prickett
-University of Massachusetts Amherst
+Belcic, I. and Stryker, C. (2025) ‘What is catastrophic forgetting?’, *IBM Think*, 1 April. Available at: https://www.ibm.com/think/topics/catastrophic-forgetting (Accessed: 1 December 2026)
 
-Unsupervised Cross-lingual Representation Learning for Speech Recognition
-Alexis Conneau, Alexei Baevski, Ronan Collobert, Abdelrahman Mohamed, Michael Auli
-Facebook AI, USA
+Conneau, A., Baevski, A., Collobert, R., Mohamed, A. and Auli, M. (2021) ‘Unsupervised cross-lingual representation learning for speech recognition’, in *Proceedings of Interspeech 2021*, Brno, Czech Republic, pp. 2426–2430. https://doi.org/10.21437/Interspeech.2021-329
 
-The Impact of Accents on Automatic Recognition of South African English Speech: A PreliminaryInvestigation
-Audrey Mbogho, Michelle Katz
-Department of Computer Science
-University of Cape Town
+Davel, M. and Martirosian, O. (2009) ‘Pronunciation dictionary development in resource-scarce environments’, in *Proceedings of Interspeech 2009*, Brighton, UK, pp. 2851–2854. https://doi.org/10.21437/Interspeech.2009-728
 
-M Davel and O Martirosian
-"Pronunciation dictionary development in resource-scarce environments"
-In Proceedings of Interspeech, Brighton, UK, September 2009
+Gerosa, M., Giuliani, D. and Brugnara, F. (2007) ‘Acoustic variability and automatic recognition of children’s speech’, *Speech Communication*, 49(10–11), pp. 847–860. https://doi.org/10.1016/j.specom.2007.01.002
 
+Goldwater, S., Jurafsky, D. and Manning, C.D. (2010) ‘Which words are hard to recognize? Prosodic, lexical, and disfluency factors that increase speech recognition error rates’, *Speech Communication*, 52(3), pp. 181–200. https://doi.org/10.1016/j.specom.2009.10.001
 
-Sharon Goldwater, Dan Jurafsky, Christopher D. Manning,
-Which words are hard to recognize? Prosodic, lexical, and disfluency factors that increase speech recognition error rates,
-Speech Communication,
-Volume 52, Issue 3,
-2010,
-Pages 181-200,
-ISSN 0167-6393,
-https://doi.org/10.1016/j.specom.2009.10.001.
-(https://www.sciencedirect.com/science/article/pii/S0167639309001599)
+Holmes, L. (2025) ‘How speech recognition systems struggle with children’s voices’, *The Learning Agency*, 13 October. Available at: https://the-learning-agency.com/the-cutting-ed/article/how-speech-recognition-systems-struggle-with-childrens-voices/ (Accessed: 1 December 2026)
 
-https://the-learning-agency.com/the-cutting-ed/article/how-speech-recognition-systems-struggle-with-childrens-voices
+Kamper, H., Muamba Mukanya, F.J. and Niesler, T. (2012) ‘Multi-accent acoustic modelling of South African English’, *Speech Communication*, 54(6), pp. 801–813. https://doi.org/10.1016/j.specom.2012.01.008
 
-Brugnara, F. (2007) “Acoustic variability and automatic recognition of children’s speech,” Speech Communication. doi: 10.1016/J.SPECOM.2007.01.002.
+Khurana, S., Laurent, A. and Glass, J. (2022) ‘Magic dust for cross-lingual adaptation of monolingual wav2vec-2.0’, in *Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2022)*, Singapore. https://doi.org/10.1109/ICASSP43922.2022.9746276
 
-Lindblom, B. (1963). "Spectrographic study of vowel reduction," The Journal of the Acoustical Society of America, 35(11)
+Lindblom, B. (1963) ‘Spectrographic study of vowel reduction’, *The Journal of the Acoustical Society of America*, 35(11), pp. 1773–1781. https://doi.org/10.1121/1.1918816
 
-What ASR Still Gets Wrong: A Closer Look at Real-World Failures
-Posted at 8 months ago
+MagicHub (2026) ‘What ASR still gets wrong: a closer look at real-world failures’, *MagicHub*. Available at: https://magichub.com/what-asr-still-gets-wrong-a-closer-look-at-real-world-failures/ (Accessed: 1 December 2026)
 
-Multi-accent acoustic modelling of South African English
-Herman Kamper, Félicien Jeje Muamba Mukanya, Thomas Niesler
+Mbogho, A. and Katz, M. (2010) ‘The impact of accents on automatic recognition of South African English speech: A preliminary investigation’, in *Proceedings of the 2010 Annual Conference of the South African Institute of Computer Scientists and Information Technologists (SAICSIT ’10)*, Bela Bela, South Africa, pp. 187–192. https://doi.org/10.1145/1899503.1899524
 
-Overtrained Language Models Are Harder to Fine-Tune
-Jacob Mitchell Springer 1 Sachin Goyal 1 Kaiyue Wen 2 Tanishq Kumar 3 Xiang Yue 1
-Sadhika Malladi 4 Graham Neubig 1 Aditi Raghunathan 1
+Partridge, V., Pater, J., Bhangla, P., Nirheche, A. and Prickett, B. (2026) ‘Automated phonetic transcription for varieties of English: wav2vec 2.0 fine-tuned on the Buckeye Corpus’, in *Proceedings of the 2025 Annual Meetings on Phonology*. https://doi.org/10.7275/amphonology.3874
+
+Springer, J.M., Goyal, S., Wen, K., Kumar, T., Yue, X., Malladi, S., Neubig, G. and Raghunathan, A. (2025) ‘Overtrained language models are harder to fine-tune’, in *Proceedings of the 42nd International Conference on Machine Learning, Proceedings of Machine Learning Research*, 267, pp. 56719–56789. Available at: https://proceedings.mlr.press/v267/springer25a.html (Accessed: 1 December 2026)
