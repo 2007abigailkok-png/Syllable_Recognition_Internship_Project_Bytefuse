@@ -1,0 +1,244 @@
+{
+  "model": "exp-hlr2e-3-lv60-base-full",
+  "checkpoint": "models/experiments_hlr2e-3/lv60__base_full/final",
+  "checkpoint_files_sha256": {
+    "added_tokens.json": "064d1711344f8d371f69f9cc32e9b29e4792588487a0ad71c325f927cb423c7b",
+    "config.json": "c40d65fbede0922ce47bcc9a4648519334a1b12a85ec2f3107343b9b10cd365a",
+    "model.safetensors": "c2d8a78f445c9a781d1e62f71b48fde638c132de749619e66459cb0dfc3a329f",
+    "processor_config.json": "a82ebcd296fbb182c02f243e52d10801f0cff7d1793d58c80b53b9b5508762eb",
+    "tokenizer_config.json": "0ed6063a197042950bafd5d4efb54c79eb2d3f903d5b6ad50640d4b081436b9e",
+    "vocab.json": "a521cdd39d6dc3a772abe60a97c88a5ca077672875020351e784a7273a6b97aa"
+  },
+  "settings": {
+    "strict_vowels": false,
+    "dictionary": "cmu",
+    "noise": null,
+    "recordings": "every single-word recording in the dictionary with 1-4 syllables (src.nchlt.eligible)"
+  },
+  "speakers": [
+    "nchlt_500",
+    "nchlt_501",
+    "nchlt_502",
+    "nchlt_503",
+    "nchlt_504",
+    "nchlt_505",
+    "nchlt_506",
+    "nchlt_507"
+  ],
+  "n_speakers": 8,
+  "n_recordings": 164,
+  "corpus_recordings_of_final_speakers": 3232,
+  "overall": {
+    "recordings": 164,
+    "syllables": 363,
+    "flagged_syllables": 38,
+    "false_alarm_rate": 0.1046831955922865,
+    "phoneme_error_rate": 0.04291845493562232,
+    "phonemes": 932,
+    "phoneme_errors": 40,
+    "substitutions": 33,
+    "deletions": 4,
+    "insertions": 3,
+    "words_passed_with_no_flags": 0.7865853658536586,
+    "false_alarm_ci95_syllable_wilson": [
+      0.07722186645551546,
+      0.14042411480724212
+    ],
+    "phoneme_error_rate_ci95_bootstrap": [
+      0.03036876355748373,
+      0.057750759878419454
+    ]
+  },
+  "per_speaker": {
+    "nchlt_500": {
+      "recordings": 16,
+      "syllables": 34,
+      "flagged_syllables": 4,
+      "false_alarm_rate": 0.11764705882352941,
+      "phoneme_error_rate": 0.046511627906976744,
+      "phonemes": 86,
+      "phoneme_errors": 4,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 1,
+      "words_passed_with_no_flags": 0.75
+    },
+    "nchlt_501": {
+      "recordings": 21,
+      "syllables": 49,
+      "flagged_syllables": 3,
+      "false_alarm_rate": 0.061224489795918366,
+      "phoneme_error_rate": 0.02459016393442623,
+      "phonemes": 122,
+      "phoneme_errors": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "words_passed_with_no_flags": 0.8571428571428571
+    },
+    "nchlt_502": {
+      "recordings": 25,
+      "syllables": 56,
+      "flagged_syllables": 3,
+      "false_alarm_rate": 0.05357142857142857,
+      "phoneme_error_rate": 0.020134228187919462,
+      "phonemes": 149,
+      "phoneme_errors": 3,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 0,
+      "words_passed_with_no_flags": 0.88
+    },
+    "nchlt_503": {
+      "recordings": 20,
+      "syllables": 39,
+      "flagged_syllables": 6,
+      "false_alarm_rate": 0.15384615384615385,
+      "phoneme_error_rate": 0.07526881720430108,
+      "phonemes": 93,
+      "phoneme_errors": 7,
+      "substitutions": 6,
+      "deletions": 1,
+      "insertions": 0,
+      "words_passed_with_no_flags": 0.75
+    },
+    "nchlt_504": {
+      "recordings": 17,
+      "syllables": 42,
+      "flagged_syllables": 3,
+      "false_alarm_rate": 0.07142857142857142,
+      "phoneme_error_rate": 0.0297029702970297,
+      "phonemes": 101,
+      "phoneme_errors": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "words_passed_with_no_flags": 0.8235294117647058
+    },
+    "nchlt_505": {
+      "recordings": 14,
+      "syllables": 34,
+      "flagged_syllables": 7,
+      "false_alarm_rate": 0.20588235294117646,
+      "phoneme_error_rate": 0.07865168539325842,
+      "phonemes": 89,
+      "phoneme_errors": 7,
+      "substitutions": 6,
+      "deletions": 1,
+      "insertions": 0,
+      "words_passed_with_no_flags": 0.5714285714285714
+    },
+    "nchlt_506": {
+      "recordings": 23,
+      "syllables": 53,
+      "flagged_syllables": 6,
+      "false_alarm_rate": 0.11320754716981132,
+      "phoneme_error_rate": 0.0425531914893617,
+      "phonemes": 141,
+      "phoneme_errors": 6,
+      "substitutions": 6,
+      "deletions": 0,
+      "insertions": 0,
+      "words_passed_with_no_flags": 0.7391304347826086
+    },
+    "nchlt_507": {
+      "recordings": 28,
+      "syllables": 56,
+      "flagged_syllables": 6,
+      "false_alarm_rate": 0.10714285714285714,
+      "phoneme_error_rate": 0.046357615894039736,
+      "phonemes": 151,
+      "phoneme_errors": 7,
+      "substitutions": 6,
+      "deletions": 0,
+      "insertions": 1,
+      "words_passed_with_no_flags": 0.8214285714285714
+    }
+  },
+  "by_syllable_count": {
+    "1": {
+      "recordings": 33,
+      "syllables": 33,
+      "flagged_syllables": 3,
+      "false_alarm_rate": 0.09090909090909091,
+      "phoneme_error_rate": 0.025423728813559324,
+      "phonemes": 118,
+      "phoneme_errors": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "words_passed_with_no_flags": 0.9090909090909091
+    },
+    "2": {
+      "recordings": 81,
+      "syllables": 162,
+      "flagged_syllables": 17,
+      "false_alarm_rate": 0.10493827160493827,
+      "phoneme_error_rate": 0.0397196261682243,
+      "phonemes": 428,
+      "phoneme_errors": 17,
+      "substitutions": 14,
+      "deletions": 2,
+      "insertions": 1,
+      "words_passed_with_no_flags": 0.8148148148148148
+    },
+    "3": {
+      "recordings": 32,
+      "syllables": 96,
+      "flagged_syllables": 11,
+      "false_alarm_rate": 0.11458333333333333,
+      "phoneme_error_rate": 0.05263157894736842,
+      "phonemes": 228,
+      "phoneme_errors": 12,
+      "substitutions": 11,
+      "deletions": 0,
+      "insertions": 1,
+      "words_passed_with_no_flags": 0.6875
+    },
+    "4": {
+      "recordings": 18,
+      "syllables": 72,
+      "flagged_syllables": 7,
+      "false_alarm_rate": 0.09722222222222222,
+      "phoneme_error_rate": 0.05063291139240506,
+      "phonemes": 158,
+      "phoneme_errors": 8,
+      "substitutions": 5,
+      "deletions": 2,
+      "insertions": 1,
+      "words_passed_with_no_flags": 0.6111111111111112
+    }
+  },
+  "not_defined": "catch rate, precision and F1: the set has no wrongly pronounced syllables",
+  "independence": {
+    "final_speakers": [
+      "500",
+      "501",
+      "502",
+      "503",
+      "504",
+      "505",
+      "506",
+      "507"
+    ],
+    "train_speakers": 172,
+    "val_speakers": 10,
+    "test_speakers": 20,
+    "train_transcript_speakers": 202
+  },
+  "vocabulary_overlap_with_training_prompts": {
+    "recordings_whose_word_is_a_training_prompt": 161,
+    "share": 0.9817073170731707,
+    "training_speakers_used_for_this_check": 172
+  },
+  "provenance": {
+    "run_at": "2026-12-02T15:19:38",
+    "python": "3.11.18",
+    "git": {
+      "commit": "677e1c2ce3a60e337d5cf737af5d29ec6ed056d7",
+      "uncommitted_changes": true
+    },
+    "bootstrap_seed": 0,
+    "bootstrap_samples": 2000
+  }
+}

@@ -38,7 +38,10 @@ def false_alarms(rows: list[dict]) -> tuple[Counter, Counter]:
         if r["kind"] != "correct" or not r["differences"]:
             continue
         for d in r["differences"].split(" | "):
-            change = d.split(" ", 1)[1].split(" [")[0]          # e.g. "t→d"
+            parts = d.split(" ", 1)
+            if len(parts) < 2:      # malformed difference string: skip rather than raise IndexError
+                continue
+            change = parts[1].split(" [")[0]          # e.g. "t→d"
             kind = "deleted" if "→∅" in change else "inserted" if change.startswith("∅→") else "substituted"
             kinds[kind] += 1
             changes[change] += 1

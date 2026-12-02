@@ -1,0 +1,2 @@
+import cmudict
+print(cmudict.dict_string()[:300])

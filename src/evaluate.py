@@ -440,9 +440,10 @@ def main() -> None:
 
 
 def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
-                 snr_level=None, noise_label=None) -> dict | None:
+                 snr_level=None, noise_label=None, results_dir: Path | None = None) -> dict | None:
     """Check every recording against what the model heard, print and save the scores.
-    Returns the overall scores (or None if nothing could be evaluated)."""
+    Results go to `results_dir` (default: results/). Returns the overall scores (or None if nothing could be evaluated)."""
+    out_dir = RESULTS_DIR if results_dir is None else results_dir
     if not rows:
         print("No recordings to evaluate.")
         return None
@@ -486,8 +487,8 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
     if args.filtered:
         tag += filtered_suffix(noise_label, snr_level)   # keeps filtered results apart from the normal ones
 
-    RESULTS_DIR.mkdir(exist_ok=True)
-    with (RESULTS_DIR / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with (out_dir / f"checks_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=results[0].keys())
         writer.writeheader()
         writer.writerows(results)
@@ -498,13 +499,13 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
 
     table = report(results, title)
 
-    print(f"\nSaved results/checks_{tag}.csv")
+    print(f"\nSaved {out_dir / f'checks_{tag}.csv'}")
     if table:  # empty when every recording is correct (e.g. NCHLT)
-        with (RESULTS_DIR / f"by_error_type_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
+        with (out_dir / f"by_error_type_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=table[0].keys())
             writer.writeheader()
             writer.writerows(table)
-        print(f"Saved results/by_error_type_{tag}.csv")
+        print(f"Saved {out_dir / f'by_error_type_{tag}.csv'}")
 
     return score(results)
 

@@ -1,0 +1,165 @@
+source,speaker,plan_id,word,kind,n_syllables,true_wrong_syllables,true_error_types,heard_raw,expected_clean,heard_clean,pred_wrong_syllables,pred_error_types,differences,matched_source,phonemes,substitutions,deletions,insertions
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0001,rebellion,correct,3,,,ɹ ɪ b ɛ l j ʌ n,ɹ ɪ b ɛ l j ə n,ɹ ɪ b ɛ l j ʌ n,,,,cmu,8,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0017,publication,correct,4,,,p ʌ b l k eɪ ʃ ʌ n,p ə b l ɪ k eɪ ʃ ə n,p ʌ b l k eɪ ʃ ʌ n,2,weak_syllable_deletion,syl2 ɪ→∅ [weak_syllable_deletion],cmu,10,0,1,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0045,coast,correct,1,,,k oʊ s t,k oʊ s t,k oʊ s t,,,,cmu,4,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0061,ferry,correct,2,,,f ɛ ɹ i,f ɛ ɹ i,f ɛ ɹ i,,,,cmu,4,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0065,server,correct,2,,,s ɚ v ɚ,s ə v ə,s ə v ə,,,,cmu,4,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0116,eldorado,correct,4,,,ɛ l d ɚ ɑ d oʊ,ɛ l d ə ɑ d oʊ,ɛ l d ə ɑ d oʊ,,,,cmu,7,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0131,london,correct,2,,,l ʌ n d ʌ n,l ʌ n d ə n,l ʌ n d ʌ n,,,,cmu,6,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0194,alice,correct,2,,,ɛ l ʌ s,æ l ə s,ɛ l ʌ s,1,vowel_error,syl1 æ→ɛ [vowel_error],cmu,4,1,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0212,congress,correct,2,,,k ɑ ŋ ɡ ɹ ʌ s,k ɑ ŋ ɡ ɹ ə s,k ɑ ŋ ɡ ɹ ʌ s,,,,cmu,7,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0333,bertha,correct,2,,,b ɚ θ ʌ,b ə θ ə,b ə θ ʌ,,,,cmu,4,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0341,local,correct,2,,,l oʊ k ʌ l,l oʊ k ə l,l oʊ k ʌ l,,,,cmu,5,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0347,arts,correct,1,,,ɑ ɹ t s,ɑ t s,ɑ t s,,,,cmu,3,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0351,canby,correct,2,,,k æ n b i,k æ n b i,k æ n b i,,,,cmu,5,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0425,judges,correct,2,,,dʒ ʌ dʒ ʌ z,dʒ ʌ dʒ ɪ z,dʒ ʌ dʒ ʌ z,2,vowel_error,syl2 ɪ→ʌ [vowel_error],cmu,5,1,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0439,rand,correct,1,,,ɹ æ n d,ɹ æ n d,ɹ æ n d,,,,cmu,4,0,0,0
+nchlt,nchlt_500,nchlt_nchlt_eng_500m_0466,catholic,correct,2,,,k æ θ ʌ l ɪ k,k æ θ l ɪ k,k æ θ ʌ l ɪ k,1,insertion,syl1 ∅→ʌ [insertion],cmu,6,0,0,1
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0008,chemical,correct,3,,,k ɛ m ɪ k ʌ l,k ɛ m ɪ k ə l,k ɛ m ɪ k ʌ l,,,,cmu,7,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0022,agriculture,correct,4,,,æ ɡ ɹ ɪ ɡ k ʌ l tʃ ɚ,æ ɡ ɹ ɪ k ə l tʃ ə,æ ɡ ɹ ɪ ɡ k ʌ l tʃ ə,2,insertion,syl2 ∅→ɡ [insertion],cmu,9,0,0,1
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0062,wessels,correct,2,,,v ɛ s ʌ l z,w ɛ s ə l z,v ɛ s ʌ l z,1,other_substitution,syl1 w→v [other_substitution],cmu,6,1,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0103,monarchy,correct,3,,,m ɑ n ɑ ɹ k i,m ɑ n ɑ k i,m ɑ n ɑ k i,,,,cmu,6,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0111,recreation,correct,4,,,ɹ ɛ k ɹ i eɪ ʃ ʌ n,ɹ ɛ k ɹ i eɪ ʃ ə n,ɹ ɛ k ɹ i eɪ ʃ ʌ n,,,,cmu,9,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0124,mathews,correct,2,,,m æ θ j u z,m æ θ j u z,m æ θ j u z,,,,cmu,6,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0182,buddhism,correct,3,,,b u d ɪ z ʌ m,b u d ɪ z ə m,b u d ɪ z ʌ m,,,,cmu,7,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0186,billy,correct,2,,,b ɪ l i,b ɪ l i,b ɪ l i,,,,cmu,4,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0190,atlantic,correct,3,,,ʌ t l æ n t ɪ k,ə t l æ n t ɪ k,ʌ t l æ n t ɪ k,,,,cmu,8,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0224,everton,correct,3,,,ɛ v ɚ t ʌ n,ɛ v ə t ə n,ɛ v ə t ʌ n,,,,cmu,6,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0262,van,correct,1,,,f æ n,v æ n,f æ n,1,voicing_error,syl1 v→f [voicing_error],cmu,3,1,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0266,complaints,correct,2,,,k ʌ m p l eɪ n t s,k ə m p l eɪ n t s,k ʌ m p l eɪ n t s,,,,cmu,9,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0310,hall,correct,1,,,h ɔ l,h ɔ l,h ɔ l,,,,cmu,3,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0311,directors,correct,3,,,d aɪ ɹ ɛ k t ɚ z,d aɪ ɹ ɛ k t ə z,d aɪ ɹ ɛ k t ə z,,,,cmu,8,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0320,july,correct,2,,,dʒ ʌ l aɪ,dʒ ə l aɪ,dʒ ʌ l aɪ,,,,cmu,4,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0323,george,correct,1,,,dʒ ɔ ɹ dʒ,dʒ ɔ dʒ,dʒ ɔ dʒ,,,,cmu,3,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0355,orkney,correct,2,,,ɔ ɹ k n i,ɔ k n i,ɔ k n i,,,,cmu,4,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0399,general,correct,3,,,dʒ ɛ n ɚ ʌ l,dʒ ɛ n ə ə l,dʒ ɛ n ə ʌ l,,,,cmu,6,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0400,schofield,correct,2,,,s k oʊ f i l d,s k oʊ f i l d,s k oʊ f i l d,,,,cmu,7,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0416,divine,correct,2,,,d ɪ v aɪ n,d ɪ v aɪ n,d ɪ v aɪ n,,,,cmu,5,0,0,0
+nchlt,nchlt_501,nchlt_nchlt_eng_501m_0435,bay,correct,1,,,b eɪ,b eɪ,b eɪ,,,,cmu,2,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0003,charles,correct,1,,,tʃ ɑ l z,tʃ ɑ l z,tʃ ɑ l z,,,,cmu,4,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0048,mark,correct,1,,,m ɑ ɹ k,m ɑ k,m ɑ k,,,,cmu,3,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0066,andy,correct,2,,,æ n d i,æ n d i,æ n d i,,,,cmu,4,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0084,state,correct,1,,,s t eɪ t,s t eɪ t,s t eɪ t,,,,cmu,4,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0125,memphis,correct,2,,,m ɛ m f ʌ s,m ɛ m f ə s,m ɛ m f ʌ s,,,,cmu,6,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0149,nashville,correct,2,,,n æ ʃ v ɪ l,n æ ʃ v ɪ l,n æ ʃ v ɪ l,,,,cmu,6,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0150,northern,correct,2,,,n ɔ ɹ ð ɚ n,n ɔ ð ə n,n ɔ ð ə n,,,,cmu,5,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0199,twenty,correct,2,,,t w ɛ n t i,t w ɛ n t i,t w ɛ n t i,,,,cmu,6,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0219,dolly,correct,2,,,d ɑ l i,d ɑ l i,d ɑ l i,,,,cmu,4,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0244,pillow,correct,2,,,p ʌ l oʊ,p ɪ l oʊ,p ʌ l oʊ,1,vowel_error,syl1 ɪ→ʌ [vowel_error],cmu,4,1,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0274,department,correct,3,,,d ɪ p ɑ ɹ t m ʌ n t,d ɪ p ɑ t m ə n t,d ɪ p ɑ t m ʌ n t,,,,cmu,9,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0283,langton,correct,2,,,l æ ŋ t ʌ n,l æ ŋ t ə n,l æ ŋ t ʌ n,,,,cmu,6,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0284,alexander,correct,4,,,æ l ʌ ɡ z æ n d ɚ,æ l ə ɡ z æ n d ə,æ l ʌ ɡ z æ n d ə,,,,cmu,9,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0314,security,correct,4,,,s ɪ k j ʊ ɹ ʌ t i,s ɪ k j ʊ ɹ ə t i,s ɪ k j ʊ ɹ ʌ t i,,,,cmu,9,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0327,armstrong,correct,2,,,ɑ ɹ m s t ɹ ɑ ŋ,ɑ m s t ɹ ɑ ŋ,ɑ m s t ɹ ɑ ŋ,,,,cmu,7,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0333,vivo,correct,2,,,v i v oʊ,v i v oʊ,v i v oʊ,,,,cmu,4,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0340,railroad,correct,2,,,ɹ eɪ l ɹ oʊ d,ɹ eɪ l ɹ oʊ d,ɹ eɪ l ɹ oʊ d,,,,cmu,6,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0344,hollywood,correct,3,,,h ɑ l i w ʊ d,h ɑ l i w ʊ d,h ɑ l i w ʊ d,,,,cmu,7,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0371,parkland,correct,2,,,p ɑ ɹ k l æ n d,p ɑ k l æ n d,p ɑ k l æ n d,,,,cmu,7,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0378,william,correct,2,,,w ɪ l ʌ m,w ɪ l j ə m,w ɪ l ʌ m,2,cluster_reduction,syl2 j→∅ [cluster_reduction],cmu,6,0,1,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0430,mexican,correct,3,,,m ɛ k s ɪ k ʌ n,m ɛ k s ə k ə n,m ɛ k s ɪ k ʌ n,2,vowel_error,syl2 ə→ɪ [vowel_error],cmu,8,1,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0435,missionary,correct,4,,,m ɪ ʃ ʌ n ɛ ɹ i,m ɪ ʃ ə n ɛ ɹ i,m ɪ ʃ ʌ n ɛ ɹ i,,,,cmu,8,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0476,students,correct,2,,,s t u d ʌ n t s,s t u d ə n t s,s t u d ʌ n t s,,,,cmu,8,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0510,defence,correct,2,,,d ɪ f ɛ n s,d ɪ f ɛ n s,d ɪ f ɛ n s,,,,cmu,6,0,0,0
+nchlt,nchlt_502,nchlt_nchlt_eng_502f_0530,noah,correct,2,,,n o ʌ,n oʊ ə,n o ʌ,,,,cmu,3,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0031,bertha,correct,2,,,b ɚ θ ʌ,b ə θ ə,b ə θ ʌ,,,,cmu,4,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0073,riverside,correct,3,,,ɹ ɪ v ɚ s aɪ d,ɹ ɪ v ə s aɪ d,ɹ ɪ v ə s aɪ d,,,,cmu,7,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0093,leone,correct,2,,,l i oʊ n,l i oʊ n,l i oʊ n,,,,cmu,4,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0131,abby,correct,2,,,æ b i,æ b i,æ b i,,,,cmu,3,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0132,stella,correct,2,,,s t ɛ l ʌ,s t ɛ l ə,s t ɛ l ʌ,,,,cmu,5,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0233,ivy,correct,2,,,aɪ v i,aɪ v i,aɪ v i,,,,cmu,3,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0269,presley,correct,2,,,p ɹ ɛ z l i,p ɹ ɛ s l i,p ɹ ɛ z l i,2,voicing_error,syl2 s→z [voicing_error],cmu,6,1,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0297,water,correct,2,,,w ɔ t ɚ,w ɔ t ə,w ɔ t ə,,,,cmu,4,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0373,elvis,correct,2,,,æ l v ʌ s,ɛ l v ɪ s,æ l v ʌ s,1;2,vowel_error,syl1 ɛ→æ [vowel_error] | syl2 ɪ→ʌ [vowel_error],cmu,5,2,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0374,zimmermann,correct,3,,,z ɪ m ɚ m ʌ n,z ɪ m ə m ə n,z ɪ m ə m ʌ n,,,,cmu,7,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0400,church,correct,1,,,tʃ ɚ tʃ,tʃ ə tʃ,tʃ ə tʃ,,,,cmu,3,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0447,reef,correct,1,,,ɹ i f,ɹ i f,ɹ i f,,,,cmu,3,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0468,masked,correct,1,,,m æ s k t,m æ s k t,m æ s k t,,,,cmu,5,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0473,art,correct,1,,,ɑ ɹ t,ɑ t,ɑ t,,,,cmu,2,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0503,foreign,correct,2,,,f ɔ ɹ ʌ n,f ɔ ɹ ə n,f ɔ ɹ ʌ n,,,,cmu,5,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0515,works,correct,1,,,w ɚ k s,w ə k s,w ə k s,,,,cmu,4,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0529,education,correct,4,,,ɛ du k eɪ ʃ ʌ n,ɛ dʒ ə k eɪ ʃ ə n,ɛ du k eɪ ʃ ʌ n,2,other_substitution;weak_syllable_deletion,syl2 dʒ→du [other_substitution] | syl2 ə→∅ [weak_syllable_deletion],cmu,8,1,1,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0571,potter's,correct,2,,,p ɑ t ɚ z,p ɑ t ə z,p ɑ t ə z,,,,cmu,5,0,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0616,getty,correct,2,,,ɡ ɪ t i,ɡ ɛ t i,ɡ ɪ t i,1,vowel_error,syl1 ɛ→ɪ [vowel_error],cmu,4,1,0,0
+nchlt,nchlt_503,nchlt_nchlt_eng_503m_0667,presley,correct,2,,,p ɹ ɛ z l i,p ɹ ɛ s l i,p ɹ ɛ z l i,2,voicing_error,syl2 s→z [voicing_error],cmu,6,1,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0104,foreign,correct,2,,,f ɔ ɹ ʌ n,f ɔ ɹ ə n,f ɔ ɹ ʌ n,,,,cmu,5,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0287,park,correct,1,,,p ɑ ɹ k,p ɑ k,p ɑ k,,,,cmu,3,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0304,athenians,correct,4,,,ʌ θ i n i ʌ n z,ə θ i n i ə n z,ʌ θ i n i ʌ n z,,,,cmu,8,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0316,coordinates,correct,4,,,k oʊ ɔ ɹ d ʌ n ʌ t s,k oʊ ɔ d ə n ə t s,k oʊ ɔ d ʌ n ʌ t s,,,,cmu,9,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0352,fortress,correct,2,,,f ɔ ɹ t ɹ ʌ s,f ɔ t ɹ ə s,f ɔ t ɹ ʌ s,,,,cmu,6,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0366,orange,correct,2,,,ɔ ɹ ɪ n dʒ,ɔ ɹ ɪ n dʒ,ɔ ɹ ɪ n dʒ,,,,cmu,5,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0377,potter,correct,2,,,p ɑ t ɚ,p ɑ t ə,p ɑ t ə,,,,cmu,4,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0424,greek,correct,1,,,ɡ ɹ i k,ɡ ɹ i k,ɡ ɹ i k,,,,cmu,4,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0429,whitfield,correct,2,,,w ɪ t f i l d,w ɪ t f i l d,w ɪ t f i l d,,,,cmu,7,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0458,chancellors,correct,3,,,tʃ æ n s ʌ l ɚ z,tʃ æ n s ə l ə z,tʃ æ n s ʌ l ə z,,,,cmu,8,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0500,literary,correct,4,,,l ɪ t ɚ ɛ ɹ i,l ɪ t ə ɛ ɹ i,l ɪ t ə ɛ ɹ i,,,,cmu,7,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0574,lady,correct,2,,,l eɪ d i,l eɪ d i,l eɪ d i,,,,cmu,4,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0614,adam,correct,2,,,æ d ʌ m,æ d ə m,æ d ʌ m,,,,cmu,4,0,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0684,mobile,correct,2,,,m oʊ b aɪ l,m oʊ b ə l,m oʊ b aɪ l,2,vowel_error,syl2 ə→aɪ [vowel_error],cmu,5,1,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0711,garrick,correct,2,,,ɡ æ ɹ ɪ k,ɡ ɛ ɹ ɪ k,ɡ æ ɹ ɪ k,1,vowel_error,syl1 ɛ→æ [vowel_error],cmu,5,1,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0729,compatibles,correct,4,,,k ʌ m p æ t ʌ b ʌ l z,k ə m p æ t ɪ b ə l z,k ʌ m p æ t ʌ b ʌ l z,3,vowel_error,syl3 ɪ→ʌ [vowel_error],cmu,11,1,0,0
+nchlt,nchlt_504,nchlt_nchlt_eng_504m_0745,adelaide,correct,3,,,æ d ʌ l eɪ d,æ d ə l eɪ d,æ d ʌ l eɪ d,,,,cmu,6,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0038,adam,correct,2,,,æ d ʌ m,æ d ə m,æ d ʌ m,,,,cmu,4,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0134,garrick,correct,2,,,ɡ æ ɪ k,ɡ ɛ ɹ ɪ k,ɡ æ ɪ k,1;2,other_deletion;vowel_error,syl1 ɛ→æ [vowel_error] | syl2 ɹ→∅ [other_deletion],cmu,5,1,1,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0151,compatibles,correct,4,,,k ʌ m p æ t ʌ b ʌ l z,k ə m p æ t ɪ b ə l z,k ʌ m p æ t ʌ b ʌ l z,3,vowel_error,syl3 ɪ→ʌ [vowel_error],cmu,11,1,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0208,sunnyside,correct,3,,,s ʌ n i s aɪ d,s ʌ n i s aɪ d,s ʌ n i s aɪ d,,,,cmu,7,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0215,train,correct,1,,,t ɹ eɪ m,t ɹ eɪ n,t ɹ eɪ m,1,labialization,syl1 n→m [labialization],cmu,4,1,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0227,period,correct,3,,,p ɪ ɹ i o d,p ɪ ɹ i ə d,p ɪ ɹ i o d,3,vowel_error,syl3 ə→o [vowel_error],cmu,6,1,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0262,hungary,correct,3,,,h ʌ ŋ ɡ ɚ i,h ʌ ŋ ɡ ə i,h ʌ ŋ ɡ ə i,,,,cmu,6,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0401,christian,correct,2,,,k ɹ ɪ s tʃ ʌ n,k ɹ ɪ s tʃ ə n,k ɹ ɪ s tʃ ʌ n,,,,cmu,7,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0433,union,correct,2,,,j u n j ʌ n,j u n j ə n,j u n j ʌ n,,,,cmu,6,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0454,safety,correct,2,,,s eɪ f t i,s eɪ f t i,s eɪ f t i,,,,cmu,5,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0519,rest,correct,1,,,ɹ eɪ s t,ɹ ɛ s t,ɹ eɪ s t,1,vowel_error,syl1 ɛ→eɪ [vowel_error],cmu,4,1,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0542,complaints,correct,2,,,k ʌ m p l eɪ n t s,k ə m p l eɪ n t s,k ʌ m p l eɪ n t s,,,,cmu,9,0,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0560,agriculture,correct,4,,,æ ɡ ɹ ʌ k ʌ l tʃ ɚ,æ ɡ ɹ ɪ k ə l tʃ ə,æ ɡ ɹ ʌ k ʌ l tʃ ə,2,vowel_error,syl2 ɪ→ʌ [vowel_error],cmu,9,1,0,0
+nchlt,nchlt_505,nchlt_nchlt_eng_505f_0577,general,correct,3,,,dʒ ɛ n ɚ ʌ l,dʒ ɛ n ə ə l,dʒ ɛ n ə ʌ l,,,,cmu,6,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0010,school,correct,1,,,s k u l,s k u l,s k u l,,,,cmu,4,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0047,romans,correct,2,,,ɹ oʊ m ʌ n z,ɹ oʊ m ə n z,ɹ oʊ m ʌ n z,,,,cmu,6,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0054,seth,correct,1,,,s ɛ θ,s ɛ θ,s ɛ θ,,,,cmu,3,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0069,cumberland,correct,3,,,k ʌ m b ɚ l æ n d,k ʌ m b ə l ə n d,k ʌ m b ə l æ n d,3,vowel_error,syl3 ə→æ [vowel_error],cmu,9,1,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0104,somerset,correct,3,,,s ʌ m ɚ s ɛ t,s ʌ m ə s ɛ t,s ʌ m ə s ɛ t,,,,cmu,7,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0162,messina,correct,3,,,m ʌ s i n ʌ,m ɪ s i n ə,m ʌ s i n ʌ,1,vowel_error,syl1 ɪ→ʌ [vowel_error],cmu,6,1,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0169,claudia,correct,3,,,k l aʊ d i ɚ,k l ɔ d i ə,k l aʊ d i ə,1,vowel_error,syl1 ɔ→aʊ [vowel_error],cmu,6,1,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0222,daniel,correct,2,,,d æ n j ʌ l,d æ n j ə l,d æ n j ʌ l,,,,cmu,6,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0250,sheridan,correct,3,,,ʃ ɛ ɹ ʌ d ʌ n,ʃ ɛ ɹ ɪ d ə n,ʃ ɛ ɹ ʌ d ʌ n,2,vowel_error,syl2 ɪ→ʌ [vowel_error],cmu,7,1,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0269,south,correct,1,,,s aʊ θ,s aʊ θ,s aʊ θ,,,,cmu,3,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0308,christiana,correct,4,,,k ɹ ɪ s t i ɑ n ʌ,k ɹ ɪ s t i æ n ə,k ɹ ɪ s t i ɑ n ʌ,,,,cmu,9,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0313,free,correct,1,,,f ɹ i,f ɹ i,f ɹ i,,,,cmu,3,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0328,land,correct,1,,,l æ n d,l æ n d,l æ n d,,,,cmu,4,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0343,florida,correct,3,,,f l ɔ ɹ ʌ d ʌ,f l ɔ ɹ ə d ə,f l ɔ ɹ ʌ d ʌ,,,,cmu,7,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0344,population,correct,4,,,p ɑ p j ʌ l eɪ ʃ ʌ n,p ɑ p j ə l eɪ ʃ ə n,p ɑ p j ʌ l eɪ ʃ ʌ n,,,,cmu,10,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0400,complaining,correct,3,,,k ʌ m p l eɪ n ɪ ŋ,k ə m p l eɪ n ɪ ŋ,k ʌ m p l eɪ n ɪ ŋ,,,,cmu,9,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0453,president,correct,3,,,p ɹ ɛ z ʌ d ʌ n t,p ɹ ɛ z ə d ɛ n t,p ɹ ɛ z ʌ d ʌ n t,3,vowel_error,syl3 ɛ→ʌ [vowel_error],cmu,9,1,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0470,banks,correct,1,,,b æ ŋ k s,b æ ŋ k s,b æ ŋ k s,,,,cmu,5,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0472,larry,correct,2,,,l ɑ ɹ i,l ɛ ɹ i,l ɑ ɹ i,1,vowel_error,syl1 ɛ→ɑ [vowel_error],cmu,4,1,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0516,forty,correct,2,,,f ɔ ɹ t i,f ɔ t i,f ɔ t i,,,,cmu,4,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0523,forestry,correct,3,,,f ɔ ɹ ʌ s t ɹ i,f ɔ ɹ ə s t ɹ i,f ɔ ɹ ʌ s t ɹ i,,,,cmu,8,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0526,gibbon,correct,2,,,ɡ ɪ b ʌ n,ɡ ɪ b ə n,ɡ ɪ b ʌ n,,,,cmu,5,0,0,0
+nchlt,nchlt_506,nchlt_nchlt_eng_506f_0550,lincoln's,correct,2,,,l ɪ ŋ k ʌ n z,l ɪ ŋ k ə n z,l ɪ ŋ k ʌ n z,,,,cmu,7,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0009,centre,correct,2,,,s ɛ n t ɚ,s ɛ n t ə,s ɛ n t ə,,,,cmu,5,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0013,aldrin,correct,2,,,ɔ l d ɹ ʌ n,ɔ l d ɹ ɪ n,ɔ l d ɹ ʌ n,2,vowel_error,syl2 ɪ→ʌ [vowel_error],cmu,6,1,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0052,benoni,correct,3,,,b ɚ n oʊ n i,b ɛ n oʊ n i,b ə n oʊ n i,1,vowel_error,syl1 ɛ→ə [vowel_error],cmu,6,1,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0059,bad,correct,1,,,b æ d,b æ d,b æ d,,,,cmu,3,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0064,printer,correct,2,,,p ɹ ɪ n t ɚ,p ɹ ɪ n t ə,p ɹ ɪ n t ə,,,,cmu,6,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0070,town,correct,1,,,t aʊ n,t aʊ n,t aʊ n,,,,cmu,3,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0072,grange,correct,1,,,ɡ ɹ eɪ n dʒ,ɡ ɹ eɪ n dʒ,ɡ ɹ eɪ n dʒ,,,,cmu,5,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0110,smith,correct,1,,,s m ɪ θ,s m ɪ θ,s m ɪ θ,,,,cmu,4,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0112,pretoria,correct,4,,,p ɹ ɪ t ɔ ɹ i ʌ,p ɹ i t ɔ ɹ i ə,p ɹ ɪ t ɔ ɹ i ʌ,1,vowel_error,syl1 i→ɪ [vowel_error],cmu,8,1,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0128,anna,correct,2,,,æ n ʌ,æ n ə,æ n ʌ,,,,cmu,3,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0150,west,correct,1,,,w ɛ s t,w ɛ s t,w ɛ s t,,,,cmu,4,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0152,grant's,correct,1,,,ɡ ɹ æ n t s,ɡ ɹ æ n t s,ɡ ɹ æ n t s,,,,cmu,6,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0184,mayflower,correct,3,,,m eɪ f l a w ɚ,m eɪ f l aʊ ə,m eɪ f l a w ə,2,insertion;vowel_error,syl2 aʊ→a [vowel_error] | syl2 ∅→w [insertion],cmu,6,1,0,1
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0201,handle,correct,2,,,h æ n d ʌ l,h æ n d ə l,h æ n d ʌ l,,,,cmu,6,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0214,rupert,correct,2,,,ɹ u p ɚ t,ɹ u p ə t,ɹ u p ə t,,,,cmu,5,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0217,history,correct,3,,,h ɪ s t ɚ i,h ɪ s t ə i,h ɪ s t ə i,,,,cmu,6,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0221,transport,correct,2,,,t ɹ æ n s p ɔ ɹ t,t ɹ æ n s p ɔ t,t ɹ æ n s p ɔ t,,,,cmu,8,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0224,original,correct,4,,,ɚ ɪ dʒ ʌ n ʌ l,ə ɪ dʒ ə n ə l,ə ɪ dʒ ʌ n ʌ l,,,,cmu,7,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0277,jack,correct,1,,,dʒ æ k,dʒ æ k,dʒ æ k,,,,cmu,3,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0280,eastern,correct,2,,,i s t ɚ n,i s t ə n,i s t ə n,,,,cmu,5,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0288,david,correct,2,,,d eɪ v ɪ d,d eɪ v ɪ d,d eɪ v ɪ d,,,,cmu,5,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0332,sherman,correct,2,,,ʃ ɚ m ʌ n,ʃ ə m ə n,ʃ ə m ʌ n,,,,cmu,5,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0365,christian,correct,2,,,k ɹ ɪ s tʃ ʌ n,k ɹ ɪ s tʃ ə n,k ɹ ɪ s tʃ ʌ n,,,,cmu,7,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0401,home,correct,1,,,h oʊ m,h oʊ m,h oʊ m,,,,cmu,3,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0407,swaziland,correct,3,,,s w ɑ z i l æ n d,s w ɑ z ɪ l ə n d,s w ɑ z i l æ n d,2;3,vowel_error,syl2 ɪ→i [vowel_error] | syl3 ə→æ [vowel_error],cmu,9,2,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0456,boulders,correct,2,,,b oʊ l d ɚ z,b oʊ l d ə z,b oʊ l d ə z,,,,cmu,6,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0507,hardee's,correct,2,,,h ɑ ɹ d i z,h ɑ d i z,h ɑ d i z,,,,cmu,5,0,0,0
+nchlt,nchlt_507,nchlt_nchlt_eng_507f_0531,secret,correct,2,,,s i k ɹ ʌ t,s i k ɹ ə t,s i k ɹ ʌ t,,,,cmu,6,0,0,0

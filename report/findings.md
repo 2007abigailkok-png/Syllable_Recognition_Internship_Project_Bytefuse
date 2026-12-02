@@ -1472,3 +1472,55 @@ Progress
 [ ] Write a proper conclusion summarising the main findings and recommendations for ByteFuse.
 [ ] Proofread the entire report: spelling, grammar, model names, headings and references.
 [ ] Render the final Quarto report and check every figure, caption, citation and page layout.
+
+
+**TODO**: 
+1) Read up on --val-max (default 64)? Also, what is a tokeniser again? And what is a quantiser? REVISE THIS CONCEPT!
+2) Add a 'What I would do differently' section to the end.
+3) Read through full report.
+4) Go understand the metrics added under Methodology.
+5) Finalise Abstract, Introduction and Conclusion.
+
+
+Here is what I changed in the text, section by section. Apart from the reflection and the new methodology material, almost all of it is typo, wording and cross-reference fixes rather than new content.
+
+Abstract
+- Only two mechanical fixes: "pre-traing" became "pre-training" and "Wave2Vec 2.0" became "wav2vec 2.0".
+- The claims are unchanged.
+
+Introduction
+- I replaced the roadmap sentence ("It is structured into five parts…") with a new one describing the real order: methodology, overall comparison and summary, investigative questions, final evaluation, limitations, conclusion, reflection, recommendations, then the appendices.
+- I also fixed the hyphenation of "continued pre-training" in the sentence before it.
+
+Analysis (the "Investigative questions" sections)
+- Typo and terminology fixes: the global typo list, "pp" instead of "%" for the 19 pp and 53 pp false-alarm drops, "translations" became "pronunciations", and "know as" became "known as".
+- Cross-references: I replaced "above/below" with @fig-… and @tbl-… references, so some sentences were reworded. Examples: "the above graph also…" became "@fig-multilingual-comparison also shows…", "In all of the above cases" became "In all of these cases", and "the graphs above do not show…" became "it does not show…".
+- Voice: "my basic filter", "my number of speakers" and "my findings" became "the…" or "these…".
+- Boundary analysis: I tidied the punctuation ("This hypothesis did not hold: all models…") and added @tbl-mh references.
+- Hard-coded table: I replaced the typed Mantel–Haenszel table with generated output.
+- Table captions and ids: I added them to the variables, models-produced, CPT-effect and freezing tables.
+- Model-name fixes: the DM and pre-training table now uses the real model names.
+- Reordering: the DM and pre-training table's contents are otherwise untouched, and no results or interpretations were changed.
+
+Conclusion
+- Only global fixes: "wav2vec 2.0", model-name and typo corrections, and heading case.
+- The wording is otherwise unchanged.
+
+Recommendations
+- Typo fixes only ("childrens'", "collected form", "commerical", "investivated") and sentence-case headings.
+- No content changes.
+
+Reflection
+- I added a bold "What would be done differently" list with four bullets, and removed a trailing backslash on the last question.
+- Those bullets are my inference from the project history, not from you. The first reflection sentence, which uses "I", is untouched.
+
+New text I wrote
+- A Methodology section: the checker, the metrics, the statistical analyses, the Butterworth filter, model selection and "Use of AI tools". The descriptions come from the source code.
+- The Methodology section also holds the former "Notes on Experimental Procedure", with the 141-recordings sentence rewritten to say per speaker.
+- A summary-table section with a short generated paragraph.
+- Two statements in the new methodology text are my own judgement, not taken from your code or notes: the claim that a false alarm is more harmful in a tutoring game than a miss, as the reason for preferring low false-alarm rate, and the "checked and verified" wording in the AI-use paragraph. Please edit or remove them if they don't match your actual reasoning and practice.
+
+Moved or removed
+- The AI-use sentence after the references was removed from there (its content is now in the methodology).
+- The per-model sections moved to Appendix B.
+- The Limitations section got only typo and heading-case fixes.
