@@ -159,7 +159,7 @@ Unless stated otherwise, results use lenient vowels, the CMU dictionary, no adde
 
 $$RR_{MH} = \frac{\sum_k e_{1k}\, x_{0k} / N_k}{\sum_k e_{0k}\, x_{1k} / N_k},$$
 
-where, for stratum $k$, $x_1$ and $x_0$ are the numbers of near and elsewhere phonemes, $e_1$ and $e_0$ the numbers of errors among them, and $N_k = x_{1k} + x_{0k}$. A ratio above 1 means errors are more likely next to syllable boundaries. The 95% confidence interval is the 2.5th and 97.5th percentile of 2,000 bootstrap resamples of recordings (seed 0).
+where, for stratum $k$, $x_1$ and $x_0$ are the numbers of near and elsewhere phonemes, $e_1$ and $e_0$ the numbers of errors among them, and $N_k = x_{1k} + x_{0k}$. A ratio above 1 means errors are more likely next to syllable boundaries. The 95% confidence interval is the 2.5th and 97.5th percentile of 1,000 bootstrap resamples of recordings (seed 0).
 
 **Word-length slopes (PER, vowel and consonant).** Implemented in `src/word_length_errors.py`. For each model and condition, recordings are grouped by syllable count (1, 2, 3 and 4 or more). Three rates are computed per group: PER (substitutions + deletions + insertions over planned phonemes), the vowel error rate (substitutions + deletions on planned vowels over planned vowels) and the consonant error rate (the same for consonants). The reference is the planned sounds, as defined for PER above. Insertions have no planned phoneme, so they enter only PER. Each slope is a weighted least-squares slope of the rate on syllable count (weights are the number of planned phonemes, vowels or consonants in the group), reported in percentage points per syllable. The "vowel minus consonant" difference is the difference between the two slopes. Because recordings are nested within speakers, speakers are resampled with replacement (1,000 draws, seed 0, counts summed across the resampled speakers) to obtain 95% percentile intervals and two-sided bootstrap p-values against zero. A quadratic term (curvature) of PER on syllable count is estimated in the same way.
 
@@ -177,7 +177,7 @@ Claude Code, ChatGPT and Google Chrome's built-in Gemini were used throughout th
 
 ## Data collection
 ### Human data
-A website was built using gradio. Each speaker was asked to read 141 scripted versions of 49 distinct words (some versions had built-in mistakes), i.e. 141 recordings per speaker, not 141 in total. Speakers marked as incomplete recorded fewer than 141 versions, so the human recordings in the results files total more than 141.
+A website was built using gradio. Each speaker was asked to read 141 scripted versions of 49 distinct words (some versions had built-in mistakes), i.e. 141 recordings per speaker, not 141 in total.
 
 **SPEAKER PROFILES**
 (**Note**: Consent was obtained from all speakers before recordings were made)
@@ -208,8 +208,8 @@ Noise was first added to human and synthetic data using a Gaussian Distribution.
 
 To expand on the noise experiment, eight sound files were downloaded from freesound.org.
 
-- 48307__greg-baumont__paris_porte_maillot_traffic (Traffic)
-- 451110__kyles__street-medium-traffic-dense-loud-horns-echo-mopeds-activity-casablanca-morocco-ms (Traffic)\
+- 48307__greg-baumont__paris_porte_maillot_traffic (Traffic) (Attribution NonCommercial 4.0)\
+- 451110__kyles__street-medium-traffic-dense-loud-horns-echo-mopeds-activity-casablanca-morocco-ms (Traffic) (Creative Commons)\
 - 115386__adamlhumphreys__groupofcollegestudentsinclassroom (Classroom) (Attribution NonCommercial 4.0)\
 - 253761__caculo__very-noisy-kids-in-classroom (Classroom) (Attribution 4.0)\
 - 506622__digestcontent__children-talking-and-playing (Conversation) (Creative Commons)\
@@ -225,7 +225,8 @@ To investigate the impact of filtering the sound, Speaker's clean and noisy reco
 
 - mrrubino model (mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme) used
 - 20 speakers used to evaluate false alarm rate for models held out
-- CNN feature extractor frozen
+- CNN feature extractor not frozen during pre-training.
+- CNN frozen during fine-tuning.
 - Self-supervised training : Shuffled batches of unlabelled NCHLT data and AdamW algorithm used for continued pre-training (feature projection and transformer encoder)
 - Supervised training (audio and transcripts) used to write new CTC head (as well as fine-tune feature projection and transformer encoder)
 - The correct pronunciation of the word in the transcript was taken from the CMUdict
@@ -250,7 +251,7 @@ Following these original experimental models, further models investigating the e
 
 Throughout all of the above experiments, the following was implemented:
 
-- **NCHLT English Dataset**: Used for Test, Validation and Training data. It consists of 210 speakers (202 'training' speakers and 8 'test' speakers). Only the 202 training speakers were used in this investigation.
+- **NCHLT English Dataset**: Used for Test, Validation and Training data. It consists of 210 speakers (202 'training' speakers and 8 'test' speakers). Only the 202 training speakers were used in this part of the investigation.
 - **Test Data**: The 20 NCHLT speakers used in model evaluation throughout the report were excluded from training and validation
 - **Validation Data**: 10 NCHLT speakers, sampled with a seed of 42 from the remaining speakers, were used to validate model performance at different SSL and CTC checkpoints.
 - **Training Data**: The remaining 172 NCHLT speakers were used to train the models. There are 56,933 labelled and 62,897 unlabelled recordings.
@@ -259,11 +260,10 @@ Throughout all of the above experiments, the following was implemented:
 
 ## Dictionary uses
 
-- The Lwazi English Pronunciation Dictionary and CMU Dictionary are used in this investigation.\
+- The Lwazi English Pronunciation Dictionary (Davel and Martirosian, 2009) and CMU Dictionary (Carnegie Mellon University) are used in this investigation.\
 - Both dictionaries may provide multiple acceptable pronunciations of a word.\
 - To determine any phoneme errors, the best score (i.e. least number errors between the sound the model heard and any of the pronunciations in the dictionary in use, which is CMU unless stated otherwise) is used.\
-- **Technical Note**: The Lwazi English Dictionary pronunciation was written using X-SAMPA and converted to IPA\
-                      The CMU pronunciation was written using ASCII-based ARPAbet (Advanced Research Projects Agency) and converted to IPA.\
+- **Technical Note**: The Lwazi English Dictionary pronunciation was written using X-SAMPA and converted to IPA. The CMU pronunciation dictionary was written using ASCII-based ARPAbet (Advanced Research Projects Agency) and converted to IPA.\
 
 ### Why lwazi?
 
@@ -294,6 +294,7 @@ import hashlib
 import json
 import re
 import sys
+import warnings
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -317,7 +318,7 @@ def figure(label, caption, filename):
     print(f"![{caption}]({(FIG_DIR / filename).as_posix()}){{#fig-{label}}}\n")
 
 LV60 = "wav2vec2-lv-60-espeak-cv-ft"
-PLOT_VERSION = "17"  # bump when the plotting code changes, to force a rebuild
+PLOT_VERSION = "18"  # bump when the plotting code changes, to force a rebuild
 # Noise condition used by the cross-model noise plots and tables: "gaussian", or a real-noise
 # label from the results file names, e.g. "real_48307_paris_porte_maillot_traff"
 NOISE = "gaussian"
@@ -628,7 +629,9 @@ def build_model_plot(model):
     # one shared legend at the top, so it never collides with the x-axis label "Share of syllables" of the second panel
     handles, names = axes[0].get_legend_handles_labels()
     fig.legend(handles, names, frameon=False, ncol=3, loc="upper center")
-    fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message=".*tight_layout.*")
+        fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
     fig.savefig(FIG_DIR / model_fig_name(model), bbox_inches="tight")
     plt.close(fig)
 
@@ -2002,7 +2005,7 @@ In it, they state: 'In this work we show that xlsr’s ASR performance is quite 
 ### Error types
 
 - When comparing the error types made by the different Wav2Vec2 models, the proportion and number of insertion errors increased significantly from the wav2vec2-xlsr-53-espeak (277, 11.07%) to the mrrubino_cont_pre (378, 22.81%) and mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (558, 20.66%) models.
-- This may suggest that the mrrubino baseline model may be have somewhat over-confident language model priors, particularly when predicting South African speech where the speech data differs from its training data and acoustic signal may be weaker.
+- This may suggest that the mrrubino baseline model may be have somewhat over-confident phoneme model priors, particularly when predicting South African speech where the speech data differs from its training data and acoustic signal may be weaker.
 
 ### Pre-trained and fine-tuned model comparison
 
@@ -2236,11 +2239,11 @@ figure("cpt-checkpoints", "Catch rate, false alarm rate and overall accuracy of 
 - When the lv60 and mrrubino model were then fine-tuned (head-only) using each of the three SSL base checkpoints, lv60 showed a 1 pp increase and mrrubino a 1 pp decrease in accuracy from checkpoint 100 to 300.
 - The limited effect of increasing the number of CPT steps on downstream accuracy, as well as small change in accuracy and false alarm rates, suggests that CPT did not consistently produce more useful representations for phoneme recognition using aggressive pre-training. This may indicate that CPT, particularly for the mrrubino model under the head-only fine-tuning, negatively affected the usefulness of the encoder's representations.
 - Possible explanations for why this is the case include:\
-    * Objective mismatch: SSL validation loss decreased slightly (1.2%) as pre-training continued. However this did not lead to improved downstream performance (all models). The SSL Validation loss measures how well the model identifies the correct quantised representations of masked segments in the NCHLT data, while the downstream objective of predicting phonemes in South African speech is very different. An objective mismatch may therefore exist, although the change in SSL validation loss is too minor to draw any conclusions.
-    * Pre-training data: The NCHLT dataset was used for CPT. This dataset (approximately 56 hours of audio, of which some is held out in this experiment) is significantly smaller than the datasets used to originally pre-train models (60,000 and 56,000 hours of unlabelled data for lv60 and mrrubino respectively). There may also be a domain mismatch between NCHLT and the data used to pre-train the base models. Both these factors may lead to CPT adaptations not being sufficiently robust.
-    * Random Initialisation: Some components of the SSL architecture, including the quantizer and SSL projection layers are randomly initialised. They therefore had to learn their parameters from scratch. This may have led to them not being able to optimise these parameters using the NCHLT data.
-    * Unsuitable learning rate and number of training steps: If the SSL learning rate was still too high or too many SSL steps used, even under the gentle setting, then substantial parameter updates which disrupted useful encoder representations may have occurred. Conversely, a too low SSL learning rate or too few SSL steps may also have prevented the newly initialised SSL components from learning effective parameters.
-    * Catastrophic overtraining/ forgetting: One possible explanation is catastrophic forgetting, which "occurs when neural networks forget previously learned tasks after being trained on new data or undergoing fine-tuning for specific tasks." (Belcic and Stryker, 2025). Springer et al. (2025) describe catastrophic overtraining as a phenomenon in which modifications to a pre-trained model's parameters cause it to forget previously acquired capabilities. The extent of forgetting depends partly on the magnitude of the parameter modifications and the model's sensitivity to further changes. Catastrophic overtraining occurs when the resulting loss of previously learned capabillities outweighs the improvements gained through additional training. The reduction in downstream performance following CPT may be consistent with these possibilities. However, neither occurrence can be established from these results alone, as the original models' performance was not established before and after CPT. Furthermore, experiments did not establish whether further CPT or fine-tuning steps progressively worsened downstream performance. Therefore, catastrophic overtraining / catastrophic forgetting remain only possible explanations.
+    * **Objective mismatch**: SSL validation loss decreased slightly (1.2%) as pre-training continued. However this did not lead to improved downstream performance (all models). The SSL Validation loss measures how well the model identifies the correct quantised representations of masked segments in the NCHLT data, while the downstream objective of predicting phonemes in South African speech is very different. An objective mismatch may therefore exist, although the change in SSL validation loss is too minor to draw any conclusions.
+    * **Pre-training data**: The NCHLT dataset was used for CPT. This dataset (approximately 56 hours of audio, of which some is held out in this experiment) is significantly smaller than the datasets used to originally pre-train models (60,000 and 56,000 hours of unlabelled data for lv60 and mrrubino respectively). There may also be a domain mismatch between NCHLT and the data used to pre-train the base models. Both these factors may lead to CPT adaptations not being sufficiently robust.
+    * **Random Initialisation**: Some components of the SSL architecture, including the quantizer and SSL projection layers are randomly initialised. They therefore had to learn their parameters from scratch. This may have led to them not being able to optimise these parameters using the NCHLT data.
+    * **Unsuitable learning rate and number of training steps**: If the SSL learning rate was still too high or too many SSL steps used, even under the gentle setting, then substantial parameter updates which disrupted useful encoder representations may have occurred. Conversely, a too low SSL learning rate or too few SSL steps may also have prevented the newly initialised SSL components from learning effective parameters.
+    * **Catastrophic overtraining/ forgetting**: One possible explanation is catastrophic forgetting, which "occurs when neural networks forget previously learned tasks after being trained on new data or undergoing fine-tuning for specific tasks." (Belcic and Stryker, 2025). Springer et al. (2025) describe catastrophic overtraining as a phenomenon in which modifications to a pre-trained model's parameters cause it to forget previously acquired capabilities. The extent of forgetting depends partly on the magnitude of the parameter modifications and the model's sensitivity to further changes. Catastrophic overtraining occurs when the resulting loss of previously learned capabillities outweighs the improvements gained through additional training. The reduction in downstream performance following CPT may be consistent with these possibilities. However, neither occurrence can be established from these results alone, as the original models' performance was not established before and after CPT. Furthermore, experiments did not establish whether further CPT or fine-tuning steps progressively worsened downstream performance. Therefore, catastrophic overtraining / catastrophic forgetting remain only possible explanations.
 
 ### Impact of Fine-tuning Scope on Model Performance
 - Full fine-tuning as opposed to head-only fine tuning appears to have had a greatly beneficial impact on model performance in the above plots.
@@ -2294,7 +2297,7 @@ This broader pre-training may have led the mrrubino model to be less sensitive t
 - **lv60 a Slower Learner**:\
 Even without CPT, the lv60 seems to be slower to leave the plateau, so may be more likely to get stuck after being perturbed. When training lv60-base-full, the validation loss was 3.44 after 200 CTC steps, in comparison to mrrubino-base-full's validation loss of 0.94 after 200 steps.
 
-## Catch Rates
+### Catch Rates
 - The experimental models training involved using the CMUdict to determine the IPA pronunciation of NCHLT audio.
 - However, this may lead to fine-tuned models over-predicting the CMUdict forms of words, corresponding with the decrease in catch rate from the baseline models seen in many of the experimental modes.
 
@@ -2315,15 +2318,15 @@ figure("word-length-grouped", "Accuracy, precision and catch rate by word length
 ### Phoneme error rate around syllable boundaries
 **Key Words**:\
 
-- Boundary phones: Phones that are adjacent to a gap between syllables
+- **Boundary phones**: Phones that are adjacent to a gap between syllables
 
 **Key observation:**
 
 - The share of truly wrong syllables falls from 58% to 24%, 22% and 15% across 1 to 4 syllables, because each mistake word has about 1 wrong syllable.
 
-**General Investigation**:
+**Performance at syllable boundaries**:
 
-- A possible explanation for the model performance (accuracy and precision) worsening with word length was that models may become inaccurate at syllable boundaries.\
+- A possible hypothesis for this experiment was that models become inaccurate at syllable boundaries.\
 - The Mantel-Haenszel Risk Ratio was calculated, with the denominator as the non-boundary phoneme errors. The ratio was stratified by syllable count, as the amount of syllables may affect the amount and placement of phoneme errors in the words.
 - This hypothesis did not hold: five of the six models had a Mantel-Haenszel Risk Ratio (adjusted for syllable count) below one; mrrubino_cont_pre had 1.03 (@tbl-mh).
 - Furthermore, four models (all except mrrubino_cont_pre and wav2vec2-xls-r-300m-timit-phoneme, whose intervals include 1) had a 95% CI interval below 1 (@tbl-mh), indicating that for these models phoneme errors are slightly more likely to occur inside syllables than at syllable boundaries. No model had an interval above 1.\
@@ -2341,7 +2344,7 @@ for _, r in _mh.iterrows():
 print("\n: Mantel–Haenszel risk ratio (RR) of a phoneme error near a syllable boundary relative to elsewhere, adjusted for syllable count, with 95% bootstrap confidence intervals (clean recordings). {#tbl-mh}\n")
 ```
 
-**Word-length Stratified Result**
+**Word-length stratified result**
 
 - In 2- and 3-syllable words, boundary-adjacent phones have lower error rates than interior phones for most models (ratios 0.65–0.90, except allosaurus-eng at 2 syllables, 1.16).\
 - At 4+ syllables the ratio is above 1 for two models: mrrubino_cont_pre 1.62 and wav2vec2-large-xlsr-53 1.28. It stays below 1 for xlsr-53-espeak (0.92), lv-60 (0.89), allosaurus (0.88) and xls-r (0.50).\
@@ -2452,15 +2455,15 @@ the CMU dictionary evaluation, with the changes listed below:
 - "ɔ" represents "ɔ" and "ɒ"\
 - "u" represents "u" and "ʉ"\
 - "oʊ" represents "oʊ" and "o"\
-- 'r's following vowels but not followed by vowels removed from words, as South African English is a non-rhotic accent
+- 'r's following vowels but not followed by vowels removed from words, as South African English is a non-rhotic accent (done in both strict and lenient mode)
 
 One of the biggest changes was grouping "ə" (the 'schwa' sound, as in 'sofa') and the "ʌ" sound ('uh', as in 'sun'). This was the most common phoneme error in Strict Mode when pooled across all models.
 
 However, the specific phoneme errors seen in @fig-phoneme-errors-strict and @fig-phoneme-errors-normalised-lenient could also be attributed to accents (hypothesis only):
 
-- æ for ɛ: This substitution is known as TRAP raising (Chevalier, 2016), in which front vowels (e.g. 'trap') are raised (to sound more like the 'e' in 'dress'). This is particularly prevalent in "middle class white speakers of South African English, as well as coloured speakers in the Cape."
-- æ for a: This substitution, known as TRAP lowering, is also documented in South Africa, specifically in Capetonians below 30. (Chevalier, 2016)
-- t for d: This substitution was seen most frequently in tts_samantha, and tts_daniel, the American and British synthetic voices. This pronouncing of /d/ or /t/ as a quick voiced alveolar flap is common in American and variants of British English. (According to the Wikipedia article, 'Flapping')
+- **æ for ɛ**: This substitution is known as TRAP raising (Chevalier, 2016), in which front vowels (e.g. 'trap') are raised (to sound more like the 'e' in 'dress'). This is particularly prevalent in "middle class white speakers of South African English, as well as coloured speakers in the Cape."
+- **æ for a**: This substitution, known as TRAP lowering, is also documented in South Africa, specifically in Capetonians below 30. (Chevalier, 2016)
+- **t for d**: This substitution was seen most frequently in tts_samantha, and tts_daniel, the American and British synthetic voices. This pronouncing of /d/ or /t/ as a quick voiced alveolar flap is common in American and variants of British English. (According to the Wikipedia article, 'Flapping')
 
 ## Impact of noise on model performance
 
@@ -2561,9 +2564,9 @@ For example, in his reference to an evaluation of OpenAI's Whisper Model in 2022
 
 This challenge is caused by a variety of factors, including:
 
-- Higher-pitched voices, which may mix with high-pitched background noises\
-- Varying speech rates. If children speak rapidly when excited or slowly when concentrating, for example, the predictable rhythms defining adult speech are lost\
-- High spectral and temporal variability in speech (Gerosa et al., 2007), which may make it difficult to isolate the true form of a child's speech\
+- **Higher-pitched voices**, which may mix with high-pitched background noises\
+- **Varying speech rates**. If children speak rapidly when excited or slowly when concentrating, for example, the predictable rhythms defining adult speech are lost\
+- **High spectral and temporal variability in speech** (Gerosa et al., 2007), which may make it difficult to isolate the true form of a child's speech\
 
 Apart from the speech being inherently difficult to transcribe, these factors also make noise filtering a greater challenge.
 
@@ -2907,10 +2910,11 @@ This internship project was most certainly a steep learning curve, but I have li
 - How to use a proper coffee machine? (Many thanks to Emma, Charl, Tarryn and Cobus for their patience!)
 
 **What I would do differently:**
-- Spend more time at the beginning on data collection. Ensure that enough data for both training, test and validation is collected.
-- Read up more on the models being trained. Verify the methods and logic Claude Code proposes to implement, before allowing it to make changes to a file.
-- Maintain a bibliography throughout the project, to avoid having to reconstruct much of it.
-- Use Claude Code tokens sparingly.
+
+- Spend more time at the beginning on data collection. Ensure that enough data for both training, test and validation is collected.\
+- Read up more on the models being trained. Verify the methods and logic Claude Code proposes to implement, before allowing it to make changes to a file. (I have learnt the hard way that Claude can make glorious mistakes).\
+- Maintain a bibliography throughout the project, to avoid having to reconstruct much of it.\
+- Use Claude Code tokens sparingly.\
 
 # Recommendations
 ## Further data collection
@@ -2928,7 +2932,7 @@ Available under paid commercial Licence from Boulder Learning, Inc.
 ### PF-STAR Children's speech corpus
 Multilingual (English, German, Italian and Swedish speakers) which contains 8.1 hours of non-native English speech and 10 hours of native English read children's speech, and approximately 10 hours of spontaneous and emotional British English children's speech. (Batliner et al., 2005)
 
-### Noise-filtering model
+## Noise-filtering model
 The above investigation showed that noise is greatly detrimental to model performance. Experimenting with various more advanced noise filters is recommended.
 
 ## Proper CPT

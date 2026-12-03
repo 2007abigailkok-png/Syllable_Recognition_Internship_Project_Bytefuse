@@ -2323,7 +2323,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#model-overview" id="toc-model-overview" class="nav-link" data-scroll-target="#model-overview">Model overview</a>
   <ul class="collapse">
-  <li><a href="#wav2vec-2.0" id="toc-wav2vec-2.0" class="nav-link" data-scroll-target="#wav2vec-2.0">wav2vec 2.0</a></li>
+  <li><a href="#wav2vec-2.0-baevski-et-al.-2020" id="toc-wav2vec-2.0-baevski-et-al.-2020" class="nav-link" data-scroll-target="#wav2vec-2.0-baevski-et-al.-2020">wav2vec 2.0 (Baevski et al., 2020)</a></li>
   <li><a href="#allosaurus-li-et-al.-2020" id="toc-allosaurus-li-et-al.-2020" class="nav-link" data-scroll-target="#allosaurus-li-et-al.-2020">Allosaurus (Li et al., 2020)</a></li>
   </ul></li>
   </ul></li>
@@ -2381,8 +2381,8 @@ window.Quarto = {
   <li><a href="#impact-of-a-higher-head-learning-rate-on-model-performance" id="toc-impact-of-a-higher-head-learning-rate-on-model-performance" class="nav-link" data-scroll-target="#impact-of-a-higher-head-learning-rate-on-model-performance">Impact of a Higher Head Learning Rate on Model Performance:</a></li>
   <li><a href="#impact-of-freezing-cnn-on-model-performance" id="toc-impact-of-freezing-cnn-on-model-performance" class="nav-link" data-scroll-target="#impact-of-freezing-cnn-on-model-performance">Impact of Freezing CNN on Model Performance:</a></li>
   <li><a href="#impact-of-aggressive-vs-gentle-cpt-on-model-performance" id="toc-impact-of-aggressive-vs-gentle-cpt-on-model-performance" class="nav-link" data-scroll-target="#impact-of-aggressive-vs-gentle-cpt-on-model-performance">Impact of Aggressive vs Gentle CPT on Model Performance:</a></li>
-  </ul></li>
   <li><a href="#catch-rates" id="toc-catch-rates" class="nav-link" data-scroll-target="#catch-rates">Catch Rates</a></li>
+  </ul></li>
   <li><a href="#impact-of-word-length-on-model-performance" id="toc-impact-of-word-length-on-model-performance" class="nav-link" data-scroll-target="#impact-of-word-length-on-model-performance">Impact of word length on model performance</a>
   <ul class="collapse">
   <li><a href="#phoneme-error-rate-around-syllable-boundaries" id="toc-phoneme-error-rate-around-syllable-boundaries" class="nav-link" data-scroll-target="#phoneme-error-rate-around-syllable-boundaries">Phoneme error rate around syllable boundaries</a></li>
@@ -2447,8 +2447,8 @@ window.Quarto = {
   <li><a href="#ogi-kids-speech-corpus" id="toc-ogi-kids-speech-corpus" class="nav-link" data-scroll-target="#ogi-kids-speech-corpus">OGI Kids’ speech corpus</a></li>
   <li><a href="#my-science-tutor" id="toc-my-science-tutor" class="nav-link" data-scroll-target="#my-science-tutor">My Science Tutor</a></li>
   <li><a href="#pf-star-childrens-speech-corpus" id="toc-pf-star-childrens-speech-corpus" class="nav-link" data-scroll-target="#pf-star-childrens-speech-corpus">PF-STAR Children’s speech corpus</a></li>
-  <li><a href="#noise-filtering-model" id="toc-noise-filtering-model" class="nav-link" data-scroll-target="#noise-filtering-model">Noise-filtering model</a></li>
   </ul></li>
+  <li><a href="#noise-filtering-model" id="toc-noise-filtering-model" class="nav-link" data-scroll-target="#noise-filtering-model">Noise-filtering model</a></li>
   <li><a href="#proper-cpt" id="toc-proper-cpt" class="nav-link" data-scroll-target="#proper-cpt">Proper CPT</a></li>
   <li><a href="#training-on-noisy-data" id="toc-training-on-noisy-data" class="nav-link" data-scroll-target="#training-on-noisy-data">Training on noisy data</a></li>
   <li><a href="#consent-for-data-collection" id="toc-consent-for-data-collection" class="nav-link" data-scroll-target="#consent-for-data-collection">Consent for data collection</a></li>
@@ -2555,16 +2555,16 @@ window.Quarto = {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>During the development of Baobab Reader, the team identified a need for a game in which children could read words and their pronunciation be assessed.</p>
-<p>This report investigates the performance of different publicly-available Speech Recognition Models on South African Speech Data. It explores the impact of accents, noise, pronunciation error types, and continued pre-training of ASR Models. The report is structured as follows. The introduction and error classification system are followed by the model overview, the methodology (<a href="#sec-methodology" class="quarto-xref">Section 3</a>: checker, metrics, statistical analyses, data collection, training and dictionaries) and the overall comparison of all models, including an executive summary (<a href="#sec-summary" class="quarto-xref">Section 4.1</a>). The investigative questions (<a href="#sec-questions" class="quarto-xref">Section 5</a>) cover pre-training and fine-tuning, continued pre-training, word length, accents, noise, pronunciation error types, speakers and dictionaries, followed by the final evaluation of the selected model. The limitations, conclusion, reflection and recommendations follow. Detailed per-model results are in <a href="#sec-appendix-models" class="quarto-xref">Section 12</a> and phoneme-error graphs in <a href="#sec-appendix-phoneme-errors" class="quarto-xref">Section 11</a>.</p>
+<p>This report investigates the performance of different publicly-available Speech Recognition Models on South African Speech Data. It explores the impact of accents, noise, pronunciation error types, and continued pre-training of ASR Models. The report is structured as follows. The introduction and error classification system are followed by the model overview, the methodology (<a href="#sec-methodology" class="quarto-xref">Section 3</a>: checker, metrics, statistical analyses, data collection, training and dictionaries) and the overall comparison of all models, including an executive summary (<a href="#sec-summary" class="quarto-xref">Section 4.1</a>). The investigative questions (<a href="#sec-questions" class="quarto-xref">Section 5</a>) cover pre-training and fine-tuning, continued pre-training, word length, accents, noise, pronunciation error types, speakers and dictionaries, followed by the final evaluation of the selected model. The limitations, conclusion, reflection and recommendations follow. Phoneme-error graphs are in <a href="#sec-appendix-phoneme-errors" class="quarto-xref">Section 11</a> and detailed per-model results are in <a href="#sec-appendix-models" class="quarto-xref">Section 12</a>.</p>
 </section>
 <section id="syllable-error-classification-system" class="level2">
 <h2 class="anchored" data-anchor-id="syllable-error-classification-system">Syllable error classification system</h2>
 <p>In this investigation, children’s pronunciation errors are classified as specific phonological processes (predictable sound-change patterns used by children to simplify speech). The list of phonological processes was taken from: <a href="https://therapyworks.com/wp-content/uploads/2022/12/Phonological_Processes.pdf" class="uri">https://therapyworks.com/wp-content/uploads/2022/12/Phonological_Processes.pdf</a>.<br>
 The importance levels (low, medium and high) of specific processes are based on the expected ages for children to overcome the errors. The investigation treats errors that children are meant to overcome at an earlier age as high-priority. If children were predicted to overcome the error by age:</p>
 <ul>
-<li>three : High priority error</li>
-<li>four: Medium priority error</li>
-<li>five/ six: Low priority error</li>
+<li>three : High-priority error</li>
+<li>four: Medium-priority error</li>
+<li>five/ six: Low-priority error</li>
 </ul>
 <p>These error levels are not directly used in any of the plots, but were used to decide which errors the models should be evaluated on (i.e., model performance is investigated only for high- and medium-priority errors). Some errors fall under two or more categories (e.g. ‘gog’ for ‘dog’ is both backing and velar assimilation). In these cases, they are labelled with all the applicable error types.</p>
 <p>For this investigation, the list of errors used in classification are:</p>
@@ -2572,47 +2572,43 @@ The importance levels (low, medium and high) of specific processes are based on 
 <li><strong>Syllable Structure</strong>:</li>
 </ol>
 <ul>
-<li><p><strong>Cluster reduction</strong>: ‘When a child simplifies a cluster of consonant sounds into a single sound or a more manageable combination of sounds.(e.g. “poon” for “spoon”, “tuck” for “truck”).’<br>
-<em>Medium importance</em></p></li>
-<li><p><strong>Final Consonant Deletion</strong>: ‘Deletion of a final consonant sound in a word (e.g. “cuh” for “cup”, “dah” for “dog”).’<br>
-<em>High importance</em></p></li>
-<li><p><strong>Weak syllable Deletion</strong>: ‘Deletion of a weak syllable in a word (e.g. “nana” for “banana”, “puter” for “computer”.’<br>
-<em>Medium importance</em></p></li>
+<li><p><strong>Cluster reduction</strong>: ‘When a child simplifies a cluster of consonant sounds into a single sound or a more manageable combination of sounds.(e.g. “poon” for “spoon”, “tuck” for “truck”).’(<em>Medium importance</em>)</p></li>
+<li><p><strong>Final Consonant Deletion</strong>: ‘Deletion of a final consonant sound in a word (e.g. “cuh” for “cup”, “dah” for “dog”).’(<em>High importance</em>)</p></li>
+<li><p><strong>Weak syllable Deletion</strong>: ‘Deletion of a weak syllable in a word (e.g. “nana” for “banana”, “puter” for “computer”.’(<em>Medium importance</em>)</p></li>
 </ul>
 <ol start="2" type="1">
 <li><strong>Assimilation</strong>:<br>
-When children change the sounds in words so that they are more similar to each other</li>
+When children change the sounds in words so that they are more similar to each other.</li>
 </ol>
 <ul>
-<li><p><strong>Velar Assimilation</strong>: When a consonant sounds like another sound in the word (e.g. ‘guck’ for ‘duck’)<br>
-<em>High importance</em></p></li>
+<li><p><strong>Velar Assimilation</strong>: When a consonant sounds like another sound in the word (e.g. ‘guck’ for ‘duck’).(<em>High importance</em>)</p></li>
 <li><p><strong>Nasal Assimilation</strong>: When a non-nasal sound changes to a nasal sound due to a nasal sound in the word (e.g. ‘nanny’ for ‘candy’).<br>
-<em>High importance</em></p></li>
+(<em>High importance</em>)</p></li>
 <li><p><strong>Coalescence</strong>: When two phonemes are substituted with a different phoneme that still has similar features (e.g. “foon” for “spoon”).<br>
-<em>Low importance</em></p></li>
+(<em>Low importance</em>)</p></li>
 </ul>
 <ol start="3" type="1">
 <li><strong>Substitution</strong>:<br>
 When one sound is substituted for another</li>
 </ol>
 <ul>
-<li><p><strong>Backing</strong>: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”). (<em>High importance</em>) (Note: Backing is meant to resolve by age four, but is nevertheless considered atypical and a big ‘red flag’, so has been classified as high importance)</p></li>
-<li><p><strong>Fronting</strong>: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”). (<em>Medium importance</em>)</p></li>
-<li><p><strong>Gliding</strong>: Substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”). (<em>Low importance</em>)</p></li>
-<li><p><strong>Stopping</strong> : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”). (<em>Medium importance</em>)</p></li>
+<li><p><strong>Backing</strong>: Substitution of a sound produced in front of the mouth with a sound produced in the back of the mouth (e.g. “gog” for “dog”). (<em>High importance</em>) (Note: Backing is meant to resolve by age four, but is nevertheless considered atypical and a big ‘red flag’, so has been classified as high importance).</p></li>
+<li><p><strong>Fronting</strong>: Substitution of a sound produced in the back of the mouth with a sound produced in the front of the mouth (e.g. “tey” for “key”).(<em>Medium importance</em>)</p></li>
+<li><p><strong>Gliding</strong>: Substitution of a glide (w, y) sound for a liquid (l, r) sound (e.g. “yike” for “like”, “wug“ for “rug”).(<em>Low importance</em>)</p></li>
+<li><p><strong>Stopping</strong> : Substitution of a stop (b, p, t, d, k, g) sound for a fricative (f, v, s, z, h, th, sh, zh) or affricate (ch, j) sound (e.g. “toap” for “soap”, “tair” for “chair”).(<em>Medium importance</em>)</p></li>
 <li><p><strong>Vowelization</strong>: Substitution of a vowel sound for a liquid (l, r) sound (e.g. “bay-uh” for “bear”). (<em>Low importance</em>)</p></li>
-<li><p><strong>Affrication</strong>: Substitution of an affricate (ch, j) sound for a non-affricate sound (e.g. “choe” for “shoe”). (<em>High importance</em>)</p></li>
-<li><p><strong>Deaffrication</strong>: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”). (<em>Medium importance</em>)</p></li>
-<li><p><strong>Alveolarization</strong>: Substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”) (<em>Medium importance</em>)</p></li>
-<li><p><strong>Depalatalization</strong>: Substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”) (<em>Medium importance</em>)</p></li>
-<li><p><strong>Labialization</strong>: Substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth). (<em>Medium importance</em>)</p></li>
+<li><p><strong>Affrication</strong>: Substitution of an affricate (ch, j) sound for a non-affricate sound (e.g. “choe” for “shoe”).(<em>High importance</em>)</p></li>
+<li><p><strong>Deaffrication</strong>: Substitution of a nonaffricate sound for an affricate (ch, j) sound (e.g. “ship” for “chip”).(<em>Medium importance</em>)</p></li>
+<li><p><strong>Alveolarization</strong>: Substitution of an alveolar sound for a nonalveolar sound (e.g. “tum” for “thumb”).(<em>Medium importance</em>)</p></li>
+<li><p><strong>Depalatalization</strong>: Substitution of a nonpalatal sound for a palatal sound (e.g. “fit” for “fish”).(<em>Medium importance</em>)</p></li>
+<li><p><strong>Labialization</strong>: Substitution of a labial sound for a nonlabial sound (e.g. “mouf” for “mouth).(<em>Medium importance</em>)</p></li>
 </ul>
 <ol start="4" type="1">
 <li><strong>Reading-specific errors</strong> (not part of speech-therapy publication)</li>
 </ol>
 <ul>
-<li><strong>Vowel errors</strong>: Over or under-pronouncing vowels (e.g. ‘schwa’) (<em>Medium importance</em>)</li>
-<li><strong>Voicing errors</strong>: (also a speech development process) (e.g. d for t, b for p) (<em>Medium importance</em>)</li>
+<li><strong>Vowel errors</strong>: Over or under-pronouncing vowels (e.g. ‘schwa’).(<em>Medium importance</em>)</li>
+<li><strong>Voicing errors</strong>: (also a speech development process) (e.g. d for t, b for p).(<em>Medium importance</em>)</li>
 </ul>
 <p><strong>Important Phonetic and Technical Terminology</strong></p>
 <ul>
@@ -2639,8 +2635,8 @@ When one sound is substituted for another</li>
 </ul>
 <section id="model-overview" class="level3">
 <h3 class="anchored" data-anchor-id="model-overview">Model overview</h3>
-<section id="wav2vec-2.0" class="level4">
-<h4 class="anchored" data-anchor-id="wav2vec-2.0">wav2vec 2.0</h4>
+<section id="wav2vec-2.0-baevski-et-al.-2020" class="level4">
+<h4 class="anchored" data-anchor-id="wav2vec-2.0-baevski-et-al.-2020">wav2vec 2.0 (Baevski et al., 2020)</h4>
 <ul>
 <li>Developed by Meta AI</li>
 <li>Self-supervised development, then fine-tuned</li>
@@ -2710,8 +2706,8 @@ When one sound is substituted for another</li>
 <h2 class="anchored" data-anchor-id="sec-stats">Statistical analyses</h2>
 <p><strong>Boundary analysis (Mantel–Haenszel risk ratio).</strong> Implemented in <code>src/boundary_errors.py</code>. Using the cached transcriptions, each planned phoneme (the sounds the speaker was meant to say, as defined for PER) in words of two or more syllables is aligned with the heard phonemes (as above) and tagged with its distance, in phones, from the nearest internal syllable boundary of the planned sounds (0 means the phoneme touches a boundary). A planned weak-syllable deletion has one syllable, and therefore one boundary, fewer than the word, and a recording whose planned sounds have no internal boundary is left out. The syllable count used for the strata is still that of the target word. A phoneme counts as an error if it is substituted or deleted. Phonemes touching a boundary (“near”) are compared with all others (“elsewhere”). Because the share of boundary phonemes depends on word length, the comparison is stratified by syllable count (2, and 3 or more), and the Mantel–Haenszel risk ratio is computed as</p>
 <p><span class="math display">\[RR_{MH} = \frac{\sum_k e_{1k}\, x_{0k} / N_k}{\sum_k e_{0k}\, x_{1k} / N_k},\]</span></p>
-<p>where, for stratum <span class="math inline">\(k\)</span>, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_0\)</span> are the numbers of near and elsewhere phonemes, <span class="math inline">\(e_1\)</span> and <span class="math inline">\(e_0\)</span> the numbers of errors among them, and <span class="math inline">\(N_k = x_{1k} + x_{0k}\)</span>. A ratio above 1 means errors are more likely next to syllable boundaries. The 95% confidence interval is the 2.5th and 97.5th percentile of 2,000 bootstrap resamples of recordings (seed 0).</p>
-<p><strong>Word-length slopes (PER, vowel and consonant).</strong> Implemented in <code>src/word_length_errors.py</code>. For each model and condition, recordings are grouped by syllable count (1, 2, 3 and 4 or more). Three rates are computed per group: PER (substitutions + deletions + insertions over planned phonemes), the vowel error rate (substitutions + deletions on planned vowels over planned vowels) and the consonant error rate (the same for consonants). The reference is the planned sounds, as defined for PER above. Insertions have no planned phoneme, so they enter only PER. Each slope is a weighted least-squares slope of the rate on syllable count (weights are the number of planned phonemes, vowels or consonants in the group), reported in percentage points per syllable. The “vowel minus consonant” difference is the difference between the two slopes. Because recordings are nested within speakers, speakers are resampled with replacement (2,000 draws, seed 0, counts summed across the resampled speakers) to obtain 95% percentile intervals and two-sided bootstrap p-values against zero. A quadratic term (curvature) of PER on syllable count is estimated in the same way.</p>
+<p>where, for stratum <span class="math inline">\(k\)</span>, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_0\)</span> are the numbers of near and elsewhere phonemes, <span class="math inline">\(e_1\)</span> and <span class="math inline">\(e_0\)</span> the numbers of errors among them, and <span class="math inline">\(N_k = x_{1k} + x_{0k}\)</span>. A ratio above 1 means errors are more likely next to syllable boundaries. The 95% confidence interval is the 2.5th and 97.5th percentile of 1,000 bootstrap resamples of recordings (seed 0).</p>
+<p><strong>Word-length slopes (PER, vowel and consonant).</strong> Implemented in <code>src/word_length_errors.py</code>. For each model and condition, recordings are grouped by syllable count (1, 2, 3 and 4 or more). Three rates are computed per group: PER (substitutions + deletions + insertions over planned phonemes), the vowel error rate (substitutions + deletions on planned vowels over planned vowels) and the consonant error rate (the same for consonants). The reference is the planned sounds, as defined for PER above. Insertions have no planned phoneme, so they enter only PER. Each slope is a weighted least-squares slope of the rate on syllable count (weights are the number of planned phonemes, vowels or consonants in the group), reported in percentage points per syllable. The “vowel minus consonant” difference is the difference between the two slopes. Because recordings are nested within speakers, speakers are resampled with replacement (1,000 draws, seed 0, counts summed across the resampled speakers) to obtain 95% percentile intervals and two-sided bootstrap p-values against zero. A quadratic term (curvature) of PER on syllable count is estimated in the same way.</p>
 </section>
 <section id="sec-filter" class="level2">
 <h2 class="anchored" data-anchor-id="sec-filter">Audio filtering</h2>
@@ -2729,7 +2725,7 @@ When one sound is substituted for another</li>
 <h2 class="anchored" data-anchor-id="data-collection">Data collection</h2>
 <section id="human-data" class="level3">
 <h3 class="anchored" data-anchor-id="human-data">Human data</h3>
-<p>A website was built using gradio. Each speaker was asked to read 141 scripted versions of 49 distinct words (some versions had built-in mistakes), i.e. 141 recordings per speaker, not 141 in total. Speakers marked as incomplete recorded fewer than 141 versions, so the human recordings in the results files total more than 141.</p>
+<p>A website was built using gradio. Each speaker was asked to read 141 scripted versions of 49 distinct words (some versions had built-in mistakes), i.e. 141 recordings per speaker, not 141 in total.</p>
 <p><strong>SPEAKER PROFILES</strong> (<strong>Note</strong>: Consent was obtained from all speakers before recordings were made)</p>
 <ul>
 <li>speaker_1: Female, Afrikaans</li>
@@ -2765,8 +2761,9 @@ When one sound is substituted for another</li>
 <p>Noise was first added to human and synthetic data using a Gaussian Distribution. Noise was added at 5, 10, and 20 dB SNR.</p>
 <p>To expand on the noise experiment, eight sound files were downloaded from freesound.org.</p>
 <ul>
-<li>48307__greg-baumont__paris_porte_maillot_traffic (Traffic)</li>
-<li>451110__kyles__street-medium-traffic-dense-loud-horns-echo-mopeds-activity-casablanca-morocco-ms (Traffic)<br>
+<li>48307__greg-baumont__paris_porte_maillot_traffic (Traffic) (Attribution NonCommercial 4.0)<br>
+</li>
+<li>451110__kyles__street-medium-traffic-dense-loud-horns-echo-mopeds-activity-casablanca-morocco-ms (Traffic) (Creative Commons)<br>
 </li>
 <li>115386__adamlhumphreys__groupofcollegestudentsinclassroom (Classroom) (Attribution NonCommercial 4.0)<br>
 </li>
@@ -2790,7 +2787,8 @@ When one sound is substituted for another</li>
 <ul>
 <li>mrrubino model (mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme) used</li>
 <li>20 speakers used to evaluate false alarm rate for models held out</li>
-<li>CNN feature extractor frozen</li>
+<li>CNN feature extractor not frozen during pre-training.</li>
+<li>CNN frozen during fine-tuning.</li>
 <li>Self-supervised training : Shuffled batches of unlabelled NCHLT data and AdamW algorithm used for continued pre-training (feature projection and transformer encoder)</li>
 <li>Supervised training (audio and transcripts) used to write new CTC head (as well as fine-tune feature projection and transformer encoder)</li>
 <li>The correct pronunciation of the word in the transcript was taken from the CMUdict</li>
@@ -2814,7 +2812,7 @@ When one sound is substituted for another</li>
 <p>Following these original experimental models, further models investigating the effect of continued pre-training, fine-tuning scope, head learning rate, freezing the CNN during CPT and a lower SSL Learning Rate were trained.</p>
 <p>Throughout all of the above experiments, the following was implemented:</p>
 <ul>
-<li><strong>NCHLT English Dataset</strong>: Used for Test, Validation and Training data. It consists of 210 speakers (202 ‘training’ speakers and 8 ‘test’ speakers). Only the 202 training speakers were used in this investigation.</li>
+<li><strong>NCHLT English Dataset</strong>: Used for Test, Validation and Training data. It consists of 210 speakers (202 ‘training’ speakers and 8 ‘test’ speakers). Only the 202 training speakers were used in this part of the investigation.</li>
 <li><strong>Test Data</strong>: The 20 NCHLT speakers used in model evaluation throughout the report were excluded from training and validation</li>
 <li><strong>Validation Data</strong>: 10 NCHLT speakers, sampled with a seed of 42 from the remaining speakers, were used to validate model performance at different SSL and CTC checkpoints.</li>
 <li><strong>Training Data</strong>: The remaining 172 NCHLT speakers were used to train the models. There are 56,933 labelled and 62,897 unlabelled recordings.</li>
@@ -2825,14 +2823,13 @@ When one sound is substituted for another</li>
 <section id="dictionary-uses" class="level2">
 <h2 class="anchored" data-anchor-id="dictionary-uses">Dictionary uses</h2>
 <ul>
-<li>The Lwazi English Pronunciation Dictionary and CMU Dictionary are used in this investigation.<br>
+<li>The Lwazi English Pronunciation Dictionary (Davel and Martirosian, 2009) and CMU Dictionary (Carnegie Mellon University) are used in this investigation.<br>
 </li>
 <li>Both dictionaries may provide multiple acceptable pronunciations of a word.<br>
 </li>
 <li>To determine any phoneme errors, the best score (i.e. least number errors between the sound the model heard and any of the pronunciations in the dictionary in use, which is CMU unless stated otherwise) is used.<br>
 </li>
-<li><strong>Technical Note</strong>: The Lwazi English Dictionary pronunciation was written using X-SAMPA and converted to IPA<br>
-The CMU pronunciation was written using ASCII-based ARPAbet (Advanced Research Projects Agency) and converted to IPA.<br>
+<li><strong>Technical Note</strong>: The Lwazi English Dictionary pronunciation was written using X-SAMPA and converted to IPA. The CMU pronunciation dictionary was written using ASCII-based ARPAbet (Advanced Research Projects Agency) and converted to IPA.<br>
 </li>
 </ul>
 <section id="why-lwazi" class="level3">
@@ -2867,78 +2864,6 @@ The CMU pronunciation was written using ASCII-based ARPAbet (Advanced Research P
 <li>This model was originally included in analysis, but was incompatible with phoneme recognition. It outputs whole words. If these words do not match something found in the CMU dictionary, it becomes very difficult to guess the IPA pronunciation that the model has effectively predicted.</li>
 <li>The use of this model is not recommended for the final product.</li>
 </ul>
-<div id="plot-functions" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)
-/var/folders/wd/cc91rzwn1hv77fmm65dxfgkr0000gn/T/ipykernel_2670/315244067.py:105: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=3)</code></pre>
-</div>
-</div>
 </section>
 </section>
 <section id="overall-comparisons" class="level1">
@@ -3200,7 +3125,7 @@ Figure 6: wav2vec 2.0 models compared (lenient vowels, no noise, all speakers):
 <h3 class="anchored" data-anchor-id="error-types">Error types</h3>
 <ul>
 <li>When comparing the error types made by the different Wav2Vec2 models, the proportion and number of insertion errors increased significantly from the wav2vec2-xlsr-53-espeak (277, 11.07%) to the mrrubino_cont_pre (378, 22.81%) and mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (558, 20.66%) models.</li>
-<li>This may suggest that the mrrubino baseline model may be have somewhat over-confident language model priors, particularly when predicting South African speech where the speech data differs from its training data and acoustic signal may be weaker.</li>
+<li>This may suggest that the mrrubino baseline model may be have somewhat over-confident phoneme model priors, particularly when predicting South African speech where the speech data differs from its training data and acoustic signal may be weaker.</li>
 </ul>
 </section>
 <section id="pre-trained-and-fine-tuned-model-comparison" class="level3">
@@ -3684,11 +3609,11 @@ Table 4: Effect of continued pre-training (CPT) on accuracy and false alarm rat
 <li>Possible explanations for why this is the case include:<br>
 
 <ul>
-<li>Objective mismatch: SSL validation loss decreased slightly (1.2%) as pre-training continued. However this did not lead to improved downstream performance (all models). The SSL Validation loss measures how well the model identifies the correct quantised representations of masked segments in the NCHLT data, while the downstream objective of predicting phonemes in South African speech is very different. An objective mismatch may therefore exist, although the change in SSL validation loss is too minor to draw any conclusions.</li>
-<li>Pre-training data: The NCHLT dataset was used for CPT. This dataset (approximately 56 hours of audio, of which some is held out in this experiment) is significantly smaller than the datasets used to originally pre-train models (60,000 and 56,000 hours of unlabelled data for lv60 and mrrubino respectively). There may also be a domain mismatch between NCHLT and the data used to pre-train the base models. Both these factors may lead to CPT adaptations not being sufficiently robust.</li>
-<li>Random Initialisation: Some components of the SSL architecture, including the quantizer and SSL projection layers are randomly initialised. They therefore had to learn their parameters from scratch. This may have led to them not being able to optimise these parameters using the NCHLT data.</li>
-<li>Unsuitable learning rate and number of training steps: If the SSL learning rate was still too high or too many SSL steps used, even under the gentle setting, then substantial parameter updates which disrupted useful encoder representations may have occurred. Conversely, a too low SSL learning rate or too few SSL steps may also have prevented the newly initialised SSL components from learning effective parameters.</li>
-<li>Catastrophic overtraining/ forgetting: One possible explanation is catastrophic forgetting, which “occurs when neural networks forget previously learned tasks after being trained on new data or undergoing fine-tuning for specific tasks.” (Belcic and Stryker, 2025). Springer et al. (2025) describe catastrophic overtraining as a phenomenon in which modifications to a pre-trained model’s parameters cause it to forget previously acquired capabilities. The extent of forgetting depends partly on the magnitude of the parameter modifications and the model’s sensitivity to further changes. Catastrophic overtraining occurs when the resulting loss of previously learned capabillities outweighs the improvements gained through additional training. The reduction in downstream performance following CPT may be consistent with these possibilities. However, neither occurrence can be established from these results alone, as the original models’ performance was not established before and after CPT. Furthermore, experiments did not establish whether further CPT or fine-tuning steps progressively worsened downstream performance. Therefore, catastrophic overtraining / catastrophic forgetting remain only possible explanations.</li>
+<li><strong>Objective mismatch</strong>: SSL validation loss decreased slightly (1.2%) as pre-training continued. However this did not lead to improved downstream performance (all models). The SSL Validation loss measures how well the model identifies the correct quantised representations of masked segments in the NCHLT data, while the downstream objective of predicting phonemes in South African speech is very different. An objective mismatch may therefore exist, although the change in SSL validation loss is too minor to draw any conclusions.</li>
+<li><strong>Pre-training data</strong>: The NCHLT dataset was used for CPT. This dataset (approximately 56 hours of audio, of which some is held out in this experiment) is significantly smaller than the datasets used to originally pre-train models (60,000 and 56,000 hours of unlabelled data for lv60 and mrrubino respectively). There may also be a domain mismatch between NCHLT and the data used to pre-train the base models. Both these factors may lead to CPT adaptations not being sufficiently robust.</li>
+<li><strong>Random Initialisation</strong>: Some components of the SSL architecture, including the quantizer and SSL projection layers are randomly initialised. They therefore had to learn their parameters from scratch. This may have led to them not being able to optimise these parameters using the NCHLT data.</li>
+<li><strong>Unsuitable learning rate and number of training steps</strong>: If the SSL learning rate was still too high or too many SSL steps used, even under the gentle setting, then substantial parameter updates which disrupted useful encoder representations may have occurred. Conversely, a too low SSL learning rate or too few SSL steps may also have prevented the newly initialised SSL components from learning effective parameters.</li>
+<li><strong>Catastrophic overtraining/ forgetting</strong>: One possible explanation is catastrophic forgetting, which “occurs when neural networks forget previously learned tasks after being trained on new data or undergoing fine-tuning for specific tasks.” (Belcic and Stryker, 2025). Springer et al. (2025) describe catastrophic overtraining as a phenomenon in which modifications to a pre-trained model’s parameters cause it to forget previously acquired capabilities. The extent of forgetting depends partly on the magnitude of the parameter modifications and the model’s sensitivity to further changes. Catastrophic overtraining occurs when the resulting loss of previously learned capabillities outweighs the improvements gained through additional training. The reduction in downstream performance following CPT may be consistent with these possibilities. However, neither occurrence can be established from these results alone, as the original models’ performance was not established before and after CPT. Furthermore, experiments did not establish whether further CPT or fine-tuning steps progressively worsened downstream performance. Therefore, catastrophic overtraining / catastrophic forgetting remain only possible explanations.</li>
 </ul></li>
 </ul>
 </section>
@@ -3807,13 +3732,13 @@ This broader pre-training may have led the mrrubino model to be less sensitive t
 Even without CPT, the lv60 seems to be slower to leave the plateau, so may be more likely to get stuck after being perturbed. When training lv60-base-full, the validation loss was 3.44 after 200 CTC steps, in comparison to mrrubino-base-full’s validation loss of 0.94 after 200 steps.</p></li>
 </ul>
 </section>
-</section>
-<section id="catch-rates" class="level2">
-<h2 class="anchored" data-anchor-id="catch-rates">Catch Rates</h2>
+<section id="catch-rates" class="level3">
+<h3 class="anchored" data-anchor-id="catch-rates">Catch Rates</h3>
 <ul>
 <li>The experimental models training involved using the CMUdict to determine the IPA pronunciation of NCHLT audio.</li>
 <li>However, this may lead to fine-tuned models over-predicting the CMUdict forms of words, corresponding with the decrease in catch rate from the baseline models seen in many of the experimental modes.</li>
 </ul>
+</section>
 </section>
 <section id="impact-of-word-length-on-model-performance" class="level2">
 <h2 class="anchored" data-anchor-id="impact-of-word-length-on-model-performance">Impact of word length on model performance</h2>
@@ -3865,15 +3790,15 @@ Figure 18: Accuracy, precision and catch rate by word length for each model (no
 <p><strong>Key Words</strong>:<br>
 </p>
 <ul>
-<li>Boundary phones: Phones that are adjacent to a gap between syllables</li>
+<li><strong>Boundary phones</strong>: Phones that are adjacent to a gap between syllables</li>
 </ul>
 <p><strong>Key observation:</strong></p>
 <ul>
 <li>The share of truly wrong syllables falls from 58% to 24%, 22% and 15% across 1 to 4 syllables, because each mistake word has about 1 wrong syllable.</li>
 </ul>
-<p><strong>General Investigation</strong>:</p>
+<p><strong>Performance at syllable boundaries</strong>:</p>
 <ul>
-<li>A possible explanation for the model performance (accuracy and precision) worsening with word length was that models may become inaccurate at syllable boundaries.<br>
+<li>A possible hypothesis for this experiment was that models become inaccurate at syllable boundaries.<br>
 </li>
 <li>The Mantel-Haenszel Risk Ratio was calculated, with the denominator as the non-boundary phoneme errors. The ratio was stratified by syllable count, as the amount of syllables may affect the amount and placement of phoneme errors in the words.</li>
 <li>This hypothesis did not hold: five of the six models had a Mantel-Haenszel Risk Ratio (adjusted for syllable count) below one; mrrubino_cont_pre had 1.03 (<a href="#tbl-mh" class="quarto-xref">Table 6</a>).</li>
@@ -3932,7 +3857,7 @@ Table 6: Mantel–Haenszel risk ratio (RR) of a phoneme error near a syllable b
 </figure>
 </div>
 </div>
-<p><strong>Word-length Stratified Result</strong></p>
+<p><strong>Word-length stratified result</strong></p>
 <ul>
 <li>In 2- and 3-syllable words, boundary-adjacent phones have lower error rates than interior phones for most models (ratios 0.65–0.90, except allosaurus-eng at 2 syllables, 1.16).<br>
 </li>
@@ -4123,14 +4048,14 @@ Figure 25: Phoneme recognition errors by model split into substitutions, deleti
 </li>
 <li>“oʊ” represents “oʊ” and “o”<br>
 </li>
-<li>’r’s following vowels but not followed by vowels removed from words, as South African English is a non-rhotic accent</li>
+<li>’r’s following vowels but not followed by vowels removed from words, as South African English is a non-rhotic accent (done in both strict and lenient mode)</li>
 </ul>
-<p>One of the biggest changes was grouping “ə” (the ‘schwa’ sound, as in ‘sofa’) and the “ʌ” sound (‘uh’, as in ‘sun’). This was the most common phoneme error in Strict Mode for most of the models.</p>
+<p>One of the biggest changes was grouping “ə” (the ‘schwa’ sound, as in ‘sofa’) and the “ʌ” sound (‘uh’, as in ‘sun’). This was the most common phoneme error in Strict Mode when pooled across all models.</p>
 <p>However, the specific phoneme errors seen in <a href="#fig-phoneme-errors-strict" class="quarto-xref">Figure 21</a> and <a href="#fig-phoneme-errors-normalised-lenient" class="quarto-xref">Figure 22</a> could also be attributed to accents (hypothesis only):</p>
 <ul>
-<li>æ for ɛ: This substitution is known as TRAP raising (Chevalier, 2016), in which front vowels (e.g. ‘trap’) are raised (to sound more like the ‘e’ in ‘dress’). This is particularly prevalent in “middle class white speakers of South African English, as well as coloured speakers in the Cape.”</li>
-<li>æ for a: This substitution, known as TRAP lowering, is also documented in South Africa, specifically in Capetonians below 30. (Chevalier, 2016)</li>
-<li>t for d: This substitution was seen most frequently in tts_samantha, and tts_karen, the American and Australian synthetic voices. This pronouncing of /d/ or /t/ as a quick voiced alveolar flap is common in American and Australian English. (According to the Wikipedia article, ‘Flapping’)</li>
+<li><strong>æ for ɛ</strong>: This substitution is known as TRAP raising (Chevalier, 2016), in which front vowels (e.g. ‘trap’) are raised (to sound more like the ‘e’ in ‘dress’). This is particularly prevalent in “middle class white speakers of South African English, as well as coloured speakers in the Cape.”</li>
+<li><strong>æ for a</strong>: This substitution, known as TRAP lowering, is also documented in South Africa, specifically in Capetonians below 30. (Chevalier, 2016)</li>
+<li><strong>t for d</strong>: This substitution was seen most frequently in tts_samantha, and tts_daniel, the American and British synthetic voices. This pronouncing of /d/ or /t/ as a quick voiced alveolar flap is common in American and variants of British English. (According to the Wikipedia article, ‘Flapping’)</li>
 </ul>
 </section>
 </section>
@@ -4239,11 +4164,11 @@ Figure 31: Accuracy, precision, catch rate and phoneme error rate for each mode
 <p>According to Langdon Holmes in his article, ‘How Speech Recognition Systems Struggle With Children’s Voices’, children’s speech remains very difficult to transcribe using ASR. For example, in his reference to an evaluation of OpenAI’s Whisper Model in 2022, ‘Under ideal circumstances, where an adult is reading prepared speech without background noise, Whisper achieves an average word error rate (WER) as low as 3 percent. But the same model scores a not-so-great 25 percent WER when transcribing child voices in similar conditions, or a gap of 22 percentage points.’</p>
 <p>This challenge is caused by a variety of factors, including:</p>
 <ul>
-<li>Higher-pitched voices, which may mix with high-pitched background noises<br>
+<li><strong>Higher-pitched voices</strong>, which may mix with high-pitched background noises<br>
 </li>
-<li>Varying speech rates. If children speak rapidly when excited or slowly when concentrating, for example, the predictable rhythms defining adult speech are lost<br>
+<li><strong>Varying speech rates</strong>. If children speak rapidly when excited or slowly when concentrating, for example, the predictable rhythms defining adult speech are lost<br>
 </li>
-<li>High spectral and temporal variability in speech (Gerosa et al., 2007), which may make it difficult to isolate the true form of a child’s speech<br>
+<li><strong>High spectral and temporal variability in speech</strong> (Gerosa et al., 2007), which may make it difficult to isolate the true form of a child’s speech<br>
 </li>
 </ul>
 <p>Apart from the speech being inherently difficult to transcribe, these factors also make noise filtering a greater challenge.</p>
@@ -4818,7 +4743,17 @@ Figure 42: Catch rate by model and dictionary (all speakers, no noise). Axis: s
 </li>
 <li>How to use a proper coffee machine? (Many thanks to Emma, Charl, Tarryn and Cobus for their patience!)</li>
 </ul>
-<p><strong>What I would do differently:</strong> - Spend more time at the beginning on data collection. Ensure that enough data for both training, test and validation is collected. - Read up more on the models being trained. Verify the methods and logic Claude Code proposes to implement, before allowing it to make changes to a file. - Maintain a bibliography throughout the project, to avoid having to reconstruct much of it. - Use Claude Code tokens sparingly.</p>
+<p><strong>What I would do differently:</strong></p>
+<ul>
+<li>Spend more time at the beginning on data collection. Ensure that enough data for both training, test and validation is collected.<br>
+</li>
+<li>Read up more on the models being trained. Verify the methods and logic Claude Code proposes to implement, before allowing it to make changes to a file. (I have learnt the hard way that Claude can make glorious mistakes).<br>
+</li>
+<li>Maintain a bibliography throughout the project, to avoid having to reconstruct much of it.<br>
+</li>
+<li>Use Claude Code tokens sparingly.<br>
+</li>
+</ul>
 </section>
 <section id="recommendations" class="level1">
 <h1>Recommendations</h1>
@@ -4841,10 +4776,10 @@ Available under paid commercial licence through Linguistic Data Consortium (LDC)
 <h3 class="anchored" data-anchor-id="pf-star-childrens-speech-corpus">PF-STAR Children’s speech corpus</h3>
 <p>Multilingual (English, German, Italian and Swedish speakers) which contains 8.1 hours of non-native English speech and 10 hours of native English read children’s speech, and approximately 10 hours of spontaneous and emotional British English children’s speech. (Batliner et al., 2005)</p>
 </section>
-<section id="noise-filtering-model" class="level3">
-<h3 class="anchored" data-anchor-id="noise-filtering-model">Noise-filtering model</h3>
-<p>The above investigation showed that noise is greatly detrimental to model performance. Experimenting with various more advanced noise filters is recommended.</p>
 </section>
+<section id="noise-filtering-model" class="level2">
+<h2 class="anchored" data-anchor-id="noise-filtering-model">Noise-filtering model</h2>
+<p>The above investigation showed that noise is greatly detrimental to model performance. Experimenting with various more advanced noise filters is recommended.</p>
 </section>
 <section id="proper-cpt" class="level2">
 <h2 class="anchored" data-anchor-id="proper-cpt">Proper CPT</h2>
