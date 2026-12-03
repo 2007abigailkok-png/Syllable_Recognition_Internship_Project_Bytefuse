@@ -2,9 +2,12 @@
 
 Cached transcriptions only (results/transcriptions/, clean recordings). Re-uses
 boundary_errors.analyse() for the alignment, so substitutions, deletions and
-insertions come from the same aligner that src.checker.check() uses. The
-population and dictionary match error_by_length.py: clean recordings, "both"
-dictionary (CMU or Lwazi accepted).
+insertions come from the same aligner as src.checker.phoneme_errors(). The reference is
+the sounds the speaker was PLANNED to say (the recording plan for mistake recordings, the
+closest accepted pronunciation for correct ones), so a deliberate mistake that the model
+reports faithfully is not an error. The population and dictionary match
+error_by_length.py: clean recordings, "both" dictionary (CMU or Lwazi accepted).
+Word length is the target word's syllable count.
 
 Position classes (from error_position.position): beginning, within, end, single.
 Word length: 1, 2, 3, 4+ syllables.
@@ -29,8 +32,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from src.boundary_errors import CACHE_DIR, analyse
+from src.checker import phoneme_errors
 from src.error_position import position
-from src.labels import read_labels
+from src.labels import read_labels, said_ipa_by_plan_id
 
 OUT_PATH = Path("results/phoneme_position_by_length.csv")
 POSITIONS = ["beginning", "within", "end", "single"]
@@ -60,7 +64,7 @@ def main() -> None:
             if label is None:
                 skipped[model] += 1
                 continue
-            res = analyse(label["word"], r["heard"], DICTIONARY, strict=False)
+            res = analyse(label, r["heard"], DICTIONARY, strict=False)
             if res is None:
                 skipped[model] += 1
                 continue
@@ -92,15 +96,20 @@ def main() -> None:
             totals[model]["del"] += sum(1 for v in res["phone_err"].values() if v == "del")
             totals[model]["ins"] += sum(res["gap_ins"].values())
 
-    # Validation against the checks files (same population): totals should agree.
+    # Validation against the checks files (same population): totals should agree. The checks files'
+    # own substitutions/deletions/insertions columns are against the CORRECT word, so the planned-sounds
+    # counts are recomputed here from each file's heard sounds with src.checker.phoneme_errors().
+    planned_ipa = said_ipa_by_plan_id()
     checks_totals = {}
     for path in sorted(Path("results").glob("checks_*_all_both.csv")):
         model = path.stem.removeprefix("checks_").removesuffix("_all_both")
         t = Counter()
         for r in csv.DictReader(path.open(encoding="utf-8")):
-            t["sub"] += int(r["substitutions"])
-            t["del"] += int(r["deletions"])
-            t["ins"] += int(r["insertions"])
+            p = phoneme_errors(r["word"], r["kind"], planned_ipa.get(r["plan_id"], ""), r["heard_raw"].split(),
+                               strict=False, dictionary=DICTIONARY)
+            t["sub"] += p.substitutions
+            t["del"] += p.deletions
+            t["ins"] += p.insertions
             t["recordings"] += 1
         checks_totals[model] = t
 

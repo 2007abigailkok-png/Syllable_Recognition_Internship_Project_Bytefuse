@@ -1,10 +1,15 @@
 """Do phoneme errors cluster near syllable boundaries?
 
 Analyses the CACHED transcriptions in results/transcriptions/ only (no audio is run).
-For each recording, the closest accepted reference pronunciation (chosen by
-src.checker.check) is re-aligned with the heard phonemes using the checker's own
-cleaning and aligner. Every reference phone is tagged with its distance, in phones,
-from the nearest internal syllable boundary (0 = the phone touches a boundary).
+For each recording, the heard phonemes are aligned, using the checker's own cleaning and
+aligner, with the sounds the speaker was PLANNED to say (src.checker.phoneme_errors): the
+deliberately wrong sounds of the recording plan for mistake recordings, and the closest
+accepted pronunciation (chosen by src.checker.check) for correct recordings. So an "error"
+is a mistake by the MODEL: a deliberate mistake that the model reports faithfully is not one.
+Every reference phone is tagged with its distance, in phones, from the nearest internal
+syllable boundary of the planned sounds (0 = the phone touches a boundary). A planned
+weak-syllable deletion has one syllable fewer than the word, so it has one boundary fewer.
+Word length (the syllable count used for grouping and strata) is still the target word's.
 
 Results are reported SEPARATELY for each model and recording condition (never pooled).
 
@@ -29,7 +34,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.checker import GROUP_OF, align, check, clean_symbol, drop_coda_r
+from src.checker import GROUP_OF, check, clean_symbol, drop_coda_r, phoneme_errors
 from src.labels import read_labels
 
 CACHE_DIR = Path("results/transcriptions")   # same folder src.evaluate caches into
@@ -75,19 +80,19 @@ def phone_distance(i: int, boundaries: list[int]) -> int:
 # Per-recording analysis
 # =====================================================================
 
-def analyse(word: str, heard: str, dictionary: str, strict: bool) -> dict | None:
-    """Align one recording with the reference that check() picked; return its error table."""
+def analyse(label: dict, heard: str, dictionary: str, strict: bool) -> dict | None:
+    """Align one recording with the sounds the speaker was planned to say; return its error table.
+    `label` is the recording's row of labels.csv (word, kind, said_ipa)."""
     try:
-        c = check(word, heard.split(), strict=strict, dictionary=dictionary)
+        c = check(label["word"], heard.split(), strict=strict, dictionary=dictionary)
     except KeyError:
         return None                                   # word missing from the dictionary
-    # Use the exact pronunciation mapping retained by check().
-    expected = c.expected
-    syl_of = c.expected_syllables
-
-    form = (lambda s: s) if strict else (lambda s: GROUP_OF.get(s, s))
-    heard_c = clean_heard(heard.split())
-    steps = align([form(s) for s in expected], [form(s) for s in heard_c])
+    # Planned sounds: said_ipa for mistake recordings, check()'s closest pronunciation for correct ones.
+    p = phoneme_errors(label["word"], label["kind"], label["said_ipa"], heard.split(),
+                       strict=strict, dictionary=dictionary, checked=c)
+    expected = p.reference
+    syl_of = p.reference_syllables
+    steps = p.steps
 
     phone_err: dict[int, str] = {}        # reference index -> "sub" or "del"
     gap_ins: Counter = Counter()          # gap index (before reference phone g) -> insertions
@@ -108,7 +113,8 @@ def analyse(word: str, heard: str, dictionary: str, strict: bool) -> dict | None
         "boundaries": boundaries_of(syl_of),
         "phone_err": phone_err,
         "gap_ins": gap_ins,
-        "consistent": n_errors == len(c.differences),   # agrees with check()'s own count
+        # For correct recordings the reference is check()'s own, so the count must agree with it
+        "consistent": n_errors == len(c.differences) if label["kind"] == "correct" else True,
     }
 
 
@@ -292,7 +298,7 @@ def main() -> None:
             if label is None:
                 n_skipped += 1
                 continue
-            res = analyse(label["word"], r["heard"], args.dictionary, args.strict)
+            res = analyse(label, r["heard"], args.dictionary, args.strict)
             if res is None:
                 n_skipped += 1
                 continue

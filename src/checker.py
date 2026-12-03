@@ -358,6 +358,109 @@ def check(word: str, heard_tokens: list[str], strict: bool = False,
     return best
 
 
+# =====================================================================
+# 5. PHONEME ERROR RATE (how well the MODEL transcribed what was SAID)
+# =====================================================================
+#
+# check() above compares the heard sounds with the CORRECT word. That is right for finding
+# wrong syllables, but it is the wrong yardstick for the phoneme error rate (PER): when a
+# speaker makes a mistake on purpose, a perfect model reports the mistake, and check()
+# counts it as a difference. PER therefore measures against the sounds the speaker was
+# MEANT to say (the recording plan, `said_ipa`):
+#   - mistake recordings: the planned (deliberately wrong) sounds
+#   - correct recordings: the closest accepted pronunciation of the word (as in check())
+# A perfect model (see `evaluate --oracle`) then scores a PER of exactly 0.
+
+@dataclass
+class PhonemeErrors:
+    reference: list[str]     # cleaned sounds the speaker was meant to say
+    heard: list[str]         # cleaned heard sounds
+    steps: list              # alignment steps, as returned by align()
+    reference_syllables: list[int] = field(default_factory=list)  # syllable (1 = first) of each reference sound
+
+    def _count(self, kind: str) -> int:
+        return sum(s[0] == kind for s in self.steps)
+
+    @property
+    def phonemes(self) -> int:
+        return len(self.reference)
+
+    @property
+    def substitutions(self) -> int:
+        return self._count("sub")
+
+    @property
+    def deletions(self) -> int:
+        return self._count("del")
+
+    @property
+    def insertions(self) -> int:
+        return self._count("ins")
+
+    @property
+    def errors(self) -> int:
+        return self.substitutions + self.deletions + self.insertions
+
+    @property
+    def changes(self) -> list[str]:
+        """Every difference as 'planned→heard' ('t→k'), 'planned→∅' (left out) or '∅→heard' (extra sound)."""
+        out = []
+        for kind, i, j in self.steps:
+            if kind == "sub":
+                out.append(f"{self.reference[i]}→{self.heard[j]}")
+            elif kind == "del":
+                out.append(f"{self.reference[i]}→∅")
+            elif kind == "ins":
+                out.append(f"∅→{self.heard[j]}")
+        return out
+
+
+def clean_sounds(tokens: list[str]) -> list[str]:
+    """Clean a list of sounds exactly as _compare() does (symbol cleaning, then silent coda 'r')."""
+    raw = [c for tok in tokens for c in clean_symbol(tok)]
+    return [raw[i] for i in drop_coda_r(raw)]
+
+
+def planned_sounds_with_syllables(said_ipa: str) -> tuple[list[str], list[int]]:
+    """The cleaned sounds of a recording plan's `said_ipa` and the syllable (1 = first) each belongs to.
+    Syllables are separated by '|' in the plan, so a planned weak-syllable deletion has one syllable fewer
+    than the word. Cleaned exactly as _compare() cleans the expected sounds."""
+    raw, syl_of = [], []
+    for k, syl in enumerate(said_ipa.split("|"), start=1):
+        for tok in syl.split():
+            for c in clean_symbol(tok):
+                raw.append(c)
+                syl_of.append(k)
+    keep = drop_coda_r(raw)
+    return [raw[i] for i in keep], [syl_of[i] for i in keep]
+
+
+def planned_sounds(said_ipa: str) -> list[str]:
+    """The cleaned sounds of a recording plan's `said_ipa` (syllables are separated by '|')."""
+    return planned_sounds_with_syllables(said_ipa)[0]
+
+
+def phoneme_errors(word: str, kind: str, said_ipa: str, heard_tokens: list[str], strict: bool = False,
+                   dictionary: str = "both", checked: CheckResult | None = None) -> PhonemeErrors:
+    """Substitutions, deletions and insertions of the heard sounds against the PLANNED sounds.
+
+    kind == "mistake": the reference is `said_ipa`, the deliberately wrong sounds the speaker was asked to say.
+    anything else ("correct"): the reference is the closest accepted pronunciation of `word`; pass the
+    result of check() as `checked` to avoid running it twice.
+    """
+    if kind == "mistake":
+        if not said_ipa.strip():
+            raise ValueError(f"mistake recording of {word!r} has no planned sounds (said_ipa)")
+        reference, reference_syllables = planned_sounds_with_syllables(said_ipa)
+    else:
+        best = checked or check(word, heard_tokens, strict=strict, dictionary=dictionary)
+        reference, reference_syllables = best.expected, best.expected_syllables
+    heard = clean_sounds(heard_tokens)
+    form = (lambda s: s) if strict else (lambda s: GROUP_OF.get(s, s))
+    steps = align([form(s) for s in reference], [form(s) for s in heard])
+    return PhonemeErrors(reference=reference, heard=heard, steps=steps, reference_syllables=reference_syllables)
+
+
 def main() -> None:
     print("CLEANING RULES (applied to both sides)")
     print("  remove: tone digits (a5→a), length ː, aspiration ʰ, glottal stop ʔ")

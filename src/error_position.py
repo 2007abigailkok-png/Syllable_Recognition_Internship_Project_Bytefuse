@@ -1,7 +1,10 @@
 """Where do phoneme errors fall within a syllable: beginning, middle or end?
 
 Reuses boundary_errors.analyse (same cached transcriptions, same checker alignment) and
-its syllable boundaries. Each reference phone is classed by its position in its syllable:
+its syllable boundaries. The reference is the sounds the speaker was PLANNED to say (the
+recording plan for mistake recordings, the closest accepted pronunciation for correct ones),
+so the errors counted are the model's, not the speaker's deliberate mistakes.
+Each reference phone is classed by its position in its syllable:
     beginning  first phone of a multi-phone syllable
     end        last phone of a multi-phone syllable
     within     neither first nor last
@@ -55,7 +58,7 @@ def main() -> None:
             label = labels.get(r["file"])
             if label is None:
                 continue
-            res = analyse(label["word"], r["heard"], "cmu", strict=False)
+            res = analyse(label, r["heard"], "cmu", strict=False)
             if res is None:
                 continue
             n, bounds = res["n_phones"], res["boundaries"]

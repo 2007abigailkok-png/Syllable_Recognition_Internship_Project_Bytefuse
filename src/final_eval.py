@@ -176,8 +176,8 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def per_bootstrap(results: list[dict]) -> tuple[float, float]:
     """95% interval for the phoneme error rate, resampling recordings."""
     rng = random.Random(BOOTSTRAP_SEED)
-    errors = [int(r["substitutions"]) + int(r["deletions"]) + int(r["insertions"]) for r in results]
-    phonemes = [int(r["phonemes"]) for r in results]
+    errors = [int(r["per_substitutions"]) + int(r["per_deletions"]) + int(r["per_insertions"]) for r in results]
+    phonemes = [int(r["per_phonemes"]) for r in results]
     values = []
     for _ in range(BOOTSTRAP_SAMPLES):
         idx = [rng.randrange(len(results)) for _ in results]
@@ -194,11 +194,14 @@ def group_scores(results: list[dict]) -> dict:
     return {
         "recordings": len(results), "syllables": syllables, "flagged_syllables": flagged,
         "false_alarm_rate": s["false_alarm_rate"], "phoneme_error_rate": s["phoneme_error_rate"],
-        "phonemes": sum(int(r["phonemes"]) for r in results),
-        "phoneme_errors": sum(int(r["substitutions"]) + int(r["deletions"]) + int(r["insertions"]) for r in results),
-        "substitutions": sum(int(r["substitutions"]) for r in results),
-        "deletions": sum(int(r["deletions"]) for r in results),
-        "insertions": sum(int(r["insertions"]) for r in results),
+        # PER counts are against the planned sounds (the per_* columns). Every recording in this set is
+        # correct, so these equal the older counts against the correct word.
+        "phonemes": sum(int(r["per_phonemes"]) for r in results),
+        "phoneme_errors": sum(int(r["per_substitutions"]) + int(r["per_deletions"]) + int(r["per_insertions"])
+                              for r in results),
+        "substitutions": sum(int(r["per_substitutions"]) for r in results),
+        "deletions": sum(int(r["per_deletions"]) for r in results),
+        "insertions": sum(int(r["per_insertions"]) for r in results),
         "words_passed_with_no_flags": sum(not r["pred_wrong_syllables"] for r in results) / len(results),
     }
 

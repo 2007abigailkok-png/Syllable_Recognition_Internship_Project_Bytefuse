@@ -25,6 +25,13 @@ def read_labels() -> list[dict]:
     return list(csv.DictReader(LABELS_PATH.open(encoding="utf-8")))
 
 
+def said_ipa_by_plan_id() -> dict[str, str]:
+    """plan_id -> the sounds the speaker was planned to say (said_ipa).
+    Every recording of one plan item has the same plan, so results files (which keep plan_id
+    but not said_ipa) can look their planned sounds up here."""
+    return {r["plan_id"]: r["said_ipa"] for r in read_labels()}
+
+
 def append_label(plan_item: dict, *, source: str, speaker: str, file: Path, take: int) -> None:
     """Add one row to labels.csv, writing the header first if the file is new.
 

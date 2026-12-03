@@ -1,8 +1,11 @@
 """Word-edge vs internal-syllable-boundary phoneme errors, by model and word length.
 
 Re-uses the cached alignments (boundary_errors.analyse) on clean recordings with the
-"both" dictionary, as in error_by_length.py and phoneme_position_by_length.py. No
-models are run and no existing files are modified.
+CMU dictionary (the default of evaluate.py, boundary_errors.py and the report). No
+models are run and no existing files are modified. The reference is the sounds the speaker
+was PLANNED to say (the recording plan for mistake recordings, the closest accepted
+pronunciation for correct ones), so a deliberate mistake that the model reports faithfully
+is not an error. Word length is still the target word's syllable count.
 
 Phone categories (mutually exclusive, so every reference phone is counted once):
     word_initial          phone 0
@@ -36,7 +39,7 @@ from src.boundary_errors import CACHE_DIR, analyse
 from src.labels import read_labels
 
 OUT_PATH = Path("results/phoneme_position_refined.csv")
-DICTIONARY = "both"
+DICTIONARY = "cmu"
 MAX_LEN = 4
 PHONE_CATS = ["word_initial", "after_boundary", "before_boundary",
               "flanked_by_boundaries", "word_final", "interior"]
@@ -92,7 +95,7 @@ def main() -> None:
             label = labels.get(r["file"])
             if label is None:
                 continue
-            res = analyse(label["word"], r["heard"], DICTIONARY, strict=False)
+            res = analyse(label, r["heard"], DICTIONARY, strict=False)
             if res is None:
                 continue
             n, bounds, L = res["n_phones"], res["boundaries"], length_label(res["n_syl"])

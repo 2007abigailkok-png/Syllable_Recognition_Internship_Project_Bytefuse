@@ -1,0 +1,438 @@
+---
+title: "Phoneme Confidence: Child Pronunciation, Model Recognition and Confidence"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+jupyter: python3
+execute:
+  echo: false
+---
+
+```{python}
+#| label: setup
+from collections import defaultdict
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from IPython.display import Markdown, display
+
+R = "../results/"
+ph = pd.read_csv(R + "confidence_phonemes.csv", dtype={"case": str}, keep_default_na=False)
+deleted = pd.read_csv(R + "confidence_deleted.csv")
+summary = pd.read_csv(R + "confidence_cases_summary.csv").set_index("group")
+thr = pd.read_csv(R + "confidence_cases_thresholds.csv")
+auc = pd.read_csv(R + "confidence_cases_auroc.csv")
+other = defaultdict(int, pd.read_csv(R + "confidence_cases_other.csv").set_index("item")["n"].to_dict())   # missing item = 0
+four = ph[ph.case.isin(["1", "2", "3", "4"])].copy()
+four["case"] = four.case.astype(int)
+THRESHOLDS = sorted(thr.threshold.unique())
+
+def md_table(header, rows):
+    """Small markdown-table helper (no tabulate dependency)."""
+    lines = ["| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
+    lines += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    display(Markdown("\n".join(lines)))
+
+def ci(row, unit, fmt="{:.3f}"):
+    return f"[{fmt.format(row[f'mean_ci_{unit}_lo'])}, {fmt.format(row[f'mean_ci_{unit}_hi'])}]"
+
+# Colours: slots 1 and 2 of the reference categorical palette (blue, orange), light surface.
+BLUE, ORANGE = "#2a78d6", "#eb6834"
+INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
+CASE_COLOUR = {1: BLUE, 2: ORANGE, 3: BLUE, 4: ORANGE}   # colour = was the MODEL right?
+CASE_NAME = {1: "Case 1", 2: "Case 2", 3: "Case 3", 4: "Case 4"}
+```
+
+# Summary
+
+The recogniser reports a confidence (the model's own softmax probability, averaged over the frames of each phoneme) for every phoneme it hears. This report asks what that number can and cannot tell the pronunciation game. Two different questions are easy to mix up:
+
+1. **Did the model recognise the phoneme correctly?** (model correctness)
+2. **Did the speaker pronounce the target correctly?** (child correctness)
+
+Every heard phoneme is classified on both at once, giving four cases (@tbl-cases). The analysis uses `exp-hlr2e-3-lv60-base-full` on all 1,506 labelled recordings (33 speakers, 7,715 heard phonemes), without retraining.
+
+```{python}
+s = summary
+display(Markdown(f"""
+**Main findings**
+
+- **Confidence tracks model recognition.** Phonemes the model recognised correctly (cases 1 and 3) have a mean confidence of {s.loc['model right (1+3)','mean']:.2f}, against {s.loc['model wrong (2+4)','mean']:.2f} for mis-recognised ones (cases 2 and 4); AUROC {auc.auroc[0]:.2f} (clip-bootstrap 95% CI {auc.ci_clip_lo[0]:.2f}–{auc.ci_clip_hi[0]:.2f}). Low confidence is a useful "the model may have misheard" signal, but it is far from decisive: at a 0.80 threshold only about half of the mis-recognised phonemes are flagged.
+- **Confidence barely tracks whether the speaker was right.** Mean confidence is {s.loc['child correct (1+2)','mean']:.2f} for correctly pronounced phonemes and {s.loc['child wrong (3+4)','mean']:.2f} for mispronounced ones; AUROC {auc.auroc[1]:.2f} (CI {auc.ci_clip_lo[1]:.2f}–{auc.ci_clip_hi[1]:.2f}). When the model recognises a real mistake, it does so with high confidence (case 3: mean {s.loc['case 3','mean']:.2f}).
+- **So confidence should not be used on its own to decide that a child made a mistake.** It is better used to qualify a mismatch against the target: a low-confidence mismatch is more likely to be a recognition error (@sec-game).
+- **Important limitation:** `said_ipa` is the pronunciation the speaker was *instructed* to produce, not a verified transcription of what they said, and all speakers are adults (@sec-said). "Model wrong" therefore also contains speakers who did not say what was planned, and accent variation.
+"""))
+```
+
+# Method
+
+## The four cases {#sec-cases}
+
+| Case | Child pronunciation | Model recognition | Meaning |
+|---|---|---|---|
+| 1 | Correct | Correct | Right sound, recognised as such |
+| 2 | Correct | Wrong | A correct sound the model heard as something else (a false-alarm risk for the game) |
+| 3 | Wrong | Correct | A real mistake the model heard correctly |
+| 4 | Wrong | Wrong | A mistake the model also mis-heard |
+
+: The four cases. Unit of analysis: each phoneme the model predicted. {#tbl-cases}
+
+Labels are derived by chaining two alignments, both using the project's own checker (`src/checker.py`: symbol cleaning and edit-distance alignment, lenient about vowels that differ only by accent):
+
+- **Child correct?** `said_ipa` is aligned to the accepted target pronunciation (CMU or Lwazi). The target is the accepted pronunciation closest to `said_ipa`, **not** to the model's output, so a model error can never change what counts as a child error. A said phoneme is child-correct if it matches its target phoneme.
+- **Model correct?** The heard phonemes are aligned to `said_ipa`. A heard phoneme is model-correct if it matches its aligned said phoneme.
+- A heard phoneme gets its child label through its aligned said phoneme.
+
+Three kinds of phoneme cannot be placed in a case and are reported separately (@sec-excluded):
+
+- **Insertions:** a heard phoneme with no said partner. The model is wrong, but child correctness is undefined.
+- **Deleted phonemes:** a said phoneme with no heard partner. It has no confidence score.
+- **Phonemes the child omitted:** target phonemes missing from `said_ipa` never become a predicted phoneme, so confidence can never flag them.
+
+Confidence is the mean softmax probability over the frames where the phoneme was the model's top choice (see `src/confidence.py`). It is not a calibrated probability of being correct.
+
+## What `said_ipa` is, and is not {#sec-said}
+
+`said_ipa` was written by hand in the recording plan (`MISTAKES` in `src/recording_plan.py`) and shown to the speaker as "Sounds to say". For correct recordings it is simply the dictionary pronunciation, and for NCHLT clips it is the dictionary pronunciation of the prompted word. Nothing was transcribed from the audio. The only check was a by-ear spot check of 45 text-to-speech clips (all judged correct); no human or NCHLT recording was verified. Consequences:
+
+- A speaker who did not follow the instruction, or whose accent differs from the dictionary, produces a **wrong `said_ipa`**. If the model hears what was really said, this appears as "model wrong".
+- Case 2 and case 4 therefore mean "the model disagrees with the *intended* pronunciation", which is a mixture of recognition errors, speaker deviations and accent variation. The number of genuine recognition errors is smaller than these counts suggest, by an amount we cannot measure without human transcription.
+- All speakers are adults (including four text-to-speech voices), not children.
+
+## Uncertainty
+
+Phonemes from the same recording, and recordings from the same speaker, are not independent, so no interval treats phonemes as independent observations. Intervals are percentile 95% intervals from 1,000 bootstrap resamples of **whole clips**, and, more conservatively, of **whole speakers** (clips from one speaker share voice, accent and microphone). With only 33 speakers, the speaker-level interval is the more honest one.
+
+# Results
+
+## Confidence in each case
+
+```{python}
+#| label: tbl-case-summary
+#| tbl-cap: "Confidence by case. Intervals are 95% bootstrap intervals for the mean."
+labels = {"case 1": ("1", "Correct", "Correct"), "case 2": ("2", "Correct", "Wrong"),
+          "case 3": ("3", "Wrong", "Correct"), "case 4": ("4", "Wrong", "Wrong")}
+rows = []
+for g, row in summary.iterrows():
+    name = labels[g][0] if g in labels else g
+    child, model = labels[g][1:] if g in labels else ("", "")
+    rows.append([f"**{name}**" if g in labels else name, child, model, f"{int(row.n):,}",
+                 f"{row['mean']:.3f}", f"{row['median']:.3f}", f"{row['sd']:.3f}",
+                 ci(row, "clip"), ci(row, "speaker")])
+md_table(["Case / group", "Child", "Model", "n", "Mean", "Median", "SD", "95% CI (clips)", "95% CI (speakers)"], rows)
+```
+
+```{python}
+#| label: fig-distributions
+#| fig-cap: "Confidence distributions for the four cases. Colour shows whether the model was right; position shows whether the child was right. Boxes: median and interquartile range, whiskers 5th–95th percentile; diamonds: mean; dots: individual phonemes."
+#| fig-alt: "Box plots of phoneme confidence for four cases. Phonemes the model recognised correctly (blue, cases 1 and 3) are concentrated near 1.0; mis-recognised phonemes (orange, cases 2 and 4) are spread much lower. Within each colour the child-correct and child-wrong cases look alike."
+rng = np.random.default_rng(0)
+pos = {1: 1.0, 2: 2.0, 3: 3.6, 4: 4.6}
+fig, ax = plt.subplots(figsize=(8.6, 4.8), facecolor=SURFACE)
+ax.set_facecolor(SURFACE)
+for c in (1, 2, 3, 4):
+    v = four.loc[four.case == c, "confidence"].to_numpy()
+    ax.scatter(pos[c] + rng.uniform(-0.28, 0.28, len(v)), v, s=6, color=CASE_COLOUR[c], alpha=0.10, linewidths=0, zorder=1)
+    bp = ax.boxplot(v, positions=[pos[c]], widths=0.34, whis=(5, 95), showfliers=False, patch_artist=True, zorder=3,
+                    medianprops=dict(color=INK, linewidth=2), whiskerprops=dict(color=INK2, linewidth=1.2),
+                    capprops=dict(color=INK2, linewidth=1.2), boxprops=dict(edgecolor=INK2, linewidth=1.2))
+    bp["boxes"][0].set_facecolor(CASE_COLOUR[c]); bp["boxes"][0].set_alpha(0.55)
+    ax.scatter([pos[c]], [v.mean()], marker="D", s=46, color=SURFACE, edgecolor=INK, linewidths=1.5, zorder=4)
+    ax.text(pos[c], 1.045, f"n = {len(v):,}\nmean {v.mean():.2f}", ha="center", va="bottom", fontsize=9, color=INK)
+ax.set_xticks(list(pos.values()))
+ax.set_xticklabels(["Case 1\nmodel right", "Case 2\nmodel wrong", "Case 3\nmodel right", "Case 4\nmodel wrong"], color=INK2)
+for x0, x1, label in ((0.55, 2.45, "Child pronounced correctly"), (3.15, 5.05, "Child pronounced wrongly")):
+    ax.plot([x0, x1], [-0.215, -0.215], transform=ax.get_xaxis_transform(), color=INK2, lw=1, clip_on=False)
+    ax.text((x0 + x1) / 2, -0.245, label, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=10, color=INK, fontweight="bold")
+ax.set_ylim(0, 1.0); ax.set_xlim(0.5, 5.1)
+ax.set_ylabel("Phoneme confidence (mean softmax probability)", color=INK2)
+ax.yaxis.grid(True, color=GRID, linewidth=0.8); ax.set_axisbelow(True)
+for side in ("top", "right", "left"):
+    ax.spines[side].set_visible(False)
+ax.spines["bottom"].set_color(GRID); ax.tick_params(colors=INK2, length=0)
+ax.legend(handles=[plt.Line2D([], [], marker="s", ls="", color=BLUE, markersize=9, label="Model right"),
+                   plt.Line2D([], [], marker="s", ls="", color=ORANGE, markersize=9, label="Model wrong")],
+          loc="lower center", ncol=2, frameon=False, labelcolor=INK2, bbox_to_anchor=(0.5, -0.46))
+fig.subplots_adjust(bottom=0.34, top=0.86)
+plt.show()
+```
+
+Confidence is concentrated near 1 for phonemes the model got right and spread much lower for those it got wrong, whatever the child did. Cases 1 and 3 (blue) look alike, as do cases 2 and 4 (orange). Cases 3 and 4 are small (@tbl-case-summary), so their intervals are wide.
+
+## Low-confidence flags {#sec-thresholds}
+
+A phoneme is "flagged" when its confidence is below the threshold.
+
+```{python}
+#| label: tbl-flagged
+#| tbl-cap: "Percentage of phonemes flagged as low confidence, by case. 95% clip-bootstrap interval in brackets (speaker-bootstrap intervals are in results/confidence_cases_thresholds.csv)."
+rows = []
+for g in ["case 1", "case 2", "case 3", "case 4", "model right (1+3)", "model wrong (2+4)", "child correct (1+2)", "child wrong (3+4)"]:
+    t = thr[thr.group == g].sort_values("threshold")
+    rows.append([f"**{g}**" if g.startswith("case") else g, f"{int(t.n.iloc[0]):,}"] +
+                [f"{r.pct_flagged:.1f}% [{r.ci_clip_lo:.0f}, {r.ci_clip_hi:.0f}]" for r in t.itertuples()])
+md_table(["Group", "n"] + [f"< {x:.2f}" for x in THRESHOLDS], rows)
+```
+
+```{python}
+#| label: fig-thresholds
+#| fig-cap: "Share of each case flagged as low confidence as the threshold rises. Colour: model right (blue) or wrong (orange); line style: child correct (solid) or wrong (dashed). Shaded bands: 95% clip-bootstrap intervals."
+#| fig-alt: "Line chart of the percentage of phonemes below each confidence threshold. The two orange lines (model wrong, cases 2 and 4) rise much faster than the two blue lines (model right, cases 1 and 3). Solid and dashed lines of the same colour are close together."
+style = {1: "-", 2: "-", 3: "--", 4: "--"}
+nudge = {1: -2.0, 2: -3.2, 3: 2.2, 4: 3.2}
+fig, ax = plt.subplots(figsize=(8.6, 4.4), facecolor=SURFACE)
+ax.set_facecolor(SURFACE)
+for c in (1, 2, 3, 4):
+    t = thr[thr.group == f"case {c}"].sort_values("threshold")
+    ax.fill_between(t.threshold, t.ci_clip_lo, t.ci_clip_hi, color=CASE_COLOUR[c], alpha=0.13, linewidth=0)
+    ax.plot(t.threshold, t.pct_flagged, style[c], color=CASE_COLOUR[c], linewidth=2, marker="o", markersize=7,
+            markeredgecolor=SURFACE, markeredgewidth=1.5)
+    last = t.iloc[-1]
+    child, model = ("child correct", "model right") if c == 1 else ("child correct", "model wrong") if c == 2 else \
+                   ("child wrong", "model right") if c == 3 else ("child wrong", "model wrong")
+    ax.text(0.958, last.pct_flagged + nudge[c], f"Case {c}: {child}, {model}", color=INK, fontsize=9, va="center")
+ax.set_xticks(THRESHOLDS); ax.set_xticklabels([f"{x:.2f}" for x in THRESHOLDS], color=INK2)
+ax.set_xlim(0.48, 1.22); ax.set_ylim(0, 100)
+ax.set_xlabel("Flag phonemes with confidence below…", color=INK2)
+ax.set_ylabel("% of the case flagged", color=INK2)
+ax.yaxis.grid(True, color=GRID, linewidth=0.8); ax.set_axisbelow(True)
+for side in ("top", "right", "left"):
+    ax.spines[side].set_visible(False)
+ax.spines["bottom"].set_color(GRID); ax.tick_params(colors=INK2, length=0)
+ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2, label="Model right"), plt.Line2D([], [], color=ORANGE, lw=2, label="Model wrong"),
+                   plt.Line2D([], [], color=INK2, lw=2, ls="-", label="Child correct"), plt.Line2D([], [], color=INK2, lw=2, ls="--", label="Child wrong")],
+          loc="upper left", frameon=False, labelcolor=INK2, ncol=2, fontsize=9)
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+#| label: tbl-reliability
+#| tbl-cap: "If every phoneme below the threshold were flagged: how often is a flagged phoneme really a recognition error (precision), and how often is an unflagged one really recognised correctly? Point estimates, no intervals; both depend on the base rate of model errors (see the note below)."
+base = (four.case.isin([1, 3])).mean()
+rows = []
+for th in THRESHOLDS:
+    flagged = four.confidence < th
+    rows.append([f"< {th:.2f}", f"{flagged.mean():.1%}",
+                 f"{(~four.loc[flagged, 'case'].isin([1, 3])).mean():.1%}" if flagged.any() else "–",
+                 f"{four.loc[~flagged, 'case'].isin([1, 3]).mean():.1%}"])
+md_table(["Threshold", "Share of phonemes flagged", "Flagged that are model errors (cases 2+4)", "Unflagged that are model-correct (cases 1+3)"], rows)
+display(Markdown(f"*Base rate: {base:.1%} of the {len(four):,} phonemes in the four cases are model-correct, so even a very high reliability among unflagged phonemes is only a modest improvement over not using confidence at all.*"))
+```
+
+What the thresholds show:
+
+- **Does low confidence identify model recognition errors (cases 2 and 4)?** To a degree. At < 0.80, roughly half of cases 2 and 4 are flagged (case 2: 47.6%, case 4: 40.8%), against about 11–14% of the correctly recognised cases 1 and 3. At < 0.50 the flags are very clean (about 1.5% of right versus 12–14% of wrong) but catch few errors.
+- **Is high confidence associated with reliable recognition (cases 1 and 3)?** Yes, moderately. Most correctly recognised phonemes sit above 0.90, but many mis-recognised phonemes do too: 37.8% of case 2 and 36.7% of case 4 are at 0.90 or above, so a high-confidence phoneme can still be wrong.
+- **Can confidence separate child mistakes from correct pronunciation (cases 3 and 4 versus 1 and 2)?** Only weakly. Child-wrong phonemes are flagged slightly more often than child-correct ones (21.2% against 16.0% at < 0.80), and almost all of that gap comes from case 4. Within the model-correct phonemes, a real mistake (case 3) is flagged only a little more often than a correct sound (case 1: 13.7% against 10.9% at < 0.80).
+
+## How well does confidence separate the groups?
+
+AUROC is the probability that a randomly chosen phoneme from the first group has higher confidence than one from the second; 0.5 means confidence carries no information.
+
+```{python}
+#| label: tbl-auroc
+#| tbl-cap: "AUROC for several comparisons, with 95% bootstrap intervals (clips and speakers)."
+rows = [[r.question, f"{int(r.n):,}", f"**{r.auroc:.3f}**", f"[{r.ci_clip_lo:.3f}, {r.ci_clip_hi:.3f}]", f"[{r.ci_speaker_lo:.3f}, {r.ci_speaker_hi:.3f}]"]
+        for r in auc.itertuples()]
+md_table(["Comparison", "n", "AUROC", "95% CI (clips)", "95% CI (speakers)"], rows)
+```
+
+Confidence separates model-right from model-wrong phonemes fairly well (AUROC about 0.79, and about 0.79 within child-correct phonemes alone). It separates child-correct from child-wrong phonemes poorly (about 0.56), and not detectably better than chance among phonemes the model recognised correctly (case 1 against case 3, about 0.53). Confidence also separates case 3 from case 4 (about 0.76), but those groups are small.
+
+## Phonemes outside the four cases {#sec-excluded}
+
+```{python}
+#| label: tbl-excluded
+#| tbl-cap: "Phonemes that cannot be placed in the four cases."
+ins = ph[ph.case == "insertion"]
+d_ok = int(other["deleted_by_model_child_correct"]); d_bad = int(other["deleted_by_model_child_wrong"])
+md_table(["Item", "Count", "Note"], [
+    ["Heard phonemes in total", f"{len(ph):,}", f"{len(four):,} in the four cases + {len(ins):,} insertions"],
+    ["Insertions (heard, no said partner)", f"{len(ins):,}", f"{len(ins)/len(ph):.1%} of heard phonemes; model wrong, child correctness undefined; mean confidence {ins.confidence.mean():.2f}, {(ins.confidence < 0.8).mean():.0%} below 0.80"],
+    ["Deleted by the model (said, not heard)", f"{len(deleted):,}", f"{len(deleted)/other['said_phonemes']:.1%} of said phonemes; no confidence exists; {d_ok} child-correct, {d_bad} child-wrong"],
+    ["Omitted by the child (target, not said)", f"{int(other['target_phonemes_omitted_by_child']):,}", f"{other['target_phonemes_omitted_by_child']/other['target_phonemes']:.1%} of {int(other['target_phonemes']):,} target phonemes; never predicted, so confidence cannot flag them"],
+    ["Heard phonemes cleaned away", f"{int(other['heard_phonemes_cleaned_away']):,}", "removed by the checker's cleaning (e.g. glottal stop, coda r), as in the existing evaluation; not scored"],
+    ["Heard phonemes cleaned into two symbols", f"{int(other['heard_phonemes_cleaned_into_2_symbols']):,}", "scored on both symbols"],
+])
+```
+
+Multi-character phonemes (such as *tʃ* or *eɪ*) were checked end to end: they carry one confidence value, one alignment position and one case. Deleted phonemes are written to `results/confidence_deleted.csv`. The most important gap for the game is that a speaker's **omissions** (for example a dropped final consonant) produce no predicted phoneme, so confidence says nothing about them.
+
+## Where the cases come from
+
+```{python}
+#| label: tbl-source
+#| tbl-cap: "Number of phonemes per case and recording source."
+src = four.groupby(["source", "case"]).size().unstack(fill_value=0)
+rows = [[s.replace("tts", "TTS voices").replace("human", "Human speakers").replace("nchlt", "NCHLT (all correct)")] + [f"{src.loc[s, c]:,}" for c in (1, 2, 3, 4)] for s in src.index]
+md_table(["Source", "Case 1", "Case 2", "Case 3", "Case 4"], rows)
+```
+
+NCHLT recordings are all prompted correctly, so they contribute only to cases 1 and 2.
+
+## What case 2 contains
+
+```{python}
+#| label: tbl-case2
+#| tbl-cap: "Most common phoneme substitutions inside case 2 (child correct, model wrong)."
+VOWELS = set("aeiouæɑɐɒɔəɛɜɪʊʌʉɨᵻɚɝ")
+c2 = four[four.case == 2]
+is_vowel = c2.said_symbol.str[:1].isin(VOWELS)
+top = c2[is_vowel].groupby(["said_symbol", "phoneme"]).size().sort_values(ascending=False).head(6)
+display(Markdown(f"**{is_vowel.mean():.0%}** of case 2 is a vowel substituted for another vowel."))
+md_table(["Intended (said_ipa)", "Heard by the model", "n"], [[a, b, n] for (a, b), n in top.items()])
+```
+
+Many case 2 errors are vowel-for-vowel substitutions that differ mainly by accent (for example *æ*→*ʌ*, *ɔ*→*ɑ*). For speakers with South African or other accents these may be the speaker's real pronunciation, not a recognition error. The checker's lenient vowel groups remove some but not all of this, so case 2 overstates genuine model errors. The same variation would still count as a mismatch against the dictionary in the game.
+
+# What this means for the pronunciation game {#sec-game}
+
+- **Low confidence means "the model may have misheard", not "the child was wrong".** Confidence is informative about recognition (AUROC about 0.79) and nearly uninformative about the child's correctness (about 0.56).
+- **Use confidence to qualify a mismatch, not to create one.** Treat a heard phoneme that differs from the target as a possible mistake (cases 2 and 3 both look like this to the game). Case 2 is the false alarm; case 3 is the true detection. The thresholds help separate them: at < 0.80, 47.6% of case 2 mismatches have low confidence against 13.7% of case 3 detections; at < 0.50, 13.8% against 1.3%. Asking the child to try again, instead of marking an error, when a mismatch has low confidence would remove roughly half of the false alarms at the price of losing about one in seven genuine detections (at < 0.80). These are point estimates from adult speakers; the clip-bootstrap intervals are in @tbl-flagged and the speaker-level ones are wider.
+- **High confidence is not a guarantee.** About 38% of case 2 phonemes have confidence of 0.90 or more, so confident mismatches against the target still include false alarms.
+- **Confidence cannot find omissions, and does not see deletions.** Left-out phonemes and phonemes the model deleted have no score.
+- **Calibration:** the score is the model's own probability, not calibrated against human judgement. Thresholds chosen on these adult recordings are not guaranteed to transfer to children's speech.
+
+# Limitations and assumptions
+
+- **`said_ipa` is the instructed, not the verified, pronunciation** (@sec-said). Every "model wrong" label includes speakers who deviated from the plan and accent variation, and "child wrong" labels for human speakers assume the planned mistake was produced as planned. Human transcription of a sample of recordings is the most valuable follow-up, because it would turn `said_ipa` into a real ground truth.
+- **All speakers are adults.** Four of the 33 "speakers" are text-to-speech voices (the TTS clips share one voice per speaker, so they behave as four highly consistent speakers). Children's speech is likely to be harder and could shift every number here.
+- **Small groups.** Cases 3 (n = 314) and 4 (n = 120) are small and 33 speakers is a small sample, so the speaker-bootstrap intervals are wide for them.
+- **Lenient vowel alignment** (the checker's accent groups) is used for both labels, as in the existing evaluation. A strict comparison would increase the number of model-wrong phonemes.
+- **Insertions and deletions are outside the four cases**, and omitted phonemes are invisible, so the cases describe only phonemes that were both said and heard, or heard and aligned to something said.
+- **Confidence definition:** mean softmax probability over a phoneme's non-blank peak frames (usually one or two frames). It is uncalibrated and CTC models tend to be over-confident.
+- **Threshold table of reliability (@tbl-reliability)** has no intervals and depends on the base rate of model errors in this dataset.
+
+# Reproducing the analysis
+
+```bash
+# quick trial on a random sample of 100 clips
+uv run python -m src.confidence_analysis --limit 100
+
+# full analysis (all labelled clips, a few minutes on Apple silicon)
+uv run python -m src.confidence_analysis
+
+# render this report (reads the CSVs in results/)
+QUARTO_PYTHON=.venv/bin/python quarto render report/passion_project.qmd
+```
+
+The analysis loads `exp_hlr_lv60_base_full` and asserts that the checkpoint is `models/experiments_hlr2e-3/lv60__base_full/final`. It writes:
+
+- `results/confidence_phonemes.csv`: one row per heard phoneme with the file, speaker, word, `said_ipa`, `correct_ipa`, the target pronunciation used, timestamps, confidence, minimum confidence, margin, aligned said and target symbols, the two correctness labels and the case.
+- `results/confidence_deleted.csv`: one row per deleted said phoneme.
+- `results/confidence_cases_summary.csv`, `confidence_cases_thresholds.csv`, `confidence_cases_auroc.csv`, `confidence_cases_by_source.csv`, `confidence_cases_other.csv`: the summary tables used above.
+
+Numbers quoted in the prose come from the full run of 3 December 2026; the tables and figures are regenerated from the CSVs.
+
+# Appendix: earlier notes {.unnumbered}
+
+The notes below were in this file before the four-case analysis. They describe the confidence-extraction feature and the earlier two-way comparison (heard phonemes against the target word and against `said_ipa` separately), which the four-case analysis above replaces. They are kept verbatim.
+
+::: {.callout-note collapse="true" title="Earlier notes (verbatim)"}
+```text
+How it works
+
+1. Softmax over the vocabulary gives per-frame probabilities. Each frame is 20 ms, read from config.inputs_to_logits_ratio rather than hard-coded.
+2. Greedy decoding takes the argmax per frame and merges runs of the same token. Blanks ([PAD]) are dropped but still separate repeats, so b _ b gives two phonemes and b b gives one.
+3. The vocabulary is IPA characters, not phonemes, and split_ipa merges some of them (t ͡ ʃ becomes tʃ, a ɪ becomes aɪ). The new function reuses that exact grouping, so a merged phoneme takes the frames of all its character tokens.
+4. Per phoneme, over its non-blank argmax frames:
+   - confidence: mean probability of the predicted token.
+   - min_confidence: lowest probability across those frames.
+   - margin: mean of best minus second-best probability. The second-best is often blank.
+5. Timestamps subtract the 0.3 s silence that load_audio adds, and are clamped at 0.
+
+Limitations and assumptions
+
+- The confidence is not calibrated. It is the model's own frame-level softmax, averaged. A score of 0.9 does not mean the phoneme is right 90% of the time. CTC models tend to be over-confident, so use it to rank phonemes, not as a probability of correctness. If you want it as a probability, fit it against human labels.
+- Start and end are not phoneme boundaries. CTC models spike on a phoneme for 1–2 frames and emit blank otherwise, so most spans are 20–40 ms, not the ~120 ms in your example table. They show roughly where a phoneme was detected. Real durations would need forced alignment, which I didn't build because it would be a different method.
+- Boundary frames are approximate. A frame is reported as [t·20ms, (t+1)·20ms), but the model's receptive field is 25 ms wide, so a spike can sit slightly off the sound's true position.
+- Special tokens other than the space aren't handled. If the model ever emitted [UNK], transcribe() would print it as literal characters and this function wouldn't. The checks would flag the mismatch. It didn't happen on any of the 178 clips.
+- split_ipa quirks carry over. One clip produced ɪʒ, where the model put a tie-bar token between two characters. That is existing behaviour and agrees with transcribe().
+- The model can hallucinate in silence. In bath_01_take1.wav there is a spurious k at 1.0 s with confidence 0.50, against 0.93–1.00 for the real phonemes. Low confidence did flag it here, which is a useful sign but only one example.
+- Greedy decoding only. There is no beam search, and the code has none to reuse.
+- Only the CTC wrappers support it. That means MrRubino and the exp_* models. The CLI exits with a message for any other model.
+
+Next step
+
+The most useful follow-up is to test whether confidence actually predicts mispronunciations. Compare mean confidence on the phonemes you labelled as errors (data/error_types.csv, labels.csv) against the correct ones. I haven't done that, and it would show whether the score is worth using in the game.
+
+★ Insight ─────────────────────────────────────
+- The model's CTC "peakiness" and its character-level vocabulary were the two things that shaped the design. The first makes the time spans narrow. The second means split_ipa's merging has to be mirrored exactly, or the confidences would drift away from the phonemes you see.
+- Splitting the code into a pure function (probabilities in, dicts out) and a thin model method let me test the CTC edge cases with hand-made matrices where I knew the answer, without loading a model.
+  ─────────────────────────────────────────────────
+
+  AUROC: What is the probability that the correct phoneme has a higher confidence score than the incorrect phoneme?
+
+  Confidence is lower on wrong phonemes than on correct ones, but it is a weak detector. I ran it over all 1,506 labelled clips (7,715 predicted phonemes, 33 speakers), using speaker-level bootstrap intervals. 35 files listed in labels.csv don't exist on disk and were skipped.
+
+Results
+
+┌─────────────────────────────┬──────────────────────────┬────────────────────────┬─────────────────────────┬───────┐
+│         Comparison          │ Mean confidence, correct │ Mean confidence, wrong │   Difference (95% CI)   │ AUROC │
+├─────────────────────────────┼──────────────────────────┼────────────────────────┼─────────────────────────┼───────┤
+│ A. vs the target word       │ 0.928 (n=6,152)          │ 0.799 (n=1,563)        │ +0.129 [+0.110, +0.151] │ 0.73  │
+├─────────────────────────────┼──────────────────────────┼────────────────────────┼─────────────────────────┼───────┤
+│ B. vs what the speaker said │ 0.933 (n=6,285)          │ 0.764 (n=1,430)        │ +0.169 [+0.146, +0.193] │ 0.80  │
+└─────────────────────────────┴──────────────────────────┴────────────────────────┴─────────────────────────┴───────┘
+
+- A asks whether the speaker deviated from the target pronunciation. This is what the game cares about, but it mixes real speaker mistakes with model errors.
+- B compares against said_ipa, the pronunciation the speaker was asked to produce. It asks whether confidence tracks the model's own accuracy.
+- The CIs exclude zero, so the difference is real. AUROC is the chance that a random correct phoneme scores higher than a random wrong one, and 0.5 means no information. These values are moderate, not strong.
+- Confidence tracks the model's own accuracy (B) better than it tracks the speaker's mistakes (A).
+
+Share of phonemes flagged below a threshold (A, vs target)
+
+┌───────────┬─────────────────────────────┬───────────────────────────────┬───────────────────────────┐
+│ Threshold │ % of wrong phonemes flagged │ % of correct phonemes flagged │ % of all phonemes flagged │
+├───────────┼─────────────────────────────┼───────────────────────────────┼───────────────────────────┤
+│ 0.50      │ 11.4%                       │ 1.9%                          │ 3.8%                      │
+├───────────┼─────────────────────────────┼───────────────────────────────┼───────────────────────────┤
+│ 0.70      │ 28.5%                       │ 6.5%                          │ 10.9%                     │
+├───────────┼─────────────────────────────┼───────────────────────────────┼───────────────────────────┤
+│ 0.80      │ 40.6%                       │ 12.3%                         │ 18.0%                     │
+├───────────┼─────────────────────────────┼───────────────────────────────┼───────────────────────────┤
+│ 0.90      │ 56.0%                       │ 23.0%                         │ 29.7%                     │
+├───────────┼─────────────────────────────┼───────────────────────────────┼───────────────────────────┤
+│ 0.95      │ 66.9%                       │ 32.1%                         │ 39.1%                     │
+└───────────┴─────────────────────────────┴───────────────────────────────┴───────────────────────────┘
+
+Against said_ipa (B), the correct-phoneme flag rates are almost the same (1.6%, 5.4%, 11.0%, 21.8%, 31.0%), but more wrong phonemes are caught (13.5%, 35.4%, 48.6%, 64.2%, 74.8%).
+
+At 0.80, for example, about 12% of correct predictions are wrongly flagged while only about 41% of wrong ones are caught. Every threshold has a visible false-alarm cost. The full tables, including median, mean minimum confidence and mean margin, are in the script output.
+
+Caveats
+
+- Deleted phonemes can't be flagged. There were 464 expected phonemes deleted in A, and a deletion has no predicted phoneme and so no confidence. That is more than a quarter as many as the 1,563 wrong phonemes that were predicted. In A, confidence therefore sees only substitutions and insertions.
+- Label noise in A. A "wrong" phoneme can be a model or accent error on a clip where the speaker was fine. That is one reason A's AUROC is lower than B's.
+- Source breakdown.
+
+┌────────┬────────────────────────────────┬──────────────────────────────┬────────────────────┐
+│ Source │ Confidence on correct phonemes │ Confidence on wrong phonemes │ Wrong phonemes (n) │
+├────────┼────────────────────────────────┼──────────────────────────────┼────────────────────┤
+│ Human  │ 0.915                          │ 0.782                        │ 822                │
+├────────┼────────────────────────────────┼──────────────────────────────┼────────────────────┤
+│ NCHLT  │ 0.954                          │ 0.692                        │ 40                 │
+├────────┼────────────────────────────────┼──────────────────────────────┼────────────────────┤
+│ TTS    │ 0.931                          │ 0.824                        │ 701                │
+└────────┴────────────────────────────────┴──────────────────────────────┴────────────────────┘
+
+  The NCHLT figure rests on only 40 wrong phonemes, so don't read much into it.
+- The speaker-level bootstrap needs more speakers than 33 for tight tail estimates. It gives wide-enough intervals here, but one or two speakers can still shift them.
+- The CTC timing caveat still applies. Confidence is the model's own score, not calibrated against human judgement.
+
+Files
+
+- src/confidence_analysis.py runs the analysis.
+- results/confidence_phonemes.csv has one row per predicted phoneme, with confidence, margin and both labels, so you can slice it further.
+
+I haven't tested a combined score such as confidence plus margin, or a per-error-type breakdown. Both would be quick follow-ups from the CSV.
+
+★ Insight ─────────────────────────────────────
+- Resampling speakers rather than clips matters because phonemes from the same speaker share accent and microphone. Clip-level resampling would have given deceptively tight intervals.
+- Confidence is a better proxy for "did the model hear this correctly" (AUROC 0.80) than for "did the speaker say it wrongly" (0.73). A confidence score measures the model's uncertainty, which only partly overlaps with the speaker's errors.
+  ─────────────────────────────────────────────────
+```
+:::

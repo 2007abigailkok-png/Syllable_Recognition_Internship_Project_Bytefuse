@@ -1,14 +1,18 @@
 """Do phoneme errors increase with word length, and are vowels hit harder than consonants?
 
 Uses CACHED transcriptions only (no model is run). For each recording, the reference is the
-pronunciation chosen by src.checker.check(); its phones, syllable count and syllable mapping
-are used as-is. The heard phones are aligned with src.checker.align, as in boundary_errors.py.
+sounds the speaker was PLANNED to say (src.checker.phoneme_errors): the deliberately wrong
+sounds of the recording plan for mistake recordings, and the closest accepted pronunciation
+chosen by src.checker.check() for correct recordings. The syllable count (the word-length
+group) is the target word's. The heard phones are aligned with src.checker.align.
+A deliberate mistake that the model reports faithfully is therefore NOT an error: these rates
+measure the model, not the speaker. (boundary_errors.py still measures against the correct word.)
 
 Measures (per model x condition x syllable count):
-    PER      = (substitutions + deletions + insertions) / expected reference phones
-    vowel    = (substitutions + deletions on expected VOWELS) / expected vowels
-    consonant= (substitutions + deletions on expected CONSONANTS) / expected consonants
-Substitutions and deletions are classed by the EXPECTED phone. Insertions have no expected
+    PER      = (substitutions + deletions + insertions) / planned reference phones
+    vowel    = (substitutions + deletions on planned VOWELS) / planned vowels
+    consonant= (substitutions + deletions on planned CONSONANTS) / planned consonants
+Substitutions and deletions are classed by the PLANNED phone. Insertions have no expected
 phone, so they only enter PER.
 
 Statistics: recordings are nested in speakers, so every interval and p-value comes from a
@@ -36,8 +40,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.boundary_errors import CACHE_DIR, NOISY_RE, clean_heard
-from src.checker import GROUP_OF, align, check, is_vowel
+from src.boundary_errors import CACHE_DIR, NOISY_RE
+from src.checker import check, is_vowel, phoneme_errors
 from src.labels import read_labels
 
 OUT_DIR = Path("results/word_length")
@@ -52,21 +56,22 @@ NCOL = 9
 # Per-recording alignment (uses check()'s pronunciation and syllable count)
 # =====================================================================
 
-def align_recording(word: str, heard: str, dictionary: str, strict: bool):
-    """Return (check result, {reference index: 'sub'|'del'}, insertion count), or None."""
+def align_recording(label: dict, heard: str, dictionary: str, strict: bool):
+    """Return (check result, planned reference phones, {reference index: 'sub'|'del'}, insertion count),
+    or None. `label` is the recording's row of labels.csv (word, kind, said_ipa)."""
     try:
-        c = check(word, heard.split(), strict=strict, dictionary=dictionary)
+        c = check(label["word"], heard.split(), strict=strict, dictionary=dictionary)
     except KeyError:
         return None
-    form = (lambda s: s) if strict else (lambda s: GROUP_OF.get(s, s))
-    steps = align([form(s) for s in c.expected], [form(s) for s in clean_heard(heard.split())])
+    p = phoneme_errors(label["word"], label["kind"], label["said_ipa"], heard.split(),
+                       strict=strict, dictionary=dictionary, checked=c)
     errs, n_ins = {}, 0
-    for kind, i, _ in steps:
+    for kind, i, _ in p.steps:
         if kind == "ins":
             n_ins += 1
         elif kind != "match":
             errs[i] = kind
-    return c, errs, n_ins
+    return c, p.reference, errs, n_ins
 
 
 # =====================================================================
@@ -175,20 +180,22 @@ def main() -> None:
             if label is None:
                 n_skipped += 1
                 continue
-            out = align_recording(label["word"], r["heard"], args.dictionary, args.strict)
+            out = align_recording(label, r["heard"], args.dictionary, args.strict)
             if out is None:
                 n_skipped += 1
                 continue
-            c, errs, n_ins = out
+            c, reference, errs, n_ins = out
             n_errors = len(errs) + n_ins
-            n_inconsistent += n_errors != len(c.differences)   # must agree with check()
+            # For correct recordings the reference is check()'s own, so the counts must agree with it
+            if label["kind"] == "correct":
+                n_inconsistent += n_errors != len(c.differences)
 
             lvl = min(c.syllable_count, LEVELS[-1]) - 1
             cnt = counts[(model, condition)][label["speaker"]]
             cnt[lvl, REC] += 1
-            cnt[lvl, EXP] += len(c.expected)
+            cnt[lvl, EXP] += len(reference)
             cnt[lvl, INS] += n_ins
-            for i, sym in enumerate(c.expected):
+            for i, sym in enumerate(reference):
                 v = is_vowel(sym)
                 cnt[lvl, VEXP if v else CEXP] += 1
                 if i in errs:
@@ -201,7 +208,7 @@ def main() -> None:
 
     rng = np.random.default_rng(0)
     level_rows, trend_rows = [], []
-    print(f"Skipped entries: {n_skipped}; check() vs aligner disagreements: {n_inconsistent}")
+    print(f"Skipped entries: {n_skipped}; check() vs aligner disagreements (correct recordings): {n_inconsistent}")
 
     for (model, condition) in sorted(counts):
         per_speaker = np.stack(list(counts[(model, condition)].values()))   # (speakers, levels, NCOL)

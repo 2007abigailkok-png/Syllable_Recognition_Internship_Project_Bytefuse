@@ -1476,10 +1476,9 @@ Progress
 
 **TODO**: 
 1) Read up on --val-max (default 64)? Also, what is a tokeniser again? And what is a quantiser? REVISE THIS CONCEPT!
-2) Add a 'What I would do differently' section to the end.
+
 3) Read through full report.
-4) Go understand the metrics added under Methodology.
-5) Finalise Abstract, Introduction and Conclusion.
+
 
 
 Here is what I changed in the text, section by section. Apart from the reflection and the new methodology material, almost all of it is typo, wording and cross-reference fixes rather than new content.
@@ -1524,3 +1523,17 @@ Moved or removed
 - The AI-use sentence after the references was removed from there (its content is now in the methodology).
 - The per-model sections moved to Appendix B.
 - The Limitations section got only typo and heading-case fixes.
+
+Clarification of Important Concepts, again:
+-
+
+
+Things to know
+
+- Two sentences were already inaccurate and still are: I did not edit them.
+  - "ə→ʌ was the most common strict-mode error for most models." It is top for only 2 of 6 models, before and after. It is now the top error when pooled across models.
+  - "t for d … most frequently in tts_samantha and tts_karen." Daniel is second (samantha 74, daniel 41, karen 37), the same ordering as before.
+- Mismatch I left alone: the Methods text says 2,000 bootstrap resamples for the MH interval, but boundary_errors.py uses N_BOOT = 1000.
+- Extra outputs: re-running boundary_errors also wrote rows and PNGs for the exp-* models, which have caches now. The old summary had 7 rows. The report table filters those out.
+- Files overwritten: tracked results/boundary_errors_*, error_position_summary.csv, phoneme_position_by_length.csv and phoneme_position_refined.csv. Old copies are in git and in /tmp/pos_before.
+- Not touched: report/findings.md, which still quotes the old numbers.

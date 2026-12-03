@@ -41,8 +41,18 @@ SCORES (counted per syllable, so a 3-syllable word gives 3 judgements):
   F1 score          = harmonic mean of precision and catch rate (1.0 is perfect)
 
 PHONEME ERROR RATE (counted per phoneme, after the checker's cleaning and alignment):
-  (substitutions + deletions + insertions) / number of correct phonemes
-  Can exceed 100% when the model inserts many extra sounds.
+  (substitutions + deletions + insertions) / number of planned phonemes
+  The heard sounds are compared with the sounds the speaker was MEANT to say, so it
+  measures the model, not the speaker: a deliberate mistake that the model reports
+  correctly is NOT an error. The planned sounds are
+    - mistake recordings: the deliberately wrong sounds from the recording plan (said_ipa)
+    - correct recordings: the closest accepted pronunciation of the word
+  A perfect model (--oracle) therefore scores exactly 0%. Can exceed 100% when the model
+  inserts many extra sounds.
+  The results files hold these counts in the per_* columns (per_phonemes, per_substitutions,
+  per_deletions, per_insertions). The older phonemes / substitutions / deletions / insertions
+  columns compare the heard sounds with the CORRECT word instead (deliberate mistakes included);
+  they feed the where-do-errors-fall analyses, not the phoneme error rate.
 """
 
 import argparse
@@ -50,7 +60,7 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-from src.checker import check
+from src.checker import check, phoneme_errors
 from src.error_types import ERROR_TYPES_BY_ID
 from src.labels import read_labels
 from src.models import BASELINE_MODELS, EXPERIMENT_MODELS, MODELS, load_model
@@ -130,8 +140,15 @@ def score(results: list[dict]) -> dict:
             elif syl in pred: fp += 1
             else: tn += 1
 
-    phonemes = sum(int(r["phonemes"]) for r in results)
-    phoneme_errors = sum(int(r["substitutions"]) + int(r["deletions"]) + int(r["insertions"]) for r in results)
+    # Phoneme error rate: heard sounds against the PLANNED sounds (the per_* columns), not the correct word.
+    # Results files written before those columns existed have no true PER: report n/a rather than
+    # falling back to the old, deliberate-mistakes-included counts.
+    if all("per_phonemes" in r for r in results):
+        phonemes = sum(int(r["per_phonemes"]) for r in results)
+        phoneme_errors = sum(int(r["per_substitutions"]) + int(r["per_deletions"]) + int(r["per_insertions"])
+                             for r in results)
+    else:
+        phonemes = phoneme_errors = 0
     f1_denominator = 2 * tp + fp + fn
     return {
         "recordings": len(results),
@@ -158,7 +175,7 @@ def report(results: list[dict], title: str) -> list[dict]:
     print(f"  Precision         {pct(overall['precision'])}   (flagged syllables that really were wrong)")
     f1 = "  n/a" if overall["f1"] is None else f"{overall['f1']:5.2f}"
     print(f"  F1 score          {f1}   (harmonic mean of precision and catch rate)")
-    print(f"  Phoneme error rate {pct(overall['phoneme_error_rate'])}   (substituted + deleted + inserted, per correct phoneme)")
+    print(f"  Phoneme error rate {pct(overall['phoneme_error_rate'])}   (substituted + deleted + inserted, per planned phoneme)")
     print(f"  Correct words passed with no flags: "
           f"{pct(sum(not r['pred_wrong_syllables'] for r in correct) / len(correct) if correct else None)}")
     print(f"  Mistake words with the error type named: "
@@ -456,6 +473,9 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
         except KeyError:
             missing.add(r["word"])      # word not in the chosen dictionary
             continue
+        # Phoneme error rate counts: heard sounds against what the speaker was planned to say
+        p = phoneme_errors(r["word"], r["kind"], r["said_ipa"], heard.split(),
+                           strict=args.strict, dictionary=args.dictionary, checked=c)
         results.append({
             "source": r["source"], "speaker": r["speaker"], "plan_id": r["plan_id"],
             "word": r["word"], "kind": r["kind"], "n_syllables": c.syllable_count,
@@ -469,6 +489,11 @@ def evaluate_one(rows: list[dict], heard_for: dict[str, str], name: str, args,
             "substitutions": sum(d.kind == "sub" for d in c.differences),
             "deletions": sum(d.kind == "del" for d in c.differences),
             "insertions": sum(d.kind == "ins" for d in c.differences),
+            # the same counts against the PLANNED sounds: these give the phoneme error rate
+            "per_phonemes": p.phonemes,
+            "per_substitutions": p.substitutions,
+            "per_deletions": p.deletions,
+            "per_insertions": p.insertions,
         })
 
     if missing:
