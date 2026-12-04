@@ -61,7 +61,7 @@ RESULTS = Path("results")
 PHONEMES_CSV = RESULTS / "confidence_phonemes.csv"
 DELETED_CSV = RESULTS / "confidence_deleted.csv"
 
-THRESHOLDS = (0.50, 0.70, 0.80, 0.90, 0.95)
+THRESHOLDS = (0.50, 0.70, 0.80, 0.90, 0.95, 0.97, 0.98)
 CASES = (1, 2, 3, 4)
 N_BOOT = 1000
 

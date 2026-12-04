@@ -2480,7 +2480,7 @@ for m in ALL_MODELS:
 # display(Markdown("\n".join(lines)))
 ```
 
-## Effect of noise level
+### Effect of noise level
 
 In the below plot, each level is scored only on the speakers present at every level for that model, so a change along a line is not caused by a different set of speakers.
 

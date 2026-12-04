@@ -228,6 +228,34 @@ What the thresholds show:
 - **Is high confidence associated with reliable recognition (cases 1 and 3)?** Yes, moderately. Most correctly recognised phonemes sit above 0.90, but many mis-recognised phonemes do too: 37.8% of case 2 and 36.7% of case 4 are at 0.90 or above, so a high-confidence phoneme can still be wrong.
 - **Can confidence separate child mistakes from correct pronunciation (cases 3 and 4 versus 1 and 2)?** Only weakly. Child-wrong phonemes are flagged slightly more often than child-correct ones (21.2% against 16.0% at < 0.80), and almost all of that gap comes from case 4. Within the model-correct phonemes, a real mistake (case 3) is flagged only a little more often than a correct sound (case 1: 13.7% against 10.9% at < 0.80).
 
+## Error rates and coverage at each threshold {#sec-rates}
+
+This is the view a game would need. Here the model is allowed to *abstain*: a phoneme is only scored when its confidence is at or above the threshold, and below it the model makes no prediction. For each threshold:
+
+- **Coverage:** the share of the four-case phonemes on which the model still makes a prediction (confidence ≥ threshold).
+- **Catch rate:** of the phonemes the child said wrongly (cases 3 and 4) that were predicted, the share where the model heard something other than the target. This is the detection the game relies on.
+- **False alarm rate:** of the phonemes the child said correctly (cases 1 and 2) that were predicted, the share where the model heard something other than the target, so the game would mark a correct sound as wrong.
+
+"Heard something other than the target" uses the model's output (`phoneme`) against the accepted target (`target_symbol`). The rates are conditional on a prediction being made; abstained phonemes are shown through coverage instead.
+
+```{python}
+#| label: tbl-rates
+#| tbl-cap: "Coverage, catch rate and false alarm rate at each confidence threshold (predicted phonemes only). Counts are the phonemes behind each rate."
+f = four.copy()
+f["flag"] = f.phoneme != f.target_symbol
+f["child_wrong"] = f.child_correct.astype(int) == 0
+rows = []
+for th in THRESHOLDS:
+    p = f[f.confidence >= th]
+    cw, cc = p[p.child_wrong], p[~p.child_wrong]
+    rows.append([f"≥ {th:.2f}", f"{len(p) / len(f):.1%}",
+                 f"{cw.flag.mean():.1%}" if len(cw) else "–", f"{len(cw):,}",
+                 f"{cc.flag.mean():.1%}" if len(cc) else "–", f"{len(cc):,}"])
+md_table(["Threshold", "Coverage", "Catch rate", "Child-wrong predicted (n)", "False alarm rate", "Child-correct predicted (n)"], rows)
+```
+
+Lowering the threshold keeps more phonemes but lets in more false alarms, while the catch rate stays high because almost every mispronounced phoneme is heard as something other than its target, whether or not the model recognised it. The catch rate is therefore a generous measure: it counts a case-3 detection and a case-4 mis-hearing alike. The false alarm rate is the more telling figure for the game, and it is still well above zero at every threshold, which reflects the case 2 substitutions discussed above.
+
 ## How well does confidence separate the groups?
 
 AUROC is the probability that a randomly chosen phoneme from the first group has higher confidence than one from the second; 0.5 means confidence carries no information.

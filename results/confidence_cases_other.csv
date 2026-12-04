@@ -1,9 +1,11 @@
 item,n
 clips_analysed,1506
+clips_skipped_word_not_in_dictionaries,0
 target_phonemes,7905
 target_phonemes_omitted_by_child,471
 said_phonemes,7443
 heard_phonemes_cleaned_away,66
+heard_phonemes_cleaned_into_2_symbols,0
 insertions_heard_without_said_partner,352
 deleted_by_model_child_correct,71
 deleted_by_model_child_wrong,9
